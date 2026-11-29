@@ -1,0 +1,638 @@
+{
+  "nes::nova [MOD-nova_TurboMod].nes": {
+    "local_cover": "/covers/nes/nova_MOD-nova_TurboMod_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Nova%20the%20Squirrel%20%282018-06-03%29%28NovaSquirrel%29%5BBuild%201074%5D.png"
+  },
+  "nes::nova.nes": {
+    "local_cover": "/covers/nes/nova.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Nova%20the%20Squirrel%20%282018-06-03%29%28NovaSquirrel%29%5BBuild%201074%5D.png"
+  },
+  "snes::3NinjasKickBacku.smc": {
+    "local_cover": "/covers/snes/3NinjasKickBacku.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/3%20Ninjas%20Kick%20Back%20%28USA%29.png"
+  },
+  "snes::90Minutes-EuropeanPrimeGoale.smc": {
+    "local_cover": "/covers/snes/90Minutes-EuropeanPrimeGoale.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/90%20Minutes%20-%20European%20Prime%20Goal%20%28Europe%29%20%28Beta%29.png"
+  },
+  "snes::A.s.p.AirStrikePatrolu.smc": {
+    "local_cover": "/covers/snes/A.s.p.AirStrikePatrolu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/A.S.P.%20-%20Air%20Strike%20Patrol%20%28USA%29.png"
+  },
+  "snes::AaahhRealMonsterse.smc": {
+    "local_cover": "/covers/snes/AaahhRealMonsterse.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Aaahh%21%21%21%20Real%20Monsters%20%28USA%29.png"
+  },
+  "snes::AbcMondayNightFootballu.smc": {
+    "local_cover": "/covers/snes/AbcMondayNightFootballu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/ABC%20Monday%20Night%20Football%20%28USA%29.png"
+  },
+  "snes::AcmeAnimationFactoryu.smc": {
+    "local_cover": "/covers/snes/AcmeAnimationFactoryu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/ACME%20Animation%20Factory%20%28USA%29.png"
+  },
+  "snes::Actraiser2e.smc": {
+    "local_cover": "/covers/snes/Actraiser2e.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/ActRaiser%20%28USA%29.png"
+  },
+  "snes::Actraisere.smc": {
+    "local_cover": "/covers/snes/Actraisere.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/ActRaiser%20%28USA%29.png"
+  },
+  "snes::Add-EyeOfTheBeholderu.smc": {
+    "local_cover": "/covers/snes/Add-EyeOfTheBeholderu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Eye%20of%20the%20Beholder%20%28Japan%29.png"
+  },
+  "snes::AddamsFamilyThe-PugsleysScavengerHunte.smc": {
+    "local_cover": "/covers/snes/AddamsFamilyThe-PugsleysScavengerHunte.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Addams%20Family%2C%20The%20%28USA%29.png"
+  },
+  "snes::AddamsFamilyThee.smc": {
+    "local_cover": "/covers/snes/AddamsFamilyThee.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Addams%20Family%2C%20The%20%28USA%29.png"
+  },
+  "snes::AddamsFamilyValuesNaoRodae.smc": {
+    "local_cover": "/covers/snes/AddamsFamilyValuesNaoRodae.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Addams%20Family%20Values%20%28USA%29%20%28En%2CFr%2CDe%29.png"
+  },
+  "snes::AdventuresOfBatmanRobinThee.smc": {
+    "local_cover": "/covers/snes/AdventuresOfBatmanRobinThee.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Adventures%20of%20Batman%20_%20Robin%2C%20The%20%28USA%29.png"
+  },
+  "snes::New Super Mario Land (J) (V1.3).sfc": {
+    "local_cover": "/covers/snes/New_Super_Mario_Land_J_V1.3_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Super%20Mario%20World%20%28USA%2C%20Europe%29%20%28Virtual%20Console%2C%20Classic%20Mini%2C%20Switch%20Online%29.png"
+  },
+  "gb::10-Pin Bowling (USA) (Proto).gb": {
+    "local_cover": "/covers/gb/10-Pin_Bowling_USA_Proto_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/10-Pin%20Bowling%20%28USA%29%20%28Proto%29.png"
+  },
+  "gb::14 Juillet (World) (Fr) (Aftermarket) (Unl).gb": {
+    "local_cover": "/covers/gb/14_Juillet_World_Fr_Aftermarket_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/14%20Juillet%20%28World%29%20%28Fr%29%20%28Aftermarket%29%20%28Unl%29.png"
+  },
+  "gb::3 Choume no Tama - Tama and Friends - 3 Choume Obake Panic!! (Japan).gb": {
+    "local_cover": "/covers/gb/3_Choume_no_Tama_-_Tama_and_Friends_-_3_Choume_Obake_Panic_Japan_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/3%20Choume%20no%20Tama%20-%20Tama%20and%20Friends%20-%203%20Choume%20Obake%20Panic%21%21%20%28Japan%29.png"
+  },
+  "gb::3-pun Yosou - Umaban Club (Japan).gb": {
+    "local_cover": "/covers/gb/3-pun_Yosou_-_Umaban_Club_Japan_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/3-pun%20Yosou%20-%20Umaban%20Club%20%28Japan%29.png"
+  },
+  "gb::4 in 1 (Europe) (4B-001, Sachen-Commin) (Unl).gb": {
+    "local_cover": "/covers/gb/4_in_1_Europe_4B-001_Sachen-Commin_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/4%20in%201%20%28Europe%29%20%284B-001%2C%20Sachen-Commin%29%20%28Unl%29.png"
+  },
+  "gb::4 in 1 (Europe) (4B-002, Sachen) (Unl).gb": {
+    "local_cover": "/covers/gb/4_in_1_Europe_4B-002_Sachen_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/4%20in%201%20%28Europe%29%20%284B-001%2C%20Sachen-Commin%29%20%28Unl%29.png"
+  },
+  "gb::4 in 1 (Europe) (4B-004, Sachen-Commin) (Unl).gb": {
+    "local_cover": "/covers/gb/4_in_1_Europe_4B-004_Sachen-Commin_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/4%20in%201%20%28Europe%29%20%284B-001%2C%20Sachen-Commin%29%20%28Unl%29.png"
+  },
+  "gb::4 in 1 (Europe) (4B-005, Sachen-Commin) (Unl).gb": {
+    "local_cover": "/covers/gb/4_in_1_Europe_4B-005_Sachen-Commin_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/4%20in%201%20%28Europe%29%20%284B-001%2C%20Sachen-Commin%29%20%28Unl%29.png"
+  },
+  "gb::4 in 1 (Europe) (4B-006, Sachen) (Unl).gb": {
+    "local_cover": "/covers/gb/4_in_1_Europe_4B-006_Sachen_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/4%20in%201%20%28Europe%29%20%284B-001%2C%20Sachen-Commin%29%20%28Unl%29.png"
+  },
+  "gb::4 in 1 (Europe) (4B-007, Sachen) (Unl).gb": {
+    "local_cover": "/covers/gb/4_in_1_Europe_4B-007_Sachen_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/4%20in%201%20%28Europe%29%20%284B-001%2C%20Sachen-Commin%29%20%28Unl%29.png"
+  },
+  "gb::4 in 1 (Europe) (4B-008, Sachen) (Unl).gb": {
+    "local_cover": "/covers/gb/4_in_1_Europe_4B-008_Sachen_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/4%20in%201%20%28Europe%29%20%284B-001%2C%20Sachen-Commin%29%20%28Unl%29.png"
+  },
+  "gb::4 in 1 (Europe) (4B-009, Sachen) (Unl).gb": {
+    "local_cover": "/covers/gb/4_in_1_Europe_4B-009_Sachen_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/4%20in%201%20%28Europe%29%20%284B-001%2C%20Sachen-Commin%29%20%28Unl%29.png"
+  },
+  "gb::4 in 1 (Taiwan) (En,Zh) (4B-003, Sachen-Commin) (Unl).gb": {
+    "local_cover": "/covers/gb/4_in_1_Taiwan_En_Zh_4B-003_Sachen-Commin_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/4%20in%201%20%28Europe%29%20%284B-001%2C%20Sachen-Commin%29%20%28Unl%29.png"
+  },
+  "gb::4-in-1 Fun Pak (Japan).gb": {
+    "local_cover": "/covers/gb/4-in-1_Fun_Pak_Japan_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/4-in-1%20Fun%20Pak%20%28Japan%29.png"
+  },
+  "gb::4-in-1 Fun Pak (USA, Europe).gb": {
+    "local_cover": "/covers/gb/4-in-1_Fun_Pak_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/4-in-1%20Fun%20Pak%20%28USA%2C%20Europe%29.png"
+  },
+  "gbc::007 - The World Is Not Enough (USA, Europe).gbc": {
+    "local_cover": "/covers/gbc/007_-_The_World_Is_Not_Enough_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/007%20-%20The%20World%20Is%20Not%20Enough%20%28USA%2C%20Europe%29.png"
+  },
+  "gbc::10-Pin Bowling (Europe).gbc": {
+    "local_cover": "/covers/gbc/10-Pin_Bowling_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/10-Pin%20Bowling%20%28Europe%29.png"
+  },
+  "gbc::10-Pin Bowling (USA) (Rumble Version).gbc": {
+    "local_cover": "/covers/gbc/10-Pin_Bowling_USA_Rumble_Version_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/10-Pin%20Bowling%20%28USA%29%20%28Rumble%20Version%29.png"
+  },
+  "gbc::102 Dalmatas - Cachorros Al Rescate (Spain).gbc": {
+    "local_cover": "/covers/gbc/102_Dalmatas_-_Cachorros_Al_Rescate_Spain_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/102%20Dalmatas%20-%20Cachorros%20Al%20Rescate%20%28Spain%29.png"
+  },
+  "gbc::102 Dalmatians - Puppies to the Rescue (USA, Europe).gbc": {
+    "local_cover": "/covers/gbc/102_Dalmatians_-_Puppies_to_the_Rescue_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/102%20Dalmatians%20-%20Puppies%20to%20the%20Rescue%20%28USA%2C%20Europe%29.png"
+  },
+  "gbc::102 Dalmatiens a la Rescousse, Les (France).gbc": {
+    "local_cover": "/covers/gbc/102_Dalmatiens_a_la_Rescousse_Les_France_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/102%20Dalmatiens%20a%20la%20Rescousse%2C%20Les%20%28France%29.png"
+  },
+  "gbc::102 Dalmatiner (Germany).gbc": {
+    "local_cover": "/covers/gbc/102_Dalmatiner_Germany_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/102%20Dalmatiner%20%28Germany%29.png"
+  },
+  "gbc::1942 (USA, Europe).gbc": {
+    "local_cover": "/covers/gbc/1942_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/1942%20%28USA%2C%20Europe%29.png"
+  },
+  "gba::007 - Everything or Nothing (USA, Europe) (En,Fr,De).zip": {
+    "local_cover": "/covers/gba/007_-_Everything_or_Nothing_USA_Europe_En_Fr_De_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/007%20-%20Everything%20or%20Nothing%20%28USA%2C%20Europe%29%20%28En%2CFr%2CDe%29.png"
+  },
+  "gba::007 - NightFire (USA, Europe) (En,Fr,De).zip": {
+    "local_cover": "/covers/gba/007_-_NightFire_USA_Europe_En_Fr_De_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/007%20-%20NightFire%20%28USA%2C%20Europe%29%20%28En%2CFr%2CDe%29.png"
+  },
+  "gba::2 Game Pack! - Hot Wheels - Stunt Track Challenge + Hot Wheels - World Race (USA, Europe).zip": {
+    "local_cover": "/covers/gba/2_Game_Pack_-_Hot_Wheels_-_Stunt_Track_Challenge_Hot_Wheels_-_World_Race_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Game%20Pack%21%20-%20Hot%20Wheels%20-%20Stunt%20Track%20Challenge%20%2B%20Hot%20Wheels%20-%20World%20Race%20%28USA%2C%20Europe%29.png"
+  },
+  "gba::2 Game Pack! - Matchbox Missions - Emergency Response + Air, Land and Sea Rescue (USA).zip": {
+    "local_cover": "/covers/gba/2_Game_Pack_-_Matchbox_Missions_-_Emergency_Response_Air_Land_and_Sea_Rescue_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Game%20Pack%21%20-%20Matchbox%20Missions%20-%20Emergency%20Response%20%2B%20Air%2C%20Land%20and%20Sea%20Rescue%20%28USA%29.png"
+  },
+  "gba::2 Game Pack! - Uno + Skip-Bo (USA).zip": {
+    "local_cover": "/covers/gba/2_Game_Pack_-_Uno_Skip-Bo_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Game%20Pack%21%20-%20Uno%20%2B%20Skip-Bo%20%28USA%29.png"
+  },
+  "gba::2 Games in 1 - Cartoon Network Block Party + Cartoon Network Speedway (USA).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Cartoon_Network_Block_Party_Cartoon_Network_Speedway_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Cartoon%20Network%20Block%20Party%20%2B%20Cartoon%20Network%20Speedway%20%28USA%29.png"
+  },
+  "gba::2 Games in 1 - Dragon Ball Z - The Legacy of Goku I & II (USA).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Dragon_Ball_Z_-_The_Legacy_of_Goku_I_II_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Dragon%20Ball%20Z%20-%20The%20Legacy%20of%20Goku%20I%20_%20II%20%28USA%29.png"
+  },
+  "gba::2 Games in 1 - Finding Nemo - The Continuing Adventures + The Incredibles (USA).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Finding_Nemo_-_The_Continuing_Adventures_The_Incredibles_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Finding%20Nemo%20-%20The%20Continuing%20Adventures%20%2B%20The%20Incredibles%20%28USA%29.png"
+  },
+  "gba::2 Games in 1 - Golden Nugget Casino + Texas Hold 'em Poker (USA).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Golden_Nugget_Casino_Texas_Hold_em_Poker_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Golden%20Nugget%20Casino%20%2B%20Texas%20Hold%20%27em%20Poker%20%28USA%29.png"
+  },
+  "gba::2 Games in 1 - Hot Wheels - Velocity X + Hot Wheels - World Race (USA).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Hot_Wheels_-_Velocity_X_Hot_Wheels_-_World_Race_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Hot%20Wheels%20-%20Velocity%20X%20%2B%20Hot%20Wheels%20-%20World%20Race%20%28USA%29.png"
+  },
+  "gba::2 Games in 1 - Monsters, Inc. + Finding Nemo (USA).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Monsters_Inc._Finding_Nemo_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Monsters%2C%20Inc.%20%2B%20Finding%20Nemo%20%28USA%29.png"
+  },
+  "gba::2 Games in 1 - Power Rangers - Ninja Storm + Power Rangers - Time Force (USA) (En,Fr,De+En).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Power_Rangers_-_Ninja_Storm_Power_Rangers_-_Time_Force_USA_En_Fr_De_En_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Power%20Rangers%20-%20Ninja%20Storm%20%2B%20Power%20Rangers%20-%20Time%20Force%20%28USA%29%20%28En%2CFr%2CDe%2BEn%29.png"
+  },
+  "gba::2 Games in 1 - Quad Desert Fury + Monster Trucks (USA).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Quad_Desert_Fury_Monster_Trucks_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Quad%20Desert%20Fury%20%2B%20Monster%20Trucks%20%28USA%29.png"
+  },
+  "gba::2 Games in 1 - Scooby-Doo + Scooby-Doo 2 - Monsters Unleashed (USA).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Scooby-Doo_Scooby-Doo_2_-_Monsters_Unleashed_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Scooby-Doo%20%2B%20Scooby-Doo%202%20-%20Monsters%20Unleashed%20%28USA%29.png"
+  },
+  "gba::2 Games in 1 - Scooby-Doo! - Mystery Mayhem + Scooby-Doo and the Cyber Chase (USA) (En,Fr,De+En).zip": {
+    "local_cover": "/covers/gba/2_Games_in_1_-_Scooby-Doo_-_Mystery_Mayhem_Scooby-Doo_and_the_Cyber_Chase_USA_En_Fr_De_En_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Scooby-Doo%21%20-%20Mystery%20Mayhem%20%2B%20Scooby-Doo%20and%20the%20Cyber%20Chase%20%28USA%29%20%28En%2CFr%2CDe%2BEn%29.png"
+  },
+  "gba::Celeste Classic (v1.0) (homebrew).gba": {
+    "local_cover": "/covers/gba/Celeste_Classic_v1.0_homebrew_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Celeste%20Classic.png"
+  },
+  "gba::Celeste.Classic.v1.2.Homebrew.gba": {
+    "local_cover": "/covers/gba/Celeste.Classic.v1.2.Homebrew.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Celeste%20Classic.png"
+  },
+  "megadrive::3 Ninjas Kick Back (USA).zip": {
+    "local_cover": "/covers/megadrive/3_Ninjas_Kick_Back_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/3%20Ninjas%20Kick%20Back%20%28USA%29.png"
+  },
+  "megadrive::6-Pak (USA).zip": {
+    "local_cover": "/covers/megadrive/6-Pak_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/6-Pak%20%28USA%29.png"
+  },
+  "megadrive::688 Attack Sub (USA, Europe).zip": {
+    "local_cover": "/covers/megadrive/688_Attack_Sub_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/688%20Attack%20Sub%20%28USA%2C%20Europe%29.png"
+  },
+  "megadrive::Aaahh!!! Real Monsters (USA) (Beta) (1995-07-07).zip": {
+    "local_cover": "/covers/megadrive/Aaahh_Real_Monsters_USA_Beta_1995-07-07_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Aaahh%21%21%21%20Real%20Monsters%20%28USA%29.png"
+  },
+  "megadrive::Aaahh!!! Real Monsters (USA).zip": {
+    "local_cover": "/covers/megadrive/Aaahh_Real_Monsters_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Aaahh%21%21%21%20Real%20Monsters%20%28USA%29.png"
+  },
+  "megadrive::Action 52 (USA) (Unl).zip": {
+    "local_cover": "/covers/megadrive/Action_52_USA_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Action%2052%20%28USA%29%20%28Unl%29.png"
+  },
+  "megadrive::Addams Family, The (USA, Europe) (Beta).zip": {
+    "local_cover": "/covers/megadrive/Addams_Family_The_USA_Europe_Beta_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Addams%20Family%2C%20The%20%28USA%2C%20Europe%29.png"
+  },
+  "megadrive::ATP Tour Championship Tennis (USA) (Beta) (1994-05-09).zip": {
+    "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_Beta_1994-05-09_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/ATP%20Tour%20Championship%20Tennis%20%28USA%29.png"
+  },
+  "megadrive::ATP Tour Championship Tennis (USA) (Beta) (1994-07-19).zip": {
+    "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_Beta_1994-07-19_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/ATP%20Tour%20Championship%20Tennis%20%28USA%29.png"
+  },
+  "megadrive::ATP Tour Championship Tennis (USA) (Beta) (1994-07-23).zip": {
+    "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_Beta_1994-07-23_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/ATP%20Tour%20Championship%20Tennis%20%28USA%29.png"
+  },
+  "megadrive::ATP Tour Championship Tennis (USA) (Beta) (1994-08-02).zip": {
+    "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_Beta_1994-08-02_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/ATP%20Tour%20Championship%20Tennis%20%28USA%29.png"
+  },
+  "megadrive::ATP Tour Championship Tennis (USA) (Beta) (1994-08-05).zip": {
+    "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_Beta_1994-08-05_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/ATP%20Tour%20Championship%20Tennis%20%28USA%29.png"
+  },
+  "megadrive::ATP Tour Championship Tennis (USA) (Beta) (1994-08-08).zip": {
+    "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_Beta_1994-08-08_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/ATP%20Tour%20Championship%20Tennis%20%28USA%29.png"
+  },
+  "megadrive::ATP Tour Championship Tennis (USA) (Beta) (1994-09-08).zip": {
+    "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_Beta_1994-09-08_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/ATP%20Tour%20Championship%20Tennis%20%28USA%29.png"
+  },
+  "megadrive::ATP Tour Championship Tennis (USA).zip": {
+    "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/ATP%20Tour%20Championship%20Tennis%20%28USA%29.png"
+  },
+  "mastersystem::20 em 1 (Brazil).zip": {
+    "local_cover": "/covers/mastersystem/20_em_1_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/20%20em%201%20%28Brazil%29.png"
+  },
+  "mastersystem::4 PAK All Action (Australia) (Unl).zip": {
+    "local_cover": "/covers/mastersystem/4_PAK_All_Action_Australia_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/4%20PAK%20All%20Action%20%28Australia%29%20%28Unl%29.png"
+  },
+  "mastersystem::94 Super World Cup Soccer (Korea).zip": {
+    "local_cover": "/covers/mastersystem/94_Super_World_Cup_Soccer_Korea_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/94%20Super%20World%20Cup%20Soccer%20%28Korea%29%20%28En%29%20%28Unl%29.png"
+  },
+  "mastersystem::Addams Family, The (Europe).zip": {
+    "local_cover": "/covers/mastersystem/Addams_Family_The_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Addams%20Family%2C%20The%20%28Europe%29.png"
+  },
+  "mastersystem::Aerial Assault (Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Aerial_Assault_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Aerial%20Assault%20%28USA%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::After Burner (World).zip": {
+    "local_cover": "/covers/mastersystem/After_Burner_World_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/After%20Burner%20%28World%29.png"
+  },
+  "mastersystem::Air Rescue (Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Air_Rescue_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Air%20Rescue%20%28Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Aladdin (Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Aladdin_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Aladdin%20%28Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Alex Kidd - High-Tech World (USA, Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Alex_Kidd_-_High-Tech_World_USA_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Alex%20Kidd%20-%20High-Tech%20World%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Alex Kidd - The Lost Stars (World).zip": {
+    "local_cover": "/covers/mastersystem/Alex_Kidd_-_The_Lost_Stars_World_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Alex%20Kidd%20-%20The%20Lost%20Stars%20%28World%29.png"
+  },
+  "mastersystem::Alex Kidd in Miracle World (USA, Europe, Brazil) (Rev 1).zip": {
+    "local_cover": "/covers/mastersystem/Alex_Kidd_in_Miracle_World_USA_Europe_Brazil_Rev_1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Alex%20Kidd%20in%20Miracle%20World%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29%20%28Rev%201%29.png"
+  },
+  "mastersystem::Alex Kidd in Shinobi World (USA, Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Alex_Kidd_in_Shinobi_World_USA_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Alex%20Kidd%20in%20Shinobi%20World%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Alf (USA).zip": {
+    "local_cover": "/covers/mastersystem/Alf_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Alf%20%28USA%29.png"
+  },
+  "mastersystem::Alibaba and 40 Thieves (Korea) (Unl).zip": {
+    "local_cover": "/covers/mastersystem/Alibaba_and_40_Thieves_Korea_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Alibaba%20and%2040%20Thieves%20%28Korea%29%20%28En%29%20%28Unl%29.png"
+  },
+  "neogeo::2020bb.zip": {
+    "local_cover": "/covers/neogeo/2020bb.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/2020%20Super%20Baseball%20%28set%201%29.png"
+  },
+  "neogeo::3countb.zip": {
+    "local_cover": "/covers/neogeo/3countb.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/3%20Count%20Bout%20_%20Fire%20Suplex%20%28NGM-043%20~%20NGH-043%29.png"
+  },
+  "neogeo::alpham2.zip": {
+    "local_cover": "/covers/neogeo/alpham2.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Alpha%20Mission%20II%20_%20ASO%20II%20-%20Last%20Guardian%20%28NGM-007%20~%20NGH-007%29.png"
+  },
+  "neogeo::androdun.zip": {
+    "local_cover": "/covers/neogeo/androdun.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Andro%20Dunos.png"
+  },
+  "neogeo::aodk.zip": {
+    "local_cover": "/covers/neogeo/aodk.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Aggressors%20of%20Dark%20Kombat%20_%20Tsuukai%20GANGAN%20Koushinkyoku%20%28ADM-008%20~%20ADH-008%29.png"
+  },
+  "neogeo::bbust2.zip": {
+    "local_cover": "/covers/neogeo/bbust2.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Beast%20Busters%20%28World%29.png"
+  },
+  "neogeo::buriki.zip": {
+    "local_cover": "/covers/neogeo/buriki.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Titles/Brick%20Zone%20%28v1.1%2C%20Spinner%29.png"
+  },
+  "neogeo::sams64.zip": {
+    "local_cover": "/covers/neogeo/sams64.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Samurai.png"
+  },
+  "neogeo::sams64_2.zip": {
+    "local_cover": "/covers/neogeo/sams64_2.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Samurai.png"
+  },
+  "arcade::alienar.zip": {
+    "local_cover": "/covers/arcade/alienar.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Titles/Alien%20Arena.png"
+  },
+  "arcade::carpolo.zip": {
+    "local_cover": "/covers/arcade/carpolo.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Car%20Polo.png"
+  },
+  "arcade::circus.zip": {
+    "local_cover": "/covers/arcade/circus.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Circus.png"
+  },
+  "arcade::crash.zip": {
+    "local_cover": "/covers/arcade/crash.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Crash.png"
+  },
+  "arcade::fireone.zip": {
+    "local_cover": "/covers/arcade/fireone.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Fire%20One.png"
+  },
+  "arcade::gridlee.zip": {
+    "local_cover": "/covers/arcade/gridlee.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Titles/Gridlee.png"
+  },
+  "arcade::hardhat.zip": {
+    "local_cover": "/covers/arcade/hardhat.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Hard%20Hat.png"
+  },
+  "arcade::ripcord.zip": {
+    "local_cover": "/covers/arcade/ripcord.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Rip%20Cord.png"
+  },
+  "arcade::robotbwl.zip": {
+    "local_cover": "/covers/arcade/robotbwl.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Robot%20Bowl.png"
+  },
+  "arcade::sidetrac.zip": {
+    "local_cover": "/covers/arcade/sidetrac.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Side%20Trak.png"
+  },
+  "arcade::spectar.zip": {
+    "local_cover": "/covers/arcade/spectar.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Spectar%20%28revision%201%5BQ%5D%29.png"
+  },
+  "arcade::starfire.zip": {
+    "local_cover": "/covers/arcade/starfire.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Star%20Fire%20%28set%201%29.png"
+  },
+  "arcade::targ.zip": {
+    "local_cover": "/covers/arcade/targ.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Targ.png"
+  },
+  "arcade::teetert.zip": {
+    "local_cover": "/covers/arcade/teetert.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Titles/Teeter%20Torture%20%28prototype%29.png"
+  },
+  "arcade::topgunnr.zip": {
+    "local_cover": "/covers/arcade/topgunnr.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Top%20Gunner%20%28Exidy%29.png"
+  },
+  "arcade::victory.zip": {
+    "local_cover": "/covers/arcade/victory.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Victory.png"
+  },
+  "mame::alienar.zip": {
+    "local_cover": "/covers/mame/alienar.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Titles/Alien%20Arena.png"
+  },
+  "mame::carpolo.zip": {
+    "local_cover": "/covers/mame/carpolo.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Car%20Polo.png"
+  },
+  "mame::circus.zip": {
+    "local_cover": "/covers/mame/circus.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Circus.png"
+  },
+  "mame::crash.zip": {
+    "local_cover": "/covers/mame/crash.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Crash.png"
+  },
+  "mame::fireone.zip": {
+    "local_cover": "/covers/mame/fireone.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Fire%20One.png"
+  },
+  "mame::gridlee.zip": {
+    "local_cover": "/covers/mame/gridlee.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Titles/Gridlee.png"
+  },
+  "mame::hardhat.zip": {
+    "local_cover": "/covers/mame/hardhat.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Hard%20Hat.png"
+  },
+  "mame::ripcord.zip": {
+    "local_cover": "/covers/mame/ripcord.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Rip%20Cord.png"
+  },
+  "mame::robotbwl.zip": {
+    "local_cover": "/covers/mame/robotbwl.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Robot%20Bowl.png"
+  },
+  "mame::sidetrac.zip": {
+    "local_cover": "/covers/mame/sidetrac.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Side%20Trak.png"
+  },
+  "mame::spectar.zip": {
+    "local_cover": "/covers/mame/spectar.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Spectar%20%28revision%201%5BQ%5D%29.png"
+  },
+  "mame::starfire.zip": {
+    "local_cover": "/covers/mame/starfire.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Star%20Fire%20%28set%201%29.png"
+  },
+  "mame::targ.zip": {
+    "local_cover": "/covers/mame/targ.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Targ.png"
+  },
+  "mame::teetert.zip": {
+    "local_cover": "/covers/mame/teetert.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Titles/Teeter%20Torture%20%28prototype%29.png"
+  },
+  "mame::topgunnr.zip": {
+    "local_cover": "/covers/mame/topgunnr.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Top%20Gunner%20%28Exidy%29.png"
+  },
+  "mame::victory.zip": {
+    "local_cover": "/covers/mame/victory.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Victory.png"
+  },
+  "pcengine::Aero Blasters (U).pce": {
+    "local_cover": "/covers/pcengine/Aero_Blasters_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Aero%20Blasters%20%28USA%29.png"
+  },
+  "pcengine::Air Zonk (U).pce": {
+    "local_cover": "/covers/pcengine/Air_Zonk_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Air%20Zonk%20%28USA%2C%20Europe%29%20%28Wii%20U%20Virtual%20Console%29.png"
+  },
+  "pcengine::Alien Crush (U).pce": {
+    "local_cover": "/covers/pcengine/Alien_Crush_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Alien%20Crush%20%28USA%29.png"
+  },
+  "pcengine::Ballistix (U).pce": {
+    "local_cover": "/covers/pcengine/Ballistix_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Ballistix%20%28USA%29.png"
+  },
+  "pcengine::Battle Royale (U).pce": {
+    "local_cover": "/covers/pcengine/Battle_Royale_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Battle%20Royale%20%28USA%29.png"
+  },
+  "pcengine::Blazing Lazers (U).pce": {
+    "local_cover": "/covers/pcengine/Blazing_Lazers_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Blazing%20Lazers%20%28World%29%20%28Wii%20U%20Virtual%20Console%29.png"
+  },
+  "pcengine::Bloody Wolf (U).pce": {
+    "local_cover": "/covers/pcengine/Bloody_Wolf_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Bloody%20Wolf%20%28USA%29.png"
+  },
+  "pcengine::Bomberman '93 (U).pce": {
+    "local_cover": "/covers/pcengine/Bomberman_93_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Bomberman%20%2793%20%28USA%2C%20Europe%29%20%28Wii%20U%20Virtual%20Console%29.png"
+  },
+  "pcengine::Bomberman (U).pce": {
+    "local_cover": "/covers/pcengine/Bomberman_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Bomberman%20%28USA%29.png"
+  },
+  "pcengine::Bonk III - Bonk's Big Adventure (U).pce": {
+    "local_cover": "/covers/pcengine/Bonk_III_-_Bonk_s_Big_Adventure_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Bonk%203%20-%20Bonk%27s%20Big%20Adventure%20%28USA%2C%20Europe%29%20%28Wii%20U%20Virtual%20Console%29.png"
+  },
+  "pcengine::Bonk's Adventure (U).pce": {
+    "local_cover": "/covers/pcengine/Bonk_s_Adventure_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Bonk%27s%20Adventure%20%28USA%2C%20Europe%29%20%28Wii%20U%20Virtual%20Console%29.png"
+  },
+  "pcengine::Bonk's Revenge (U).pce": {
+    "local_cover": "/covers/pcengine/Bonk_s_Revenge_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Bonk%27s%20Revenge%20%28USA%2C%20Europe%29%20%28Wii%20Virtual%20Console%29.png"
+  },
+  "pcengine::Boxy Boy (U).pce": {
+    "local_cover": "/covers/pcengine/Boxy_Boy_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Boxyboy%20%28USA%29.png"
+  },
+  "pcengine::Bravoman (U).pce": {
+    "local_cover": "/covers/pcengine/Bravoman_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Bravoman%20%28USA%29.png"
+  },
+  "atari2600::Activision Decathlon, The (USA).a26": {
+    "local_cover": "/covers/atari2600/Activision_Decathlon_The_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Activision%20Decathlon%2C%20The%20%28USA%29.png"
+  },
+  "atari2600::Adventure (USA).a26": {
+    "local_cover": "/covers/atari2600/Adventure_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Adventure%20%28USA%29.png"
+  },
+  "atari2600::Adventure_USA_.a26": {
+    "local_cover": "/covers/atari2600/Adventure_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Adventure%20%28USA%29.png"
+  },
+  "atari2600::Adventures of Tron (USA).a26": {
+    "local_cover": "/covers/atari2600/Adventures_of_Tron_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Adventures%20of%20TRON%20%28USA%29.png"
+  },
+  "atari2600::Air Raid (USA).a26": {
+    "local_cover": "/covers/atari2600/Air_Raid_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Air%20Raid%20%28USA%29.png"
+  },
+  "atari2600::Air Raiders (USA).a26": {
+    "local_cover": "/covers/atari2600/Air_Raiders_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Air%20Raiders%20%28USA%29.png"
+  },
+  "atari2600::Air-Sea Battle (USA).a26": {
+    "local_cover": "/covers/atari2600/Air-Sea_Battle_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Air-Sea%20Battle%20%281977%29%28Atari%20-%20Sears%29%28NTSC%29%5Baka%20Target%20Fun%20%28Anti-Aircraft%29%5D%5BCX2602%2C%206-99802%2C%2049-75102%5D.png"
+  },
+  "atari2600::Amidar (USA).a26": {
+    "local_cover": "/covers/atari2600/Amidar_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Amidar%20%28USA%29.png"
+  },
+  "atari2600::Armor Ambush (USA).a26": {
+    "local_cover": "/covers/atari2600/Armor_Ambush_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Armor%20Ambush%20%28USA%29.png"
+  },
+  "atari2600::Artillery Duel (USA).a26": {
+    "local_cover": "/covers/atari2600/Artillery_Duel_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Artillery%20Duel%20%28USA%29.png"
+  },
+  "atari2600::Asterix (Europe).a26": {
+    "local_cover": "/covers/atari2600/Asterix_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Asterix%20%281983%29%28Atari%29%28NTSC%29%28proto%29%5Baka%20Taz%5D%5BCX2696%5D.png"
+  },
+  "atari2600::Asteroids (USA).a26": {
+    "local_cover": "/covers/atari2600/Asteroids_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Asteroids%20%28USA%29.png"
+  },
+  "atari2600::Astroblast (USA) (Rev-A).a26": {
+    "local_cover": "/covers/atari2600/Astroblast_USA_Rev-A_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Astroblast%20%28USA%29.png"
+  },
+  "atari2600::Atlantis (USA).a26": {
+    "local_cover": "/covers/atari2600/Atlantis_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Atlantis%20%28USA%29.png"
+  },
+  "atari2600::Bank Heist (USA).a26": {
+    "local_cover": "/covers/atari2600/Bank_Heist_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Bank%20Heist%20%28USA%29.png"
+  },
+  "atari2600::BMX Air Master (USA).a26": {
+    "local_cover": "/covers/atari2600/BMX_Air_Master_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/BMX%20Air%20Master%20%28USA%29.png"
+  },
+  "scummvm::Beneath_a_Steel_Sky_Freeware.zip": {
+    "local_cover": "/covers/scummvm/Beneath_a_Steel_Sky_Freeware.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/ScummVM/master/Named_Boxarts/Beneath%20a%20Steel%20Sky.png"
+  },
+  "scummvm::Flight_of_the_Amazon_Queen_Freeware.zip": {
+    "local_cover": "/covers/scummvm/Flight_of_the_Amazon_Queen_Freeware.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/ScummVM/master/Named_Boxarts/Flight%20of%20the%20Amazon%20Queen.png"
+  },
+  "scummvm::Lure_of_the_Temptress_Freeware.zip": {
+    "local_cover": "/covers/scummvm/Lure_of_the_Temptress_Freeware.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/ScummVM/master/Named_Boxarts/Lure%20of%20the%20Temptress.png"
+  }
+}

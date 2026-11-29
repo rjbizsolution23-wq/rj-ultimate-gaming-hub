@@ -547,10 +547,10 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
       box-shadow: 0 16px 36px rgba(0, 240, 255, 0.22);
     }
 
-    /* GENERATED CARTRIDGE BOX-ART HEADER */
+    /* GENERATED CARTRIDGE BOX-ART HEADER + REAL RETAIL BOX-ART IMAGE */
     .card-art {
-      height: 148px;
-      padding: 14px 16px;
+      height: 195px;
+      padding: 12px 14px;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -558,14 +558,27 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
       overflow: hidden;
       cursor: pointer;
     }
+    .cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+    .game-card:hover .cover-img {
+      transform: scale(1.07);
+    }
     .card-art::after {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.22), transparent 45%),
-        linear-gradient(180deg, transparent 40%, rgba(10, 15, 29, 0.92) 100%);
+        linear-gradient(180deg, rgba(4, 6, 11, 0.55) 0%, transparent 32%, rgba(4, 6, 11, 0.45) 62%, rgba(8, 12, 24, 0.96) 100%);
       pointer-events: none;
+      z-index: 1;
     }
     .art-top {
       position: relative;
@@ -1192,7 +1205,12 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
       document.getElementById('heroSysPill').textContent = `${game.short_sys} • ${game.gen_label}`;
       document.getElementById('heroGenLabel').textContent = game.system_label;
       document.getElementById('heroCardTitle').textContent = game.pretty_title;
-      document.getElementById('heroArtCard').style.background = game.grad;
+      const heroCard = document.getElementById('heroArtCard');
+      if (game.cover_url) {
+        heroCard.style.background = `linear-gradient(180deg, rgba(6,9,18,0.45) 0%, rgba(6,9,18,0.92) 100%), url("${game.cover_url}") center/cover no-repeat`;
+      } else {
+        heroCard.style.background = game.grad;
+      }
     }
 
     function cycleFeaturedHero() {
@@ -1287,13 +1305,17 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
         const eShort = g.short_sys.replace(/'/g, "\\'");
         const eFile = g.filename.replace(/'/g, "\\'");
 
+        const imgTag = g.cover_url
+          ? `<img src="${g.cover_url}" alt="${eTitle}" class="cover-img" loading="lazy" onerror="this.style.display='none'" />`
+          : `<div class="art-watermark">${g.short_sys}</div>`;
+
         return `<div class="game-card" onmouseenter="playSfx('hover')">
           <div class="card-art" style="background:${g.grad}" onclick="requireMemberOrRun(() => launchCloudGame('${eCore}', '${eUrl}', '${eTitle}', '${eSys}', '${eId}', '${eShort}'))">
+            ${imgTag}
             <div class="art-top">
               <span class="console-pill">${g.short_sys}</span>
               <button class="fav-btn ${isFav ? 'active' : ''}" title="Favorite Game" onclick="toggleFavorite(event, '${eId}')">${isFav ? '❤️' : '🤍'}</button>
             </div>
-            <div class="art-watermark">${g.short_sys}</div>
             <div class="art-bottom">
               <div class="art-gen">${g.gen_label}</div>
               <div class="art-title">${g.pretty_title}</div>
@@ -1414,6 +1436,14 @@ def build_dist() -> None:
     (DIST_DIR / "roms").mkdir(parents=True, exist_ok=True)
 
     all_games = play_ui.scan_all_playable_games()
+    covers_manifest_path = HUB_ROOT / "configs" / "covers_manifest.json"
+    covers_manifest = json.loads(covers_manifest_path.read_text(encoding="utf-8")) if covers_manifest_path.exists() else {}
+
+    # Copy downloaded covers/ directory into cloudflare-dist/covers/
+    src_covers_dir = HUB_ROOT / "covers"
+    if src_covers_dir.exists():
+        shutil.copytree(src_covers_dir, DIST_DIR / "covers", dirs_exist_ok=True)
+
     cloud_games = []
     total_bytes = 0
 
@@ -1433,6 +1463,7 @@ def build_dist() -> None:
         total_bytes += fsize
 
         cmeta = CONSOLE_META.get(sys_id, {"short": sys_id.upper(), "gen": "RETRO SYSTEM", "grad": "linear-gradient(135deg, #2563eb, #0f172a)", "accent": "#38bdf8"})
+        cov_entry = covers_manifest.get(g["id"], {})
         g_copy = dict(g)
         g_copy["ejs_core"] = EJS_CORE_MAP[sys_id]
         g_copy["rom_url"] = f"/roms/{urllib.parse.quote(sys_id)}/{urllib.parse.quote(src.name)}"
@@ -1440,6 +1471,7 @@ def build_dist() -> None:
         g_copy["short_sys"] = cmeta["short"]
         g_copy["gen_label"] = cmeta["gen"]
         g_copy["grad"] = cmeta["grad"]
+        g_copy["cover_url"] = cov_entry.get("local_cover") or cov_entry.get("remote_cover") or ""
         cloud_games.append(g_copy)
 
     (DIST_DIR / "games.json").write_text(json.dumps({"games": cloud_games}, indent=2), encoding="utf-8")

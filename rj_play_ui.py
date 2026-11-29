@@ -672,6 +672,19 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
             self.wfile.write(raw)
         elif self.path == "/api/games":
             self._send_json({"games": scan_all_playable_games()})
+        elif self.path.startswith("/covers/"):
+            rel = urllib.parse.unquote(self.path[len("/covers/"):]).lstrip("/\\")
+            cov_f = (HUB_ROOT / "covers" / rel).resolve()
+            if cov_f.exists() and cov_f.is_file() and str(cov_f).startswith(str((HUB_ROOT / "covers").resolve())):
+                data = cov_f.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Cache-Control", "public, max-age=86400")
+                self.end_headers()
+                self.wfile.write(data)
+            else:
+                self.send_error(404)
         elif self.path.startswith("/roms/"):
             rel = urllib.parse.unquote(self.path[len("/roms/"):]).lstrip("/\\")
             rom_f = (ROMS_DIR / rel).resolve()

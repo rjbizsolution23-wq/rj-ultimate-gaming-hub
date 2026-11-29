@@ -1,6 +1,7 @@
 # Ignore downloaded cache archives and large binary dumps while tracking all source code, agents, manifests, and scripts
 tools/downloads/
 cloudflare-dist/
+covers/
 launchers/
 emulators/
 cores/*.dll
