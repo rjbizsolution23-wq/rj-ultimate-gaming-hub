@@ -19,6 +19,7 @@ sys.path.insert(0, str(HUB_ROOT))
 
 import rj_gaming_mcp_server as mcp
 import rj_mod_studio as mod
+import rj_play_ui as play_ui
 
 
 class TestRJGamingHub(unittest.TestCase):
@@ -59,6 +60,13 @@ class TestRJGamingHub(unittest.TestCase):
         tools = resp["result"]["tools"]
         tool_names = {t["name"] for t in tools}
         self.assertEqual(tool_names, {"arcade_status", "turbo_boost", "patch_rom", "verify_bios", "list_swarm"})
+
+    def test_play_ui_game_scanner(self) -> None:
+        games = play_ui.scan_all_playable_games()
+        self.assertGreaterEqual(len(games), 150)
+        systems_present = {g["system"] for g in games}
+        for expected_sys in ("nes", "snes", "gba", "gb", "gbc", "megadrive", "mastersystem", "neogeo", "pcengine", "atari2600", "mame"):
+            self.assertIn(expected_sys, systems_present)
 
 
 if __name__ == "__main__":
