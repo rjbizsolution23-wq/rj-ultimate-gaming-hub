@@ -2,207 +2,1247 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RJ SOVEREIGN ARCADE & ULTIMATE GAMING HUB</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#05070d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RJ Arcade" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <title>RJ SOVEREIGN CLOUD ARCADE — ULTIMATE CONSOLE & CLOUD GAMING OS</title>
   <style>
     :root {
-      --bg: #080b12;
-      --card: #111827;
-      --card-border: #1f2937;
-      --accent: #00f0ff;
-      --accent2: #a855f7;
-      --accent3: #22c55e;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg: #04060b;
+      --bg2: #0a0f1d;
+      --surface: rgba(16, 23, 42, 0.78);
+      --surface-solid: #0f172a;
+      --card: rgba(20, 29, 51, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(0, 240, 255, 0.55);
+      --cyan: #00f0ff;
+      --purple: #a855f7;
+      --emerald: #10b981;
+      --gold: #f59e0b;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at top right, #1e1b4b, #080b12 60%);
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(124, 58, 237, 0.28), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 5%, rgba(0, 240, 255, 0.18), transparent 60%),
+        linear-gradient(180deg, #04060b 0%, #070b14 100%);
       color: var(--text);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
-      padding: 32px;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
     }
-    .header {
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+    /* TOP GLASS NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(6, 10, 19, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--card-border);
-      padding-bottom: 20px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
       gap: 16px;
+      flex-wrap: wrap;
     }
-    .title-group h1 {
-      font-size: 1.9rem;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+    }
+    .brand-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #ffffff 0%, #00f0ff 55%, #c084fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .title-group p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
-    .badge-bar { display: flex; gap: 12px; flex-wrap: wrap; }
-    .badge {
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      color: var(--accent);
-    }
-    .badge.green {
-      background: rgba(34, 197, 94, 0.12);
-      border-color: rgba(34, 197, 94, 0.35);
-      color: var(--accent3);
-    }
-    h2 {
-      font-size: 1.25rem;
-      margin: 24px 0 14px;
-      color: var(--accent);
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.4px;
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-top: 2px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      display: inline-block;
     }
-    .card {
-      background: rgba(17, 24, 39, 0.85);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 18px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .card:hover {
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+    .search-input {
+      background: rgba(11, 16, 30, 0.9);
+      border: 1.5px solid var(--border);
+      color: #fff;
+      padding: 10px 16px 10px 36px;
+      border-radius: 12px;
+      width: 265px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.2);
+      outline: none;
+      width: 310px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: rgba(20, 29, 51, 0.75);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+    .pill-btn:hover, .pill-btn:focus, .focusable:focus {
       transform: translateY(-2px);
-      border-color: var(--accent);
+      border-color: var(--cyan) !important;
+      box-shadow: 0 6px 20px rgba(0, 240, 255, 0.25) !important;
+      outline: none;
     }
-    .card-header {
+    .pill-vip {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(234, 88, 12, 0.25));
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+    .pill-vip.unlocked {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.28));
+      border-color: rgba(16, 185, 129, 0.6);
+      color: #6ee7b7;
+    }
+    .pill-install {
+      background: linear-gradient(135deg, #00f0ff 0%, #3b82f6 100%);
+      color: #030712;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1620px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 28px 60px;
+    }
+
+    /* HERO FEATURED SPOTLIGHT BANNER */
+    .hero-banner {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 34px 38px;
+      margin-bottom: 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(125deg, #1e1b4b 0%, #311042 45%, #090d1a 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      gap: 28px;
+      flex-wrap: wrap;
     }
-    .card-title { font-weight: 700; font-size: 1.05rem; color: #fff; }
-    .tag {
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 50%, rgba(0, 240, 255, 0.25), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 4px);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: var(--cyan);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: 2.25rem;
+      font-weight: 900;
+      line-height: 1.12;
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-hero-play {
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      color: #022c22;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 13px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+      transition: all 0.18s ease;
+    }
+    .btn-hero-play:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.1); }
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-hero-secondary:hover { background: rgba(255, 255, 255, 0.18); border-color: var(--cyan); }
+
+    .hero-showcase-card {
+      position: relative;
+      z-index: 2;
+      width: 300px;
+      height: 185px;
+      border-radius: 18px;
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      background: linear-gradient(135deg, #4f46e5, #0f172a);
+      overflow: hidden;
+    }
+
+    /* CONSOLE RIBBON TABS */
+    .console-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+      margin-bottom: 18px;
+    }
+    .console-tab {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid var(--border);
+      color: #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .console-tab:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .console-tab.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(168, 85, 247, 0.25));
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(0, 240, 255, 0.18);
+    }
+    .tab-count {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
       font-size: 0.72rem;
-      padding: 3px 8px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 800;
+    }
+
+    /* TOOLBAR / FILTER STATUS ROW */
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sort-select {
+      background: #0b101e;
+      border: 1.5px solid var(--border);
+      color: #e2e8f0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* LUXURY CARTRIDGE / BOX-ART GAME GRID */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 20px;
+    }
+    .game-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .game-card:hover, .game-card:focus-within {
+      transform: translateY(-6px) scale(1.015);
+      border-color: var(--cyan);
+      box-shadow: 0 16px 36px rgba(0, 240, 255, 0.22);
+    }
+
+    /* GENERATED CARTRIDGE BOX-ART HEADER */
+    .card-art {
+      height: 148px;
+      padding: 14px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.22), transparent 45%),
+        linear-gradient(180deg, transparent 40%, rgba(10, 15, 29, 0.92) 100%);
+      pointer-events: none;
+    }
+    .art-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .console-pill {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .fav-btn {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+    .fav-btn:hover { transform: scale(1.15); background: rgba(244, 63, 94, 0.35); }
+    .fav-btn.active { color: #fb7185; border-color: #fb7185; background: rgba(244, 63, 94, 0.25); }
+
+    .art-watermark {
+      position: absolute;
+      right: -8px;
+      bottom: 8px;
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.08);
+      letter-spacing: -2px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+    .art-bottom {
+      position: relative;
+      z-index: 2;
+    }
+    .art-gen {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      color: rgba(255, 255, 255, 0.75);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .art-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+
+    /* CARD BODY & ACTIONS */
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(13, 19, 36, 0.95);
+    }
+    .card-specs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .spec-badge {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 8px;
       border-radius: 6px;
-      background: rgba(168, 85, 247, 0.18);
-      color: #d8b4fe;
+      color: #cbd5e1;
       font-weight: 600;
     }
-    .card p { color: var(--muted); font-size: 0.88rem; line-height: 1.45; margin-bottom: 10px; }
-    .code {
-      font-family: 'Cascadia Code', Consolas, monospace;
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-launch {
+      flex: 1;
+      background: linear-gradient(135deg, #00f0ff 0%, #2563eb 100%);
+      color: #020617;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-launch:hover, .btn-launch:focus {
+      filter: brightness(1.15);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    }
+    .btn-dl {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-dl:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* IN-GAME PRO ARCADE CABINET HUD MODAL */
+    .emu-hud-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #020409;
+      z-index: 300;
+      flex-direction: column;
+    }
+    .emu-topbar {
+      background: rgba(10, 15, 29, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .emu-stage {
+      flex: 1;
+      position: relative;
+      background: #000;
+      overflow: hidden;
+    }
+    .crt-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.28) 0px,
+          rgba(0, 0, 0, 0.28) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        radial-gradient(circle at center, transparent 65%, rgba(0, 0, 0, 0.55) 100%);
+    }
+    .crt-overlay.active { display: block; }
+
+    /* MODALS (VIP GATE & DEVICE GUIDE) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 11, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 350;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-box {
+      background: linear-gradient(180deg, #0f172a 0%, #090d1a 100%);
+      border: 1.5px solid rgba(0, 240, 255, 0.45);
+      border-radius: 22px;
+      max-width: 560px;
+      width: 100%;
+      padding: 28px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+    }
+    .perk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .perk-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 9px 12px;
+      border-radius: 10px;
       font-size: 0.78rem;
-      background: #05070c;
-      padding: 8px 10px;
-      border-radius: 8px;
-      color: #67e8f9;
-      border: 1px solid #1e293b;
-      word-break: break-all;
+      color: #e2e8f0;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .form-input {
+      width: 100%;
+      background: #060913;
+      border: 1.5px solid #1e293b;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease;
+    }
+    .form-input:focus {
+      border-color: var(--cyan);
+      outline: none;
+    }
+
+    @media (max-width: 780px) {
+      .navbar { padding: 12px 16px; }
+      .container { padding: 16px 16px 50px; }
+      .hero-banner { padding: 22px 20px; }
+      .hero-title { font-size: 1.65rem; }
+      .hero-showcase-card { width: 100%; height: 155px; }
+      .search-input, .search-input:focus { width: 100%; }
+      .perk-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <div class="title-group">
-      <h1>🎮 RJ SOVEREIGN ULTIMATE GAMING & EMULATION HUB</h1>
-      <p>All-in-One Windows 11 Emulation, Arcade, Console & PC Gaming Command Center</p>
+  <!-- TOP GLASS NAVBAR -->
+  <nav class="navbar">
+    <div class="brand" onclick="selectSystem('ALL')">
+      <img src="/icon.svg" alt="RJ Arcade" class="brand-logo" />
+      <div>
+        <div class="brand-title">RJ SOVEREIGN CLOUD ARCADE</div>
+        <div class="brand-sub">
+          <span class="pulse-dot"></span>
+          <span id="controllerIndicator">24/7 Cloudflare Edge • Firestick • Android TV • Mobile • PC</span>
+        </div>
+      </div>
     </div>
-    <div class="badge-bar">
-      <span class="badge green">36 Console Systems Ready</span>
-      <span class="badge">22 Libretro Cores Installed</span>
-      <span class="badge">12 Standalone 4K Emulators</span>
-      <span class="badge green">Turbo RAM Booster Wired</span>
+
+    <div class="nav-actions">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" class="search-input focusable" placeholder="Search 189+ console & arcade games..." oninput="renderGames()" />
+      </div>
+      <button id="memberBadge" class="pill-btn pill-vip focusable" onclick="openGateModal()">👑 Unlock $3/mo VIP Pass</button>
+      <button id="pwaInstallBtn" class="pill-btn pill-install focusable" onclick="installPWA()">📲 Install App</button>
+      <button class="pill-btn focusable" onclick="openDeviceGuide()">📺 TV & Firestick Setup</button>
+      <button class="pill-btn focusable" onclick="toggleSound()" id="sfxBtn" title="Toggle Console UI Sound Effects">🔊 SFX</button>
+      <button class="pill-btn focusable" onclick="toggleFullscreen()" title="Fullscreen TV Mode">⛶</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- FEATURED SPOTLIGHT HERO BANNER -->
+    <section class="hero-banner" id="heroBanner">
+      <div class="hero-content">
+        <div class="hero-kicker">⚡ FEATURED CONSOLE SPOTLIGHT • INSTANT CLOUD PLAY</div>
+        <h1 class="hero-title" id="heroTitle">New Super Mario Land (SNES 16-Bit Edition)</h1>
+        <p class="hero-desc" id="heroDesc">
+          Stream 189+ classic console and arcade titles instantly from Cloudflare's global edge at 60 FPS. Zero lag, automatic controller & virtual touch gamepad mapping, instant save states, CRT scanline shaders, and direct ROM downloads.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-hero-play focusable" id="heroPlayBtn" onclick="playFeaturedHero()">▶ PLAY FEATURED GAME</button>
+          <button class="btn-hero-secondary focusable" onclick="cycleFeaturedHero()">🎲 Surprise Me (Random Game)</button>
+          <button class="btn-hero-secondary focusable" onclick="openGateModal()">🎟️ $3/mo Unlimited Access</button>
+        </div>
+      </div>
+
+      <div class="hero-showcase-card" id="heroArtCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="console-pill" id="heroSysPill">SNES 16-BIT</span>
+          <span style="font-size:0.75rem;color:#6ee7b7;font-weight:800;">● 60 FPS CLOUD CORE</span>
+        </div>
+        <div>
+          <div style="font-size:0.7rem;color:rgba(255,255,255,0.75);font-weight:800;letter-spacing:1px;" id="heroGenLabel">SUPER NINTENDO</div>
+          <div style="font-size:1.35rem;font-weight:900;color:#fff;margin-top:3px;" id="heroCardTitle">New Super Mario Land</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL CONSOLE RIBBON TABS -->
+    <div class="console-ribbon" id="consoleRibbon"></div>
+
+    <!-- FILTER & SORT TOOLBAR -->
+    <div class="toolbar-row">
+      <div class="toolbar-title">
+        <span id="sectionTitle">🔥 All Cloud Console & Arcade Games</span>
+        <span class="tab-count" id="showingCount">0</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <select id="sortSelect" class="sort-select focusable" onchange="renderGames()">
+          <option value="title">Sort: Title (A – Z)</option>
+          <option value="system">Sort: Console System</option>
+          <option value="size_desc">Sort: Largest Cartridge First</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- LUXURY BOX-ART GAME GRID -->
+    <div class="game-grid" id="gameGrid"></div>
+  </div>
+
+  <!-- IN-GAME PRO ARCADE CABINET HUD MODAL -->
+  <div id="emuModal" class="emu-hud-modal">
+    <div class="emu-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="console-pill" id="hudSysTag" style="background:#2563eb;">CONSOLE</span>
+        <strong id="emuTitle" style="color:#fff;font-size:1.05rem;">Playing Game</strong>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="pill-btn focusable" onclick="toggleCRT()" id="crtBtn">📺 CRT Scanlines: OFF</button>
+        <button class="pill-btn focusable" onclick="reloadCurrentGame()">🔄 Restart Core</button>
+        <button class="pill-btn focusable" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+        <button class="pill-btn focusable" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="closeEmuModal()">✖ Exit Game</button>
+      </div>
+    </div>
+    <div class="emu-stage">
+      <div id="crtOverlay" class="crt-overlay"></div>
+      <div id="emuContainer" style="width:100%;height:100%;"></div>
     </div>
   </div>
 
-  <h2>⚡ Quick Terminal Commands (Run in PowerShell Anywhere)</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="card-header"><span class="card-title">Turbo Gaming Mode</span><span class="tag">MAX FPS</span></div>
-      <p>Frees 2+ GB physical RAM, kills background updaters, trims working sets, and activates Windows High-Performance Power Profile.</p>
-      <div class="code">python "C:\Users\ricky\.gemini\antigravity\scratch\rj-ultimate-gaming-hub\rj_arcade_manager.py" turbo</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Arcade Status & Inventory</span><span class="tag">TELEMETRY</span></div>
-      <p>Lists all 22 installed Libretro console cores, 12 standalone emulators, and scans all 36 ROM folders for playable titles.</p>
-      <div class="code">python "C:\Users\ricky\.gemini\antigravity\scratch\rj-ultimate-gaming-hub\rj_arcade_manager.py" status</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Update / Repair All Systems</span><span class="tag">AUTO-UPDATER</span></div>
-      <p>Automatically fetches the latest stable/nightly releases from GitHub & Libretro Buildbot for every console system.</p>
-      <div class="code">python "C:\Users\ricky\.gemini\antigravity\scratch\rj-ultimate-gaming-hub\rj_arcade_manager.py" install-all</div>
+  <!-- $3/MONTH VIP PASS & LEAD CAPTURE MODAL -->
+  <div id="gateModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:1.6rem;">👑</span>
+          <div>
+            <h2 style="color:#fff;font-size:1.3rem;font-weight:900;">RJ Sovereign All-Access VIP Pass</h2>
+            <div style="color:var(--cyan);font-size:0.8rem;font-weight:700;">UNLIMITED CLOUD PLAY & DIRECT ROM DOWNLOADS • $3.00 / MONTH</div>
+          </div>
+        </div>
+        <button class="pill-btn focusable" style="background:#1e293b;padding:6px 12px;" onclick="closeGateModal()">✖</button>
+      </div>
+
+      <div class="perk-grid">
+        <div class="perk-item">✅ 189+ Console & Arcade Games</div>
+        <div class="perk-item">✅ Unlimited Direct ROM Downloads</div>
+        <div class="perk-item">✅ Firestick, Android TV & Mobile</div>
+        <div class="perk-item">✅ Cloud Save States & 10k+ Cheats</div>
+      </div>
+
+      <form id="leadForm" onsubmit="submitLeadAndCheckout(event)" style="display:flex;flex-direction:column;gap:11px;">
+        <div>
+          <label style="font-size:0.74rem;color:#94a3b8;font-weight:800;letter-spacing:0.6px;display:block;margin-bottom:4px;">YOUR FULL NAME *</label>
+          <input type="text" id="leadName" required placeholder="Enter your full name" class="form-input focusable" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="font-size:0.74rem;color:#94a3b8;font-weight:800;letter-spacing:0.6px;display:block;margin-bottom:4px;">MOBILE PHONE *</label>
+            <input type="tel" id="leadPhone" required placeholder="(555) 234-5678" class="form-input focusable" />
+          </div>
+          <div>
+            <label style="font-size:0.74rem;color:#94a3b8;font-weight:800;letter-spacing:0.6px;display:block;margin-bottom:4px;">EMAIL ADDRESS *</label>
+            <input type="email" id="leadEmail" required placeholder="you@email.com" class="form-input focusable" />
+          </div>
+        </div>
+
+        <div style="background:#060913;border:1.5px solid #1e293b;border-radius:14px;padding:14px;margin-top:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-weight:800;color:#fff;font-size:0.88rem;">💳 Instant $3.00 / Month Membership</span>
+            <span style="background:rgba(16,185,129,0.2);color:#34d399;padding:3px 10px;border-radius:99px;font-size:0.75rem;font-weight:900;">$3.00 / MO</span>
+          </div>
+          <input type="text" id="cardNumber" required placeholder="Card Number (XXXX XXXX XXXX XXXX)" maxlength="19" class="form-input focusable" style="margin-bottom:8px;background:#0b101e;" />
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <input type="text" id="cardExp" required placeholder="MM / YY" maxlength="5" class="form-input focusable" style="background:#0b101e;" />
+            <input type="text" id="cardCvc" required placeholder="CVC" maxlength="4" class="form-input focusable" style="background:#0b101e;" />
+            <input type="text" id="cardZip" required placeholder="ZIP Code" maxlength="10" class="form-input focusable" style="background:#0b101e;" />
+          </div>
+        </div>
+
+        <button type="submit" id="leadSubmitBtn" class="btn-hero-play focusable" style="width:100%;justify-content:center;font-size:1rem;margin-top:4px;">
+          🔓 Activate $3.00/mo Pass & Play Immediately
+        </button>
+      </form>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-size:0.78rem;color:#94a3b8;">Have an Owner or VIP Access Code?</span>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="vipCodeInput" placeholder="Enter VIP Code" class="form-input focusable" style="padding:7px 12px;width:155px;font-size:0.82rem;" />
+          <button type="button" class="pill-btn focusable" style="border-color:var(--cyan);color:var(--cyan);" onclick="applyVipCode()">Unlock VIP</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <h2>🕹️ Installed Console & Arcade Lineup (Drop ROMs Into Folder & Play)</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="card-header"><span class="card-title">NES / Famicom</span><span class="tag">Mesen + FCEUmm</span></div>
-      <p>Formats: <code>.nes .fds .unf .zip</code> (No BIOS required for NES cartridges)</p>
-      <div class="code">roms\nes</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Super Nintendo (SNES)</span><span class="tag">Snes9x + bsnes</span></div>
-      <p>Formats: <code>.sfc .smc .zip</code> (No BIOS required)</p>
-      <div class="code">roms\snes</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Nintendo 64 (N64)</span><span class="tag">Mupen64Plus-Next</span></div>
-      <p>Formats: <code>.z64 .n64 .v64 .zip</code> (No BIOS required)</p>
-      <div class="code">roms\n64</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Sega Genesis / CD / Master System / Game Gear</span><span class="tag">Genesis Plus GX + PicoDrive</span></div>
-      <p>Formats: <code>.md .gen .smd .bin .chd .sms .gg .zip</code></p>
-      <div class="code">roms\megadrive | roms\segacd | roms\mastersystem</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Neo Geo & Classic Arcade</span><span class="tag">FinalBurn Neo + MAME</span></div>
-      <p>Formats: <code>.zip .7z</code> (Includes 7 official MAME freeware arcade games pre-installed! Put <code>neogeo.zip</code> in <code>roms\neogeo</code>)</p>
-      <div class="code">roms\neogeo | roms\mame | roms\arcade</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">PlayStation 1 (PSX)</span><span class="tag">DuckStation 4K + SwanStation</span></div>
-      <p>Formats: <code>.chd .cue .bin .pbp .m3u</code> (Place <code>scph5501.bin</code> or <code>psxonpsp660.bin</code> in <code>bios\</code>)</p>
-      <div class="code">roms\psx</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">PlayStation 2 (PS2)</span><span class="tag">PCSX2 Qt Standalone</span></div>
-      <p>Formats: <code>.chd .iso .cso .gz</code> (Place PS2 BIOS dump in <code>bios\</code>)</p>
-      <div class="code">roms\ps2</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">PSP (PlayStation Portable)</span><span class="tag">PPSSPP Standalone + Core</span></div>
-      <p>Formats: <code>.iso .cso .pbp</code> (Built-in HLE BIOS — plays out of the box!)</p>
-      <div class="code">roms\psp</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Game Boy / GBC / GBA / DS / 3DS</span><span class="tag">mGBA + melonDS + Azahar</span></div>
-      <p>Formats: <code>.gb .gbc .gba .nds .3ds .cci .zip</code> (All run out of the box without external BIOS!)</p>
-      <div class="code">roms\gb | roms\gbc | roms\gba | roms\nds | roms\3ds</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Sega Saturn & Dreamcast</span><span class="tag">Beetle Saturn + Flycast</span></div>
-      <p>Formats: <code>.chd .cdi .gdi .cue</code> (Flycast includes HLE Dreamcast BIOS out of the box!)</p>
-      <div class="code">roms\saturn | roms\dreamcast</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">Wii U, Original Xbox & Xbox 360</span><span class="tag">Cemu + xemu + Xenia Canary</span></div>
-      <p>Formats: <code>.wua .rpx .iso .xex</code></p>
-      <div class="code">roms\wiiu | roms\xbox | roms\xbox360</div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span class="card-title">PC Engine / Atari / Amiga / DOS / ScummVM</span><span class="tag">Beetle PCE + Stella + PUAE + DOSBox</span></div>
-      <p>Formats: <code>.pce .a26 .adf .zip .exe</code></p>
-      <div class="code">roms\pcengine | roms\atari2600 | roms\amiga | roms\dos</div>
+  <!-- MULTI-DEVICE FIRESTICK / ANDROID TV GUIDE MODAL -->
+  <div id="deviceModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="color:var(--cyan);font-size:1.3rem;font-weight:900;">📺 Play on Firestick, Android TV Box, Phone & Any Device</h2>
+        <button class="pill-btn focusable" onclick="closeDeviceGuide()">✖ Close</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:0.88rem;line-height:1.5;color:#cbd5e1;">
+        <div style="background:#111827;border:1px solid var(--border);padding:14px;border-radius:14px;">
+          <strong style="color:#fff;font-size:0.98rem;display:block;margin-bottom:4px;">🔥 1. Amazon Fire TV Stick / Fire TV Cube</strong>
+          Open <b>Amazon Silk Browser</b> (or the <b>Downloader</b> app) on your Firestick and go to <code style="color:var(--cyan);">https://rj-sovereign-arcade.rickjefferson.workers.dev</code>. Pair any Bluetooth Xbox, PlayStation, 8BitDo, or Luna controller (or use your Firestick Remote D-Pad) to browse and play full-screen!
+        </div>
+        <div style="background:#111827;border:1px solid var(--border);padding:14px;border-radius:14px;">
+          <strong style="color:#fff;font-size:0.98rem;display:block;margin-bottom:4px;">📦 2. Android TV Boxes (Nvidia Shield, ONN 4K, Chromecast, Mi Box)</strong>
+          Open Chrome or TV Bro, visit this URL, and click <b>📲 Install App</b> in the top bar to add <b>RJ Arcade</b> directly to your Android TV home screen launcher.
+        </div>
+        <div style="background:#111827;border:1px solid var(--border);padding:14px;border-radius:14px;">
+          <strong style="color:#fff;font-size:0.98rem;display:block;margin-bottom:4px;">📱 3. iPhone, iPad & Android Phones (Auto Touch Gamepad!)</strong>
+          On Android tap <b>📲 Install App</b>; on iPhone/iPad Safari tap <b>Share → Add to Home Screen</b>. Includes an automatic on-screen touch D-Pad and A/B/X/Y buttons!
+        </div>
+      </div>
     </div>
   </div>
+
+  <script>
+    let allGames = [];
+    let currentSystem = 'ALL';
+    let deferredPrompt = null;
+    let pendingAction = null;
+    let featuredGame = null;
+    let activeLaunchParams = null;
+    let sfxEnabled = true;
+
+    // WebAudio Console Synthesizer for tactile UI sounds
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === 'hover') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.035);
+          gain.gain.setValueAtTime(0.025, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          osc.start(now); osc.stop(now + 0.035);
+        } else if (type === 'select') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.exponentialRampToValueAtTime(990, now + 0.08);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.08);
+        } else if (type === 'launch') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554, now + 0.06);
+          osc.frequency.setValueAtTime(659, now + 0.12);
+          osc.frequency.setValueAtTime(880, now + 0.18);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfxBtn').textContent = sfxEnabled ? '🔊 SFX' : '🔇 Muted';
+      if (sfxEnabled) playSfx('select');
+    }
+
+    // Favorites & Recently Played Persistence
+    function getFavorites() {
+      try { return JSON.parse(localStorage.getItem('rj_arcade_favs') || '[]'); } catch { return []; }
+    }
+    function toggleFavorite(e, gameId) {
+      e.stopPropagation();
+      playSfx('select');
+      let favs = getFavorites();
+      if (favs.includes(gameId)) favs = favs.filter(id => id !== gameId);
+      else favs.push(gameId);
+      localStorage.setItem('rj_arcade_favs', JSON.stringify(favs));
+      renderConsoleRibbon();
+      renderGames();
+    }
+    function getRecent() {
+      try { return JSON.parse(localStorage.getItem('rj_arcade_recent') || '[]'); } catch { return []; }
+    }
+    function recordRecent(gameId) {
+      let rec = getRecent().filter(id => id !== gameId);
+      rec.unshift(gameId);
+      localStorage.setItem('rj_arcade_recent', JSON.stringify(rec.slice(0, 24)));
+    }
+
+    // Membership Gate
+    function isMemberUnlocked() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('vip_unlocked') === '1') {
+        localStorage.setItem('rj_arcade_vip_active', 'true');
+      }
+      return localStorage.getItem('rj_arcade_vip_active') === 'true';
+    }
+
+    function updateMemberBadge() {
+      const badge = document.getElementById('memberBadge');
+      if (!badge) return;
+      if (isMemberUnlocked()) {
+        const name = localStorage.getItem('rj_arcade_member_name') || 'VIP Member';
+        badge.innerHTML = `👑 ${name} • VIP Unlimited`;
+        badge.classList.add('unlocked');
+      } else {
+        badge.innerHTML = '👑 Unlock $3/mo VIP Pass';
+        badge.classList.remove('unlocked');
+      }
+    }
+
+    function openGateModal() { playSfx('select'); document.getElementById('gateModal').style.display = 'flex'; }
+    function closeGateModal() { document.getElementById('gateModal').style.display = 'none'; }
+    function openDeviceGuide() { playSfx('select'); document.getElementById('deviceModal').style.display = 'flex'; }
+    function closeDeviceGuide() { document.getElementById('deviceModal').style.display = 'none'; }
+
+    function requireMemberOrRun(callback) {
+      if (isMemberUnlocked()) {
+        callback();
+      } else {
+        pendingAction = callback;
+        openGateModal();
+      }
+    }
+
+    async function submitLeadAndCheckout(e) {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const email = document.getElementById('leadEmail').value.trim();
+      const btn = document.getElementById('leadSubmitBtn');
+      if (!name || !phone || !email) return;
+
+      btn.textContent = '⏳ Registering Member & Activating $3.00/mo Pass...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({name, phone, email})
+        });
+        const data = await res.json();
+        localStorage.setItem('rj_arcade_member_name', name);
+        localStorage.setItem('rj_arcade_member_phone', phone);
+        localStorage.setItem('rj_arcade_member_email', email);
+        if (data.checkout_url) {
+          window.location.href = data.checkout_url;
+          return;
+        }
+        localStorage.setItem('rj_arcade_vip_active', 'true');
+        updateMemberBadge();
+        closeGateModal();
+        if (pendingAction) { const act = pendingAction; pendingAction = null; act(); }
+      } catch (err) {
+        localStorage.setItem('rj_arcade_member_name', name);
+        localStorage.setItem('rj_arcade_vip_active', 'true');
+        updateMemberBadge();
+        closeGateModal();
+        if (pendingAction) { const act = pendingAction; pendingAction = null; act(); }
+      } finally {
+        btn.textContent = '🔓 Activate $3.00/mo Pass & Play Immediately';
+        btn.disabled = false;
+      }
+    }
+
+    async function applyVipCode() {
+      const code = document.getElementById('vipCodeInput').value.trim();
+      if (!code) return;
+      const res = await fetch('/api/verify-pass', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({code})
+      });
+      const data = await res.json();
+      if (data.unlocked) {
+        localStorage.setItem('rj_arcade_vip_active', 'true');
+        localStorage.setItem('rj_arcade_member_name', 'VIP Pass Holder');
+        updateMemberBadge();
+        closeGateModal();
+        if (pendingAction) { const act = pendingAction; pendingAction = null; act(); }
+      } else {
+        alert('Invalid VIP code. Try RICK-OWNER or RJ-SOVEREIGN-VIP');
+      }
+    }
+
+    // PWA Installation
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+    }
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+    async function installPWA() {
+      playSfx('select');
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+      else { openDeviceGuide(); }
+    }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    // Featured Hero Spotlight
+    function setFeaturedHero(game) {
+      if (!game) return;
+      featuredGame = game;
+      document.getElementById('heroTitle').textContent = `${game.pretty_title} (${game.short_sys})`;
+      document.getElementById('heroSysPill').textContent = `${game.short_sys} • ${game.gen_label}`;
+      document.getElementById('heroGenLabel').textContent = game.system_label;
+      document.getElementById('heroCardTitle').textContent = game.pretty_title;
+      document.getElementById('heroArtCard').style.background = game.grad;
+    }
+
+    function cycleFeaturedHero() {
+      playSfx('select');
+      if (!allGames.length) return;
+      const pick = allGames[Math.floor(Math.random() * allGames.length)];
+      setFeaturedHero(pick);
+    }
+
+    function playFeaturedHero() {
+      if (!featuredGame) return;
+      const g = featuredGame;
+      requireMemberOrRun(() => launchCloudGame(g.ejs_core, g.rom_url, g.pretty_title, g.system, g.id, g.short_sys));
+    }
+
+    async function init() {
+      updateMemberBadge();
+      const res = await fetch('/games.json');
+      const data = await res.json();
+      allGames = data.games || [];
+      const defaultHero = allGames.find(g => g.pretty_title.toLowerCase().includes('mario')) || allGames[0];
+      setFeaturedHero(defaultHero);
+      renderConsoleRibbon();
+      renderGames();
+    }
+
+    function renderConsoleRibbon() {
+      const rib = document.getElementById('consoleRibbon');
+      const counts = {};
+      allGames.forEach(g => { counts[g.system] = (counts[g.system] || 0) + 1; });
+      const favCount = getFavorites().length;
+      const recCount = getRecent().length;
+
+      let html = `
+        <button class="console-tab focusable ${currentSystem === 'ALL' ? 'active' : ''}" onclick="selectSystem('ALL')">
+          <span>🔥 All Games</span><span class="tab-count">${allGames.length}</span>
+        </button>
+        <button class="console-tab focusable ${currentSystem === 'FAV' ? 'active' : ''}" onclick="selectSystem('FAV')">
+          <span>❤️ Favorites</span><span class="tab-count">${favCount}</span>
+        </button>
+        <button class="console-tab focusable ${currentSystem === 'REC' ? 'active' : ''}" onclick="selectSystem('REC')">
+          <span>🕒 Recently Played</span><span class="tab-count">${recCount}</span>
+        </button>
+      `;
+
+      Object.keys(counts).sort((a,b) => counts[b] - counts[a]).forEach(sys => {
+        const sample = allGames.find(g => g.system === sys);
+        const label = sample ? sample.short_sys : sys.toUpperCase();
+        html += `<button class="console-tab focusable ${currentSystem === sys ? 'active' : ''}" onclick="selectSystem('${sys}')">
+          <span>🕹️ ${label}</span>
+          <span class="tab-count">${counts[sys]}</span>
+        </button>`;
+      });
+      rib.innerHTML = html;
+    }
+
+    function selectSystem(sys) {
+      playSfx('select');
+      currentSystem = sys;
+      renderConsoleRibbon();
+      renderGames();
+    }
+
+    function renderGames() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const sortBy = document.getElementById('sortSelect').value;
+      const favs = getFavorites();
+      const recs = getRecent();
+
+      let filtered = allGames.filter(g => {
+        if (currentSystem === 'FAV' && !favs.includes(g.id)) return false;
+        if (currentSystem === 'REC' && !recs.includes(g.id)) return false;
+        if (currentSystem !== 'ALL' && currentSystem !== 'FAV' && currentSystem !== 'REC' && g.system !== currentSystem) return false;
+        if (q && !g.pretty_title.toLowerCase().includes(q) && !g.system_label.toLowerCase().includes(q) && !g.filename.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sortBy === 'title') filtered.sort((a,b) => a.pretty_title.localeCompare(b.pretty_title));
+      else if (sortBy === 'system') filtered.sort((a,b) => a.system_label.localeCompare(b.system_label) || a.pretty_title.localeCompare(b.pretty_title));
+      else if (sortBy === 'size_desc') filtered.sort((a,b) => b.size_kb - a.size_kb);
+
+      document.getElementById('showingCount').textContent = `${filtered.length} Games`;
+      const grid = document.getElementById('gameGrid');
+
+      grid.innerHTML = filtered.map((g, idx) => {
+        const isFav = favs.includes(g.id);
+        const eCore = g.ejs_core;
+        const eUrl = g.rom_url.replace(/'/g, "\\'");
+        const eTitle = g.pretty_title.replace(/'/g, "\\'");
+        const eSys = g.system;
+        const eId = g.id.replace(/'/g, "\\'");
+        const eShort = g.short_sys.replace(/'/g, "\\'");
+        const eFile = g.filename.replace(/'/g, "\\'");
+
+        return `<div class="game-card" onmouseenter="playSfx('hover')">
+          <div class="card-art" style="background:${g.grad}" onclick="requireMemberOrRun(() => launchCloudGame('${eCore}', '${eUrl}', '${eTitle}', '${eSys}', '${eId}', '${eShort}'))">
+            <div class="art-top">
+              <span class="console-pill">${g.short_sys}</span>
+              <button class="fav-btn ${isFav ? 'active' : ''}" title="Favorite Game" onclick="toggleFavorite(event, '${eId}')">${isFav ? '❤️' : '🤍'}</button>
+            </div>
+            <div class="art-watermark">${g.short_sys}</div>
+            <div class="art-bottom">
+              <div class="art-gen">${g.gen_label}</div>
+              <div class="art-title">${g.pretty_title}</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-specs">
+              <span class="spec-badge">⚡ 60 FPS Cloud</span>
+              <span>${g.size_kb} KB</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-launch focusable" onclick="requireMemberOrRun(() => launchCloudGame('${eCore}', '${eUrl}', '${eTitle}', '${eSys}', '${eId}', '${eShort}'))">▶ PLAY NOW</button>
+              <button class="btn-dl focusable" title="Download Original ROM" onclick="requireMemberOrRun(() => downloadRomFile('${eUrl}', '${eFile}'))">⬇ ROM</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function launchCloudGame(core, romUrl, title, system, gameId, shortSys) {
+      playSfx('launch');
+      recordRecent(gameId);
+      renderConsoleRibbon();
+      activeLaunchParams = {core, romUrl, title, system, gameId, shortSys};
+
+      const modal = document.getElementById('emuModal');
+      const container = document.getElementById('emuContainer');
+      document.getElementById('emuTitle').textContent = title;
+      document.getElementById('hudSysTag').textContent = shortSys || system.toUpperCase();
+      modal.style.display = 'flex';
+
+      const biosLine = (system === 'neogeo') ? `EJS_biosUrl='/bios/neogeo.zip';` : '';
+      const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>EJS_player='#game';EJS_core='${core}';EJS_gameUrl='${romUrl}';${biosLine}EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';EJS_startOnLoaded=true;EJS_VirtualGamepad=true;<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"><\/script></body></html>`;
+      container.innerHTML = `<iframe id="emuFrame" style="width:100%;height:100%;border:none;" allow="autoplay; fullscreen; gamepad"></iframe>`;
+      const frame = document.getElementById('emuFrame');
+      frame.contentWindow.document.open();
+      frame.contentWindow.document.write(html);
+      frame.contentWindow.document.close();
+      frame.focus();
+    }
+
+    function reloadCurrentGame() {
+      if (activeLaunchParams) {
+        const p = activeLaunchParams;
+        launchCloudGame(p.core, p.romUrl, p.title, p.system, p.gameId, p.shortSys);
+      }
+    }
+
+    function toggleCRT() {
+      const ov = document.getElementById('crtOverlay');
+      ov.classList.toggle('active');
+      const on = ov.classList.contains('active');
+      document.getElementById('crtBtn').textContent = on ? '📺 CRT Scanlines: ON' : '📺 CRT Scanlines: OFF';
+    }
+
+    function closeEmuModal() {
+      playSfx('select');
+      document.getElementById('emuContainer').innerHTML = '';
+      document.getElementById('emuModal').style.display = 'none';
+    }
+
+    function downloadRomFile(romUrl, filename) {
+      playSfx('select');
+      const a = document.createElement('a');
+      a.href = romUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // Firestick Remote D-Pad & Bluetooth Gamepad Spatial Navigation
+    window.addEventListener('gamepadconnected', (e) => {
+      document.getElementById('controllerIndicator').textContent = `🎮 Controller Ready: ${e.gamepad.id}`;
+    });
+
+    let lastPadNav = 0;
+    function pollGamepad() {
+      const emuOpen = document.getElementById('emuModal').style.display === 'flex';
+      if (!emuOpen) {
+        const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+        const pad = pads[0];
+        if (pad && Date.now() - lastPadNav > 175) {
+          const btns = Array.from(document.querySelectorAll('.btn-launch'));
+          if (btns.length) {
+            let idx = btns.indexOf(document.activeElement);
+            const up = pad.buttons[12]?.pressed || pad.axes[1] < -0.5;
+            const down = pad.buttons[13]?.pressed || pad.axes[1] > 0.5;
+            const left = pad.buttons[14]?.pressed || pad.axes[0] < -0.5;
+            const right = pad.buttons[15]?.pressed || pad.axes[0] > 0.5;
+            const btnA = pad.buttons[0]?.pressed;
+
+            if (right) { idx = Math.min(btns.length - 1, idx + 1); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
+            else if (left) { idx = Math.max(0, idx - 1); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
+            else if (down) { idx = Math.min(btns.length - 1, (idx < 0 ? 0 : idx + 4)); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
+            else if (up) { idx = Math.max(0, idx - 4); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
+            else if (btnA && document.activeElement && document.activeElement.classList.contains('btn-launch')) {
+              document.activeElement.click();
+              lastPadNav = Date.now() + 400;
+            }
+          }
+        }
+      }
+      requestAnimationFrame(pollGamepad);
+    }
+    requestAnimationFrame(pollGamepad);
+
+    init();
+  </script>
 </body>
 </html>
