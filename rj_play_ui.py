@@ -469,7 +469,57 @@ HTML_UI = r"""<!DOCTYPE html>
 
   <div class="toast" id="toast"></div>
 
+  <div id="emuModal" style="display:none;position:fixed;inset:0;background:rgba(5,7,12,0.94);z-index:200;flex-direction:column;padding:20px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 id="emuTitle" style="color:#00f0ff;font-size:1.3rem;">🌐 Playing in Browser (EmulatorJS Cloud Core)</h2>
+      <button class="btn btn-turbo" onclick="closeEmuModal()">✖ Close Cloud Game</button>
+    </div>
+    <div id="emuContainer" style="flex:1;background:#000;border:1px solid #26324d;border-radius:14px;overflow:hidden;position:relative;"></div>
+  </div>
+
   <script>
+    const EJS_CORE_MAP = {
+      nes: 'nes',
+      snes: 'snes',
+      n64: 'n64',
+      gb: 'gb',
+      gbc: 'gbc',
+      gba: 'gba',
+      nds: 'nds',
+      megadrive: 'segaMD',
+      mastersystem: 'segaMS',
+      gamegear: 'segaGG',
+      segacd: 'segaCD',
+      saturn: 'segaSaturn',
+      neogeo: 'arcade',
+      arcade: 'arcade',
+      mame: 'mame2003',
+      fbneo: 'arcade',
+      psx: 'psx',
+      psp: 'psp',
+      pcengine: 'pce',
+      atari2600: 'atari2600'
+    };
+
+    function playInBrowser(system, filename) {
+      const core = EJS_CORE_MAP[system] || 'nes';
+      const romUrl = `/roms/${encodeURIComponent(system)}/${encodeURIComponent(filename)}`;
+      const modal = document.getElementById('emuModal');
+      const container = document.getElementById('emuContainer');
+      document.getElementById('emuTitle').textContent = `🌐 Cloud Browser Play: ${filename} (${system.toUpperCase()})`;
+      modal.style.display = 'flex';
+      const iframeHtml = `<!DOCTYPE html><html><head><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>EJS_player='#game';EJS_core='${core}';EJS_gameUrl='${romUrl}';EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';EJS_startOnLoaded=true;<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"><\/script></body></html>`;
+      container.innerHTML = `<iframe id="emuFrame" style="width:100%;height:100%;border:none;" allow="autoplay; fullscreen; gamepad"></iframe>`;
+      const frame = document.getElementById('emuFrame');
+      frame.contentWindow.document.open();
+      frame.contentWindow.document.write(iframeHtml);
+      frame.contentWindow.document.close();
+    }
+
+    function closeEmuModal() {
+      document.getElementById('emuContainer').innerHTML = '';
+      document.getElementById('emuModal').style.display = 'none';
+    }
     let allGames = [];
     let currentSystem = 'ALL';
 
@@ -539,7 +589,8 @@ HTML_UI = r"""<!DOCTYPE html>
             <div class="game-meta">${g.filename} • ${g.size_kb} KB • Core: ${g.core_dll || g.standalone_name}</div>
           </div>
           <div class="card-actions">
-            <button class="btn-play" onclick="playGame('${eSys}', '${eFile}', false)">▶ PLAY NOW</button>
+            <button class="btn-play" onclick="playGame('${eSys}', '${eFile}', false)">▶ PLAY (LOCAL PC)</button>
+            <button class="btn-play" style="background:linear-gradient(135deg,#00f0ff,#2563eb);color:#000" onclick="playInBrowser('${eSys}', '${eFile}')">🌐 PLAY IN BROWSER</button>
             ${g.has_standalone ? `<button class="btn-mod" title="Launch in Standalone Emulator (${g.standalone_name})" onclick="playGame('${eSys}', '${eFile}', true)">4K App</button>` : ''}
             <button class="btn-mod" title="Apply Turbo/IPS Soft-Patch Mod" onclick="modGame('${eSys}', '${eFile}')">🛠️ Mod</button>
           </div>
@@ -621,6 +672,19 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
             self.wfile.write(raw)
         elif self.path == "/api/games":
             self._send_json({"games": scan_all_playable_games()})
+        elif self.path.startswith("/roms/"):
+            rel = urllib.parse.unquote(self.path[len("/roms/"):]).lstrip("/\\")
+            rom_f = (ROMS_DIR / rel).resolve()
+            if rom_f.exists() and rom_f.is_file() and str(rom_f).startswith(str(ROMS_DIR.resolve())):
+                data = rom_f.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                self.wfile.write(data)
+            else:
+                self.send_error(404)
         else:
             self.send_error(404)
 
@@ -675,12 +739,42 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="RJ Sovereign 1-Click Select & Play Arcade UI")
     parser.add_argument("--port", type=int, default=7777, help="Local port for the 1-Click Arcade UI (default: 7777)")
     parser.add_argument("--no-browser", action="store_true", help="Do not auto-open browser window")
+    parser.add_argument("--app", action="store_true", help="Launch as a standalone native desktop app window")
     parser.add_argument("--list-json", action="store_true", help="Print JSON inventory of all playable games and exit")
     args = parser.parse_args()
 
     if args.list_json:
         games = scan_all_playable_games()
         print(f"Total Playable Games Indexed: {len(games)}")
+        return
+
+    if "--app" in sys.argv:
+        # Launch as a standalone native desktop app window using Chrome/Edge --app mode
+        import threading, time
+        ensure_retroarch_configured()
+        server = ThreadingHTTPServer(("127.0.0.1", args.port), ArcadeUIHandler)
+        t = threading.Thread(target=server.serve_forever, daemon=True)
+        t.start()
+        url = f"http://127.0.0.1:{args.port}"
+        app_browsers = [
+            r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        ]
+        launched = False
+        for b_exe in app_browsers:
+            if os.path.exists(b_exe):
+                subprocess.Popen([b_exe, f"--app={url}", "--window-size=1440,920", "--class=RJSovereignArcade"])
+                launched = True
+                break
+        if not launched:
+            webbrowser.open(url)
+        try:
+            while True:
+                time.sleep(1)
+        except KeyboardInterrupt:
+            pass
         return
 
     run_server(port=args.port, open_browser=not args.no_browser)
