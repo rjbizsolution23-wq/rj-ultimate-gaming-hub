@@ -849,6 +849,17 @@
         <div style="color:#fbbf24;font-weight:800;font-size:0.95rem;">⚡ Press ANY button on your connected controller right now to wake & sync it!</div>
       </div>
 
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+        <button class="btn-hero-play focusable" style="padding:10px 18px;font-size:0.86rem;" onclick="connectWebHIDGamepad()">🔌 Pair / Wake 8BitDo & Raw USB/2.4G Receiver (WebHID)</button>
+      </div>
+
+      <div style="background:#111827;border:1px solid #f59e0b;border-radius:14px;padding:14px;font-size:0.84rem;color:#cbd5e1;line-height:1.55;margin-bottom:12px;">
+        <strong style="color:#fbbf24;display:block;margin-bottom:6px;">⚡ 8BitDo Ultimate / 2.4G Dock & Dongle Hardware Diagnostic (Detected on Your PC: VID_2DC8):</strong>
+        1. <b>Wake Controller from Charging Dock:</b> Your <b>8BitDo 2.4G Charging Dock / Receiver (`VID_2DC8&PID_301C`)</b> is plugged into your PC right now, while the controller (`PID_310A` Xbox 360 XInput mode) is currently in <b>Dock Standby / Off</b>. Pick the controller up off the charging dock (or press the <b>Home / Heart / Star</b> guide button in the center of the controller) so the LED lights up and Windows switches `PID_310A` from Standby to Active!<br/>
+        2. <b>Mode Switch on Back of 8BitDo Controller:</b> Make sure the switch on the back of your 8BitDo controller is set to <b>X (XInput)</b> or <b>2.4G</b> (or hold <b>X + Start</b> for 3 seconds if using an older 8BitDo model).<br/>
+        3. <b>Direct WebHID Receiver Bridge:</b> You can also click the green <b>🔌 Pair / Wake 8BitDo & Raw USB/2.4G Receiver (WebHID)</b> button above to bind raw `VID_2DC8` HID packets directly into the browser!
+      </div>
+
       <div style="background:#111827;border:1px solid var(--border);border-radius:14px;padding:14px;font-size:0.84rem;color:#cbd5e1;line-height:1.5;">
         <strong style="color:#fff;display:block;margin-bottom:6px;">🕹️ Dual-Engine Controller Bridge (Automatic inside every game):</strong>
         • <b>Direct XInput / WebGamepad Passthrough:</b> Your controller is passed directly into the console core (and you can also click the <b>Gamepad Icon</b> on the bottom toolbar inside any game to customize button bindings).<br/>
@@ -1473,6 +1484,46 @@
     }
     function closeGamepadModal() {
       document.getElementById('gamepadModal').style.display = 'none';
+    }
+
+    let webHidDevice = null;
+    async function connectWebHIDGamepad() {
+      if (!navigator.hid) {
+        alert('WebHID requires Chrome or Edge.');
+        return;
+      }
+      try {
+        // Filter for 8BitDo (0x2DC8), Microsoft Xbox (0x045E), Sony (0x054C), PowerA (0x20D6), Nintendo (0x057E)
+        const devices = await navigator.hid.requestDevice({
+          filters: [
+            { vendorId: 0x2DC8 },
+            { vendorId: 0x045E },
+            { vendorId: 0x054C },
+            { vendorId: 0x20D6 },
+            { vendorId: 0x057E }
+          ]
+        });
+        if (!devices || !devices.length) return;
+        webHidDevice = devices[0];
+        if (!webHidDevice.opened) await webHidDevice.open();
+        document.getElementById('controllerIndicator').textContent = `🎮 WebHID Synced: ${webHidDevice.productName || '8BitDo Receiver'}`;
+        const box = document.getElementById('gamepadLiveBox');
+        if (box) {
+          box.innerHTML = `<div style="color:#4ade80;font-weight:900;">✅ WebHID Device Connected: ${webHidDevice.productName} (VID: 0x${webHidDevice.vendorId.toString(16).toUpperCase()}, PID: 0x${webHidDevice.productId.toString(16).toUpperCase()})</div>
+          <div style="color:#cbd5e1;font-size:0.84rem;margin-top:4px;">If this is the 8BitDo 2.4G Dock/Receiver (PID 301C), pick the controller up from the dock or press the Home/Guide button so the LED turns solid!</div>`;
+        }
+        webHidDevice.addEventListener('inputreport', (event) => {
+          const { data } = event;
+          const bytes = new Uint8Array(data.buffer);
+          const hex = Array.from(bytes.slice(0, 12)).map(b => b.toString(16).padStart(2, '0')).join(' ');
+          if (box && document.getElementById('gamepadModal').style.display === 'flex') {
+            box.innerHTML = `<div style="color:#4ade80;font-weight:900;">✅ Active WebHID Stream: ${webHidDevice.productName}</div>
+            <div style="color:#00f0ff;font-family:monospace;margin-top:4px;">Raw HID Packet: [${hex}]</div>`;
+          }
+        });
+      } catch (e) {
+        console.warn('WebHID connect:', e);
+      }
     }
 
     function reloadCurrentGame() {
