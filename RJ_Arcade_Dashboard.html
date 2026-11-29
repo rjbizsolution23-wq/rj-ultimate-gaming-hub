@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RJ SOVEREIGN ARCADE & ULTIMATE GAMING HUB</title>
+  <style>
+    :root {
+      --bg: #080b12;
+      --card: #111827;
+      --card-border: #1f2937;
+      --accent: #00f0ff;
+      --accent2: #a855f7;
+      --accent3: #22c55e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #1e1b4b, #080b12 60%);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 32px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .title-group h1 {
+      font-size: 1.9rem;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .title-group p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .badge-bar { display: flex; gap: 12px; flex-wrap: wrap; }
+    .badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--accent);
+    }
+    .badge.green {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: var(--accent3);
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 24px 0 14px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .card-title { font-weight: 700; font-size: 1.05rem; color: #fff; }
+    .tag {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      font-weight: 600;
+    }
+    .card p { color: var(--muted); font-size: 0.88rem; line-height: 1.45; margin-bottom: 10px; }
+    .code {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 0.78rem;
+      background: #05070c;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #67e8f9;
+      border: 1px solid #1e293b;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-group">
+      <h1>🎮 RJ SOVEREIGN ULTIMATE GAMING & EMULATION HUB</h1>
+      <p>All-in-One Windows 11 Emulation, Arcade, Console & PC Gaming Command Center</p>
+    </div>
+    <div class="badge-bar">
+      <span class="badge green">36 Console Systems Ready</span>
+      <span class="badge">22 Libretro Cores Installed</span>
+      <span class="badge">12 Standalone 4K Emulators</span>
+      <span class="badge green">Turbo RAM Booster Wired</span>
+    </div>
+  </div>
+
+  <h2>⚡ Quick Terminal Commands (Run in PowerShell Anywhere)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Turbo Gaming Mode</span><span class="tag">MAX FPS</span></div>
+      <p>Frees 2+ GB physical RAM, kills background updaters, trims working sets, and activates Windows High-Performance Power Profile.</p>
+      <div class="code">python "C:\Users\ricky\.gemini\antigravity\scratch\rj-ultimate-gaming-hub\rj_arcade_manager.py" turbo</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Arcade Status & Inventory</span><span class="tag">TELEMETRY</span></div>
+      <p>Lists all 22 installed Libretro console cores, 12 standalone emulators, and scans all 36 ROM folders for playable titles.</p>
+      <div class="code">python "C:\Users\ricky\.gemini\antigravity\scratch\rj-ultimate-gaming-hub\rj_arcade_manager.py" status</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Update / Repair All Systems</span><span class="tag">AUTO-UPDATER</span></div>
+      <p>Automatically fetches the latest stable/nightly releases from GitHub & Libretro Buildbot for every console system.</p>
+      <div class="code">python "C:\Users\ricky\.gemini\antigravity\scratch\rj-ultimate-gaming-hub\rj_arcade_manager.py" install-all</div>
+    </div>
+  </div>
+
+  <h2>🕹️ Installed Console & Arcade Lineup (Drop ROMs Into Folder & Play)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><span class="card-title">NES / Famicom</span><span class="tag">Mesen + FCEUmm</span></div>
+      <p>Formats: <code>.nes .fds .unf .zip</code> (No BIOS required for NES cartridges)</p>
+      <div class="code">roms\nes</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Super Nintendo (SNES)</span><span class="tag">Snes9x + bsnes</span></div>
+      <p>Formats: <code>.sfc .smc .zip</code> (No BIOS required)</p>
+      <div class="code">roms\snes</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Nintendo 64 (N64)</span><span class="tag">Mupen64Plus-Next</span></div>
+      <p>Formats: <code>.z64 .n64 .v64 .zip</code> (No BIOS required)</p>
+      <div class="code">roms\n64</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Sega Genesis / CD / Master System / Game Gear</span><span class="tag">Genesis Plus GX + PicoDrive</span></div>
+      <p>Formats: <code>.md .gen .smd .bin .chd .sms .gg .zip</code></p>
+      <div class="code">roms\megadrive | roms\segacd | roms\mastersystem</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Neo Geo & Classic Arcade</span><span class="tag">FinalBurn Neo + MAME</span></div>
+      <p>Formats: <code>.zip .7z</code> (Includes 7 official MAME freeware arcade games pre-installed! Put <code>neogeo.zip</code> in <code>roms\neogeo</code>)</p>
+      <div class="code">roms\neogeo | roms\mame | roms\arcade</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">PlayStation 1 (PSX)</span><span class="tag">DuckStation 4K + SwanStation</span></div>
+      <p>Formats: <code>.chd .cue .bin .pbp .m3u</code> (Place <code>scph5501.bin</code> or <code>psxonpsp660.bin</code> in <code>bios\</code>)</p>
+      <div class="code">roms\psx</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">PlayStation 2 (PS2)</span><span class="tag">PCSX2 Qt Standalone</span></div>
+      <p>Formats: <code>.chd .iso .cso .gz</code> (Place PS2 BIOS dump in <code>bios\</code>)</p>
+      <div class="code">roms\ps2</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">PSP (PlayStation Portable)</span><span class="tag">PPSSPP Standalone + Core</span></div>
+      <p>Formats: <code>.iso .cso .pbp</code> (Built-in HLE BIOS — plays out of the box!)</p>
+      <div class="code">roms\psp</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Game Boy / GBC / GBA / DS / 3DS</span><span class="tag">mGBA + melonDS + Azahar</span></div>
+      <p>Formats: <code>.gb .gbc .gba .nds .3ds .cci .zip</code> (All run out of the box without external BIOS!)</p>
+      <div class="code">roms\gb | roms\gbc | roms\gba | roms\nds | roms\3ds</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Sega Saturn & Dreamcast</span><span class="tag">Beetle Saturn + Flycast</span></div>
+      <p>Formats: <code>.chd .cdi .gdi .cue</code> (Flycast includes HLE Dreamcast BIOS out of the box!)</p>
+      <div class="code">roms\saturn | roms\dreamcast</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Wii U, Original Xbox & Xbox 360</span><span class="tag">Cemu + xemu + Xenia Canary</span></div>
+      <p>Formats: <code>.wua .rpx .iso .xex</code></p>
+      <div class="code">roms\wiiu | roms\xbox | roms\xbox360</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">PC Engine / Atari / Amiga / DOS / ScummVM</span><span class="tag">Beetle PCE + Stella + PUAE + DOSBox</span></div>
+      <p>Formats: <code>.pce .a26 .adf .zip .exe</code></p>
+      <div class="code">roms\pcengine | roms\atari2600 | roms\amiga | roms\dos</div>
+    </div>
+  </div>
+</body>
+</html>

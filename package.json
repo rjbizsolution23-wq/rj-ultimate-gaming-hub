@@ -1,0 +1,19 @@
+{
+  "name": "rj-ultimate-gaming-hub",
+  "version": "2.0.0",
+  "description": "RJ Sovereign Ultimate Gaming, Console Emulation & ROM Modding Hub for Windows 11",
+  "author": "Rick Jefferson <RJ Business Solutions>",
+  "license": "MIT",
+  "scripts": {
+    "status": "python rj_arcade_manager.py status",
+    "turbo": "python rj_arcade_manager.py turbo",
+    "install-all": "python rj_arcade_manager.py install-all",
+    "mod:setup": "python rj_mod_studio.py setup-all",
+    "mod:populate": "python rj_mod_studio.py populate",
+    "mod:scan": "python rj_mod_studio.py scan",
+    "bios:verify": "python scripts/rj-bios-verifier.py",
+    "agents:list": "python agents/swarm_orchestrator.py --list",
+    "mcp:start": "python rj_gaming_mcp_server.py",
+    "test": "python -m unittest discover -s tests"
+  }
+}

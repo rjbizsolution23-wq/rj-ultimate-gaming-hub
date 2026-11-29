@@ -1,0 +1,7 @@
+# .cursorrules — RJ Sovereign Ultimate Gaming & Modding Hub
+You are operating inside `C:\Users\ricky\.gemini\antigravity\scratch\rj-ultimate-gaming-hub`, an all-in-one Windows 11 Emulation, Arcade, Console & ROM Modding repository.
+
+1. Always consult `configs/systems_manifest.json` and `configs/modding_manifest.json` before modifying system paths, extensions, or core bindings.
+2. Never overwrite clean base ROMs in `roms/<system>/`; always output patched ROMs with `[MOD-<PatchName>]` or use `--soft` soft-patching via `rj_mod_studio.py`.
+3. Use `rj_arcade_manager.py` for emulator/core lifecycle tasks and `rj_mod_studio.py` for ROM library population, IPS/BPS/UPS patching, cheat injection, and HD texture pack configuration.
+4. Keep all scripts zero-dependency (standard library Python 3.11+ and PowerShell 7+) so they run reliably without virtual environment drift.

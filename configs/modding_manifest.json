@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "patch_formats": [
+    {
+      "extension": ".ips",
+      "name": "International Patching System (IPS)",
+      "max_rom_size_mb": 16,
+      "features": ["Standard Hunks", "RLE Compression Hunks", "EOF Truncation Extension"],
+      "typical_systems": ["nes", "snes", "gb", "gbc", "megadrive", "gba"]
+    },
+    {
+      "extension": ".bps",
+      "name": "Beat Patching System (BPS)",
+      "max_rom_size_mb": 4096,
+      "features": ["Delta Encoding (SourceRead, TargetRead, SourceCopy, TargetCopy)", "CRC32 Source/Target/Patch Verification"],
+      "typical_systems": ["snes", "n64", "gba", "nds", "psx"]
+    },
+    {
+      "extension": ".ups",
+      "name": "Universal Patching System (UPS)",
+      "max_rom_size_mb": 4096,
+      "features": ["XOR Variable-Length Pointer Delta", "Bidirectional Reversibility", "CRC32 Verification"],
+      "typical_systems": ["gba", "nds", "megadrive"]
+    }
+  ],
+  "soft_patching": {
+    "enabled_in_retroarch": true,
+    "instructions": "Place a .ips, .bps, or .ups file in the same ROM directory with the exact same base filename as the ROM (e.g., roms/snes/SuperMetroid.sfc + roms/snes/SuperMetroid.bps). RetroArch applies the mod dynamically in RAM without altering the base ROM."
+  },
+  "hd_texture_pipelines": {
+    "DuckStation-PS1": "emulators/DuckStation-PS1/textures/<GAME_SERIAL>/replacements/",
+    "PCSX2-PS2": "emulators/PCSX2-PS2/textures/<GAME_SERIAL>/replacements/",
+    "PPSSPP": "emulators/PPSSPP/memstick/PSP/TEXTURES/<GAME_ID>/",
+    "Flycast-Dreamcast": "emulators/Flycast-Dreamcast/data/textures/<GAME_ID>/"
+  },
+  "cheat_pipelines": {
+    "RetroArch_Libretro": "mods/cheats/<System Name>/<Game Name>.cht",
+    "PCSX2_PNACH": "emulators/PCSX2-PS2/cheats/<CRC_HEX>.pnach",
+    "PPSSPP_CWCheat": "emulators/PPSSPP/memstick/PSP/Cheats/cheat.db"
+  },
+  "gui_tools": {
+    "flips": "mods/tools/Flips-Patcher/flips.exe"
+  }
+}

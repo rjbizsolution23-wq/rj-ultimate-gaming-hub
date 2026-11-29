@@ -1,0 +1,18 @@
+# Ignore downloaded cache archives and large binary dumps while tracking all source code, agents, manifests, and scripts
+tools/downloads/
+launchers/
+emulators/
+cores/*.dll
+roms/*/*
+!roms/*/.gitkeep
+mods/cheats/*
+!mods/cheats/.gitkeep
+bios/*
+!bios/.gitkeep
+saves/*
+!saves/.gitkeep
+states/*
+!states/.gitkeep
+__pycache__/
+*.pyc
+.DS_Store

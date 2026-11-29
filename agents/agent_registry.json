@@ -1,0 +1,71 @@
+{
+  "swarm_name": "RJ Sovereign Gaming, Emulation & Modding Swarm",
+  "version": "2.0.0",
+  "owner": "Rick Jefferson | RJ Business Solutions",
+  "agents": [
+    {
+      "id": "01_arcade_commander",
+      "name": "Arcade Commander",
+      "role": "Master Frontend, Core & Standalone Emulator Orchestrator",
+      "spec_file": "agents/01_arcade_commander.md",
+      "cli_tool": "rj_arcade_manager.py",
+      "domains": ["frontends", "cores", "emulators", "playnite", "retrobat", "retroarch"]
+    },
+    {
+      "id": "02_rom_librarian",
+      "name": "ROM Librarian",
+      "role": "Multi-Console ROM Indexer, No-Intro/Redump Hash Verifier & Auto-Importer",
+      "spec_file": "agents/02_rom_librarian.md",
+      "cli_tool": "rj_mod_studio.py",
+      "domains": ["roms", "indexing", "scraping", "chd", "iso", "no-intro", "redump"]
+    },
+    {
+      "id": "03_mod_architect",
+      "name": "Mod Architect",
+      "role": "IPS/BPS/UPS Binary ROM Hacker, Soft-Patcher & Decompilation Port Engineer",
+      "spec_file": "agents/03_mod_architect.md",
+      "cli_tool": "rj_mod_studio.py",
+      "domains": ["ips", "bps", "ups", "flips", "rom-hacks", "soft-patching", "decomp-ports"]
+    },
+    {
+      "id": "04_shader_texture_artist",
+      "name": "Shader & Texture Artist",
+      "role": "4K Internal Resolution Upscaling, CRT Royalty Shaders & HD Texture Pack Specialist",
+      "spec_file": "agents/04_shader_texture_artist.md",
+      "cli_tool": "rj_mod_studio.py",
+      "domains": ["hd-textures", "shaders", "crt", "upscaling", "widescreen", "duckstation", "pcsx2", "ppsspp", "flycast"]
+    },
+    {
+      "id": "05_cheat_memory_hacker",
+      "name": "Cheat & Memory Hacker",
+      "role": "Game Genie, GameShark, Pro Action Replay, CWCheat & PNACH 60FPS Patch Engineer",
+      "spec_file": "agents/05_cheat_memory_hacker.md",
+      "cli_tool": "rj_mod_studio.py",
+      "domains": ["cheats", "cht", "pnach", "memory-search", "60fps", "gameshark", "game-genie"]
+    },
+    {
+      "id": "06_bios_firmware_auditor",
+      "name": "BIOS & Firmware Auditor",
+      "role": "Cryptographic MD5/SHA1 Console BIOS Verifier & HLE Fallback Engineer",
+      "spec_file": "agents/06_bios_firmware_auditor.md",
+      "cli_tool": "scripts/rj-bios-verifier.py",
+      "domains": ["bios", "firmware", "md5", "sha1", "scph5501", "neogeo", "pcsx2-bios"]
+    },
+    {
+      "id": "07_performance_tuner",
+      "name": "Performance Tuner",
+      "role": "Windows 11 Kernel, RAM Working-Set Trimmer, Vulkan/DX12 & Zero-Latency Frame Pacer",
+      "spec_file": "agents/07_performance_tuner.md",
+      "cli_tool": "rj_arcade_manager.py",
+      "domains": ["turbo", "ram", "fps", "latency", "runahead", "vulkan", "dx12", "powercfg"]
+    },
+    {
+      "id": "08_netplay_cloud_sync",
+      "name": "Netplay & Save Vault Agent",
+      "role": "Battery SRAM & Save-State Vault Manager, Rollback Netplay & RetroAchievements Specialist",
+      "spec_file": "agents/08_netplay_cloud_sync.md",
+      "cli_tool": "scripts/rj-arcade-sync.ps1",
+      "domains": ["saves", "states", "backups", "netplay", "retroachievements"]
+    }
+  ]
+}
