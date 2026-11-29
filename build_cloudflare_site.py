@@ -145,6 +145,7 @@ HEADERS_FILE = """/*
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, HEAD, OPTIONS
   X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: gamepad=(self), fullscreen=(self), autoplay=(self)
 
 /index.html
   Cache-Control: no-cache, no-store, must-revalidate
@@ -846,6 +847,7 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
       <button id="memberBadge" class="pill-btn pill-vip focusable" onclick="openGateModal()">👑 Unlock $3/mo VIP Pass</button>
       <button id="ownerLoginBtn" class="pill-btn focusable" style="border-color:#a855f7;color:#e9d5ff;background:rgba(168,85,247,0.18);" onclick="openOwnerMasterLogin()">🔑 Master Owner Login</button>
       <button id="savesVaultBtn" class="pill-btn focusable" style="border-color:#10b981;color:#6ee7b7;background:rgba(16,185,129,0.16);" onclick="openSavesVaultModal()">💾 Cloud Saves Vault</button>
+      <button id="gamepadTesterBtn" class="pill-btn focusable" style="border-color:#00f0ff;color:#00f0ff;background:rgba(0,240,255,0.14);" onclick="openGamepadModal()">🎮 Gamepad Sync</button>
       <button id="pwaInstallBtn" class="pill-btn pill-install focusable" onclick="installPWA()">📲 Install App</button>
       <button class="pill-btn focusable" onclick="openDeviceGuide()">📺 TV & Firestick Setup</button>
       <button class="pill-btn focusable" onclick="toggleSound()" id="sfxBtn" title="Toggle Console UI Sound Effects">🔊 SFX</button>
@@ -911,8 +913,10 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
         <strong id="emuTitle" style="color:#fff;font-size:1.05rem;">Playing Game</strong>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="inGamePadPill" class="console-pill" style="background:rgba(16,185,129,0.25);border-color:#10b981;color:#6ee7b7;">🎮 GAMEPAD BRIDGE ACTIVE</span>
         <button class="pill-btn focusable" style="border-color:#10b981;color:#6ee7b7;background:rgba(16,185,129,0.18);" onclick="triggerInGameCloudSave('slot1')">💾 Save Progress to Cloud</button>
         <button class="pill-btn focusable" style="border-color:#00f0ff;color:#00f0ff;background:rgba(0,240,255,0.15);" onclick="triggerInGameCloudLoad('slot1')">☁️ Load Cloud Save</button>
+        <button class="pill-btn focusable" onclick="focusGameCanvas()" title="Click if controller or keys aren't responding">🎯 Focus Controller</button>
         <button class="pill-btn focusable" onclick="toggleCRT()" id="crtBtn">📺 CRT Scanlines: OFF</button>
         <button class="pill-btn focusable" onclick="reloadCurrentGame()">🔄 Restart Core</button>
         <button class="pill-btn focusable" onclick="toggleFullscreen()">⛶ Fullscreen</button>
@@ -986,6 +990,29 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
           <input type="text" id="vipCodeInput" placeholder="Enter VIP Code" class="form-input focusable" style="padding:7px 12px;width:155px;font-size:0.82rem;" />
           <button type="button" class="pill-btn focusable" style="border-color:var(--cyan);color:var(--cyan);" onclick="applyVipCode()">Unlock VIP</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE GAMEPAD DIAGNOSTIC, TESTER & SYNC MODAL -->
+  <div id="gamepadModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:680px;border-color:#00f0ff;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div>
+          <h2 style="color:#00f0ff;font-size:1.3rem;font-weight:900;">🎮 Universal Gamepad & Controller Sync Center</h2>
+          <div style="color:#94a3b8;font-size:0.82rem;">Supports Xbox, PlayStation (DualShock/DualSense), Switch Pro, 8BitDo, Firestick Remote & USB/Bluetooth Pads</div>
+        </div>
+        <button class="pill-btn focusable" onclick="closeGamepadModal()">✖ Close</button>
+      </div>
+
+      <div id="gamepadLiveBox" style="background:#060913;border:1.5px solid #1e293b;border-radius:14px;padding:16px;margin-bottom:14px;">
+        <div style="color:#fbbf24;font-weight:800;font-size:0.95rem;">⚡ Press ANY button on your connected controller right now to wake & sync it!</div>
+      </div>
+
+      <div style="background:#111827;border:1px solid var(--border);border-radius:14px;padding:14px;font-size:0.84rem;color:#cbd5e1;line-height:1.5;">
+        <strong style="color:#fff;display:block;margin-bottom:6px;">🕹️ Dual-Engine Controller Bridge (Automatic inside every game):</strong>
+        • <b>Direct XInput / WebGamepad Passthrough:</b> Your controller is passed directly into the console core (and you can also click the <b>Gamepad Icon</b> on the bottom toolbar inside any game to customize button bindings).<br/>
+        • <b>Universal 60Hz Hardware-to-Core Bridge:</b> Even if a browser blocks iframe gamepad events, our 60Hz parent bridge automatically translates your controller's D-Pad, Left Analog Stick, A/B/X/Y, L/R Triggers, Start, and Select directly into the active game canvas in real time!
       </div>
     </div>
   </div>
@@ -1264,16 +1291,16 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          if (localStorage.getItem('rj_sw_version') !== 'v5_real_boxart') {
+          if (localStorage.getItem('rj_sw_version') !== 'v6_gamepad_bridge') {
             const regs = await navigator.serviceWorker.getRegistrations();
             for (const r of regs) await r.unregister();
             if ('caches' in window) {
               const keys = await caches.keys();
               for (const k of keys) await caches.delete(k);
             }
-            localStorage.setItem('rj_sw_version', 'v5_real_boxart');
+            localStorage.setItem('rj_sw_version', 'v6_gamepad_bridge');
           }
-          navigator.serviceWorker.register('/sw.js?v=5').catch(() => {});
+          navigator.serviceWorker.register('/sw.js?v=6').catch(() => {});
         } catch (e) {}
       });
     }
@@ -1443,6 +1470,22 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
       const userKey = getActiveUserKey();
       const biosLine = (system === 'neogeo') ? `EJS_biosUrl='/bios/neogeo.zip';` : '';
       const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>
+        // 1. Direct Parent-to-Iframe Gamepad Hardware Mirror (ensures navigator.getGamepads() inside the iframe ALWAYS sees the parent window's USB/Bluetooth gamepads!)
+        try {
+          const origGetGamepads = navigator.getGamepads ? navigator.getGamepads.bind(navigator) : null;
+          navigator.getGamepads = function() {
+            try {
+              if (window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
+                const parentPads = window.parent.navigator.getGamepads();
+                if (parentPads && (parentPads[0] || parentPads[1] || parentPads[2] || parentPads[3])) {
+                  return parentPads;
+                }
+              }
+            } catch (e) {}
+            return origGetGamepads ? origGetGamepads() : [];
+          };
+        } catch (e) {}
+
         EJS_player='#game';
         EJS_core='${core}';
         EJS_gameUrl='${romUrl}';
@@ -1451,6 +1494,25 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
         EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
         EJS_startOnLoaded=true;
         EJS_VirtualGamepad=true;
+        EJS_defaultControls = {
+          0: {
+            0: { 'value': 'x', 'value2': 'BUTTON_2' },       // B / Cross
+            1: { 'value': 'z', 'value2': 'BUTTON_4' },       // Y / Square
+            2: { 'value': 'shift', 'value2': 'SELECT' },     // Select / Back
+            3: { 'value': 'enter', 'value2': 'START' },      // Start
+            4: { 'value': 'up arrow', 'value2': 'DPAD_UP' },
+            5: { 'value': 'down arrow', 'value2': 'DPAD_DOWN' },
+            6: { 'value': 'left arrow', 'value2': 'DPAD_LEFT' },
+            7: { 'value': 'right arrow', 'value2': 'DPAD_RIGHT' },
+            8: { 'value': 's', 'value2': 'BUTTON_1' },       // A / Circle
+            9: { 'value': 'a', 'value2': 'BUTTON_3' },       // X / Triangle
+            10: { 'value': 'q', 'value2': 'LEFT_TOP_SHOULDER' },
+            11: { 'value': 'w', 'value2': 'RIGHT_TOP_SHOULDER' },
+            12: { 'value': 'e', 'value2': 'LEFT_BOTTOM_SHOULDER' },
+            13: { 'value': 'r', 'value2': 'RIGHT_BOTTOM_SHOULDER' }
+          },
+          1: {}, 2: {}, 3: {}
+        };
 
         function uint8ToBase64(u8) {
           let binary = '';
@@ -1466,6 +1528,21 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
         }
 
         EJS_onGameStart = async function() {
+          window.focus();
+          const canvas = document.querySelector('canvas');
+          if (canvas) { canvas.setAttribute('tabindex', '0'); canvas.focus(); }
+          // Forward any already-connected parent gamepads via simulated gamepadconnected event inside iframe
+          try {
+            const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+            for (let i = 0; i < pads.length; i++) {
+              if (pads[i]) {
+                const ev = new Event('gamepadconnected');
+                ev.gamepad = pads[i];
+                window.dispatchEvent(ev);
+              }
+            }
+          } catch (e) {}
+
           // Auto-restore latest Cloud Save from Cloudflare KV if available
           try {
             const r = await fetch('/api/saves/download?user=${encodeURIComponent(userKey)}&game_id=${encodeURIComponent(gameId)}&slot=slot1');
@@ -1520,12 +1597,42 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
           }
         });
       <\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"><\/script></body></html>`;
-      container.innerHTML = `<iframe id="emuFrame" style="width:100%;height:100%;border:none;" allow="autoplay; fullscreen; gamepad"></iframe>`;
+      container.innerHTML = `<iframe id="emuFrame" style="width:100%;height:100%;border:none;" allow="autoplay; fullscreen; gamepad *"></iframe>`;
       const frame = document.getElementById('emuFrame');
       frame.contentWindow.document.open();
       frame.contentWindow.document.write(html);
       frame.contentWindow.document.close();
-      frame.focus();
+      setTimeout(() => focusGameCanvas(), 350);
+      setTimeout(() => focusGameCanvas(), 1200);
+    }
+
+    function focusGameCanvas() {
+      const frame = document.getElementById('emuFrame');
+      if (frame && frame.contentWindow) {
+        frame.focus();
+        frame.contentWindow.focus();
+        try {
+          const c = frame.contentWindow.document.querySelector('canvas');
+          if (c) { c.setAttribute('tabindex', '0'); c.focus(); }
+          // Re-dispatch gamepadconnected inside iframe so EmulatorJS binds any hot-plugged controller immediately
+          const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+          for (let i = 0; i < pads.length; i++) {
+            if (pads[i]) {
+              const ev = new frame.contentWindow.Event('gamepadconnected');
+              ev.gamepad = pads[i];
+              frame.contentWindow.dispatchEvent(ev);
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    function openGamepadModal() {
+      playSfx('select');
+      document.getElementById('gamepadModal').style.display = 'flex';
+    }
+    function closeGamepadModal() {
+      document.getElementById('gamepadModal').style.display = 'none';
     }
 
     function reloadCurrentGame() {
@@ -1748,35 +1855,137 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
       document.body.removeChild(a);
     }
 
-    // Firestick Remote D-Pad & Bluetooth Gamepad Spatial Navigation
+    // Firestick Remote D-Pad, Bluetooth & USB Gamepad Universal Sync + 60Hz In-Game Bridge
     window.addEventListener('gamepadconnected', (e) => {
-      document.getElementById('controllerIndicator').textContent = `🎮 Controller Ready: ${e.gamepad.id}`;
+      document.getElementById('controllerIndicator').textContent = `🎮 Controller Synced: ${e.gamepad.id}`;
+      const pill = document.getElementById('inGamePadPill');
+      if (pill) pill.textContent = `🎮 ${e.gamepad.id.slice(0, 24)} ACTIVE`;
+      focusGameCanvas();
     });
+
+    // Map standard W3C Gamepad buttons -> EmulatorJS default keyboard keys as a guaranteed fallback bridge
+    const PAD_BTN_TO_KEY = {
+      0:  {key: 'x', code: 'KeyX', keyCode: 88},           // A / Cross -> B button
+      1:  {key: 's', code: 'KeyS', keyCode: 83},           // B / Circle -> A button
+      2:  {key: 'z', code: 'KeyZ', keyCode: 90},           // X / Square -> Y button
+      3:  {key: 'a', code: 'KeyA', keyCode: 65},           // Y / Triangle -> X button
+      4:  {key: 'q', code: 'KeyQ', keyCode: 81},           // L1 / LB
+      5:  {key: 'w', code: 'KeyW', keyCode: 87},           // R1 / RB
+      6:  {key: 'e', code: 'KeyE', keyCode: 69},           // L2 / LT
+      7:  {key: 'r', code: 'KeyR', keyCode: 82},           // R2 / RT
+      8:  {key: 'Shift', code: 'ShiftLeft', keyCode: 16},  // Select / Back / Share
+      9:  {key: 'Enter', code: 'Enter', keyCode: 13},      // Start / Options / Menu
+      12: {key: 'ArrowUp', code: 'ArrowUp', keyCode: 38},
+      13: {key: 'ArrowDown', code: 'ArrowDown', keyCode: 40},
+      14: {key: 'ArrowLeft', code: 'ArrowLeft', keyCode: 37},
+      15: {key: 'ArrowRight', code: 'ArrowRight', keyCode: 39}
+    };
+
+    const activeVirtualKeys = {};
+
+    function dispatchKeyToGameIframe(type, kInfo) {
+      const frame = document.getElementById('emuFrame');
+      if (!frame || !frame.contentWindow) return;
+      try {
+        const win = frame.contentWindow;
+        const doc = win.document;
+        const evInit = {
+          key: kInfo.key,
+          code: kInfo.code,
+          keyCode: kInfo.keyCode,
+          which: kInfo.keyCode,
+          bubbles: true,
+          cancelable: true
+        };
+        win.dispatchEvent(new win.KeyboardEvent(type, evInit));
+        doc.dispatchEvent(new win.KeyboardEvent(type, evInit));
+        if (doc.body) doc.body.dispatchEvent(new win.KeyboardEvent(type, evInit));
+        const canvas = doc.querySelector('canvas');
+        if (canvas) canvas.dispatchEvent(new win.KeyboardEvent(type, evInit));
+      } catch (e) {}
+    }
 
     let lastPadNav = 0;
     function pollGamepad() {
-      const emuOpen = document.getElementById('emuModal').style.display === 'flex';
-      if (!emuOpen) {
-        const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-        const pad = pads[0];
-        if (pad && Date.now() - lastPadNav > 175) {
-          const btns = Array.from(document.querySelectorAll('.btn-launch'));
-          if (btns.length) {
-            let idx = btns.indexOf(document.activeElement);
-            const up = pad.buttons[12]?.pressed || pad.axes[1] < -0.5;
-            const down = pad.buttons[13]?.pressed || pad.axes[1] > 0.5;
-            const left = pad.buttons[14]?.pressed || pad.axes[0] < -0.5;
-            const right = pad.buttons[15]?.pressed || pad.axes[0] > 0.5;
-            const btnA = pad.buttons[0]?.pressed;
+      const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
+      const pad = pads[0];
 
-            if (right) { idx = Math.min(btns.length - 1, idx + 1); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
-            else if (left) { idx = Math.max(0, idx - 1); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
-            else if (down) { idx = Math.min(btns.length - 1, (idx < 0 ? 0 : idx + 4)); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
-            else if (up) { idx = Math.max(0, idx - 4); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
-            else if (btnA && document.activeElement && document.activeElement.classList.contains('btn-launch')) {
-              document.activeElement.click();
-              lastPadNav = Date.now() + 400;
-            }
+      // 1. Update Live Gamepad Diagnostic Modal if open
+      const gpModal = document.getElementById('gamepadModal');
+      if (gpModal && gpModal.style.display === 'flex') {
+        const box = document.getElementById('gamepadLiveBox');
+        if (!pad) {
+          box.innerHTML = `<div style="color:#fbbf24;font-weight:800;">⚡ No controller detected yet — press ANY button on your USB or Bluetooth controller to wake it up!</div>`;
+        } else {
+          const pressedList = [];
+          pad.buttons.forEach((b, i) => { if (b && b.pressed) pressedList.push('BTN ' + i); });
+          const ax = pad.axes.map((v, i) => `Axis ${i}: ${v.toFixed(2)}`).join(' • ');
+          box.innerHTML = `
+            <div style="color:#4ade80;font-weight:900;font-size:1rem;margin-bottom:6px;">✅ Connected: ${pad.id}</div>
+            <div style="color:#cbd5e1;font-size:0.84rem;margin-bottom:6px;">Mapping: ${pad.mapping || 'standard'} • Buttons: ${pad.buttons.length} • ${ax}</div>
+            <div style="color:#00f0ff;font-weight:800;font-size:0.9rem;">Active Buttons Pressed: ${pressedList.length ? pressedList.join(', ') : 'None (Press buttons to test!)'}</div>
+          `;
+        }
+      }
+
+      if (pad) {
+        const ind = document.getElementById('controllerIndicator');
+        if (ind && !ind.textContent.includes('Controller')) {
+          ind.textContent = `🎮 Controller Synced: ${pad.id}`;
+        }
+      }
+
+      const emuOpen = document.getElementById('emuModal').style.display === 'flex';
+
+      if (emuOpen && pad) {
+        // 2. While game is running: mirror all controller buttons + analog stick to the game iframe at 60Hz!
+        const desiredState = {};
+        for (const [btnIdxStr, kInfo] of Object.entries(PAD_BTN_TO_KEY)) {
+          const bIdx = Number(btnIdxStr);
+          if (pad.buttons[bIdx] && pad.buttons[bIdx].pressed) {
+            desiredState[kInfo.code] = kInfo;
+          }
+        }
+        // Left Analog Stick -> D-Pad directional keys (deadzone 0.38)
+        if (pad.axes && pad.axes.length >= 2) {
+          if (pad.axes[0] < -0.38) desiredState['ArrowLeft'] = PAD_BTN_TO_KEY[14];
+          if (pad.axes[0] >  0.38) desiredState['ArrowRight'] = PAD_BTN_TO_KEY[15];
+          if (pad.axes[1] < -0.38) desiredState['ArrowUp'] = PAD_BTN_TO_KEY[12];
+          if (pad.axes[1] >  0.38) desiredState['ArrowDown'] = PAD_BTN_TO_KEY[13];
+        }
+
+        // Fire keydown for newly pressed buttons
+        for (const [code, kInfo] of Object.entries(desiredState)) {
+          if (!activeVirtualKeys[code]) {
+            activeVirtualKeys[code] = kInfo;
+            dispatchKeyToGameIframe('keydown', kInfo);
+          }
+        }
+        // Fire keyup for released buttons
+        for (const [code, kInfo] of Object.entries(activeVirtualKeys)) {
+          if (!desiredState[code]) {
+            delete activeVirtualKeys[code];
+            dispatchKeyToGameIframe('keyup', kInfo);
+          }
+        }
+      } else if (!emuOpen && pad && Date.now() - lastPadNav > 175) {
+        // 3. While browsing library menu: D-Pad / Left Stick navigates game cards, A button launches
+        const btns = Array.from(document.querySelectorAll('.btn-launch'));
+        if (btns.length) {
+          let idx = btns.indexOf(document.activeElement);
+          const up = pad.buttons[12]?.pressed || pad.axes[1] < -0.5;
+          const down = pad.buttons[13]?.pressed || pad.axes[1] > 0.5;
+          const left = pad.buttons[14]?.pressed || pad.axes[0] < -0.5;
+          const right = pad.buttons[15]?.pressed || pad.axes[0] > 0.5;
+          const btnA = pad.buttons[0]?.pressed;
+
+          if (right) { idx = Math.min(btns.length - 1, idx + 1); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
+          else if (left) { idx = Math.max(0, idx - 1); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
+          else if (down) { idx = Math.min(btns.length - 1, (idx < 0 ? 0 : idx + 4)); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
+          else if (up) { idx = Math.max(0, idx - 4); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
+          else if (btnA && document.activeElement && document.activeElement.classList.contains('btn-launch')) {
+            document.activeElement.click();
+            lastPadNav = Date.now() + 400;
           }
         }
       }
