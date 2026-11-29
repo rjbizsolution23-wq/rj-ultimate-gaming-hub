@@ -1,24 +1,29 @@
 /**
- * RJ SOVEREIGN CLOUD ARCADE — 24/7 EDGE WORKER (worker.js)
+ * RJ SOVEREIGN CLOUD ARCADE — 24/7 EDGE WORKER + CLOUD SAVE & STORAGE ENGINE (worker.js)
+ * Backed by Cloudflare KV (`ARCADE_SAVES_KV`: 8149f2aec9d24abd9b382686483154b8)
+ *
  * Handles:
- *   1. Lead Capture API (POST /api/leads) -> Stores Member Name, Phone Number, Email, Device, and Timestamp
- *   2. Member Lookup & Instant $3/mo Checkout Session API (POST /api/checkout)
- *      - Uses STRIPE_SECRET_KEY if configured in Cloudflare Worker secrets, OR creates a Stripe Checkout redirect / VIP Pass token
- *   3. Admin Leads Export API (GET /api/leads?key=rj-sovereign-admin) -> Returns all captured leads (Name, Phone, Email)
- *   4. Static Assets Fallback (env.ASSETS.fetch) -> Serves the 189+ games, ROMs, BIOS, and PWA assets at 24/7 Cloudflare Edge speed
+ *   1. Permanent Lead Capture & Member Registry (POST /api/leads & GET /api/leads) -> Stored permanently in ARCADE_SAVES_KV
+ *   2. Cross-Device Cloud Save Vault API:
+ *      - POST /api/saves/upload   -> Saves game battery SRAM (.srm) or instant Save State (.state) + metadata in ARCADE_SAVES_KV
+ *      - GET  /api/saves/list     -> Lists all saved games & save slots for a user (`?user=<email_or_id>`)
+ *      - GET  /api/saves/download -> Downloads raw binary save state or SRAM (`?user=<user>&game=<game_id>&slot=<slot>`)
+ *      - POST /api/saves/profile  -> Syncs user Favorites, Recently Played, and Settings across Firestick, Android TV, Phone & PC
+ *      - GET  /api/saves/profile  -> Loads user Favorites, Recently Played, and Settings (`?user=<user>`)
+ *   3. Master Owner & VIP Pass Verification (POST /api/verify-pass)
+ *   4. Static Assets Delivery with automatic cache-busting on index.html, sw.js, and games.json
  */
 
 const ADMIN_EXPORT_KEY = "rj-sovereign-admin-2026";
 const VIP_ACCESS_CODE = "RJ-SOVEREIGN-VIP";
-
-// In-isolate memory cache + optional KV/D1 persistence if bound
 const MEMORY_LEADS = [];
+const MEMORY_SAVES = new Map();
 
 function corsHeaders() {
   return {
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Arcade-User",
   };
 }
 
@@ -30,6 +35,11 @@ function jsonResponse(data, status = 200) {
       ...corsHeaders(),
     },
   });
+}
+
+function normalizeUserKey(raw) {
+  const clean = (raw || "rick-master-owner").trim().toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
+  return clean || "rick-master-owner";
 }
 
 async function createStripeCheckoutUrl(env, lead, originUrl) {
@@ -44,7 +54,7 @@ async function createStripeCheckoutUrl(env, lead, originUrl) {
       params.append("line_items[0][price_data][unit_amount]", "300");
       params.append("line_items[0][price_data][recurring][interval]", "month");
       params.append("line_items[0][price_data][product_data][name]", "RJ Sovereign Cloud Arcade — Unlimited Pass ($3/month)");
-      params.append("line_items[0][price_data][product_data][description]", "Unlimited 24/7 Cloud Play & ROM Downloads on Firestick, Android TV, Mobile & PC");
+      params.append("line_items[0][price_data][product_data][description]", "Unlimited 24/7 Cloud Play, Cloud Save Storage & ROM Downloads");
       params.append("line_items[0][quantity]", "1");
       params.append("metadata[member_name]", lead.name);
       params.append("metadata[member_phone]", lead.phone);
@@ -66,9 +76,7 @@ async function createStripeCheckoutUrl(env, lead, originUrl) {
           return { checkout_url: session.url, provider: "stripe_live" };
         }
       }
-    } catch (err) {
-      // Fallback to configured payment link below
-    }
+    } catch (err) {}
   }
 
   if (env.STRIPE_PAYMENT_LINK) {
@@ -79,21 +87,176 @@ async function createStripeCheckoutUrl(env, lead, originUrl) {
     };
   }
 
-  return {
-    checkout_url: null,
-    provider: "hosted_checkout",
-  };
+  return { checkout_url: null, provider: "hosted_checkout" };
 }
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const kv = env.ARCADE_SAVES_KV || env.LEADS_KV || null;
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders() });
     }
 
-    // 1. POST /api/leads — Capture Name, Phone Number, and Email + Initiate $3/mo Subscription Checkout
+    // =========================================================================
+    // 1. CLOUD SAVE STATE & SRAM VAULT API (/api/saves/*)
+    // =========================================================================
+    if (url.pathname === "/api/saves/upload" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        const user = normalizeUserKey(body.user);
+        const gameId = (body.game_id || "unknown_game").trim();
+        const title = (body.title || gameId).trim();
+        const system = (body.system || "console").trim();
+        const slot = String(body.slot || "slot1").trim();
+        const saveType = (body.save_type || "state").trim(); // "state" or "sram"
+        const base64Data = body.data_b64 || "";
+
+        if (!base64Data) {
+          return jsonResponse({ ok: false, error: "Missing save data_b64 payload" }, 400);
+        }
+
+        const saveKey = `save:${user}:${gameId}:${slot}`;
+        const indexKey = `save_index:${user}`;
+        const now = new Date().toISOString();
+        const sizeBytes = Math.round((base64Data.length * 3) / 4);
+
+        const metaEntry = {
+          key: saveKey,
+          user,
+          game_id: gameId,
+          title,
+          system,
+          slot,
+          save_type: saveType,
+          size_kb: Math.round((sizeBytes / 1024) * 10) / 10,
+          updated_at: now,
+        };
+
+        if (kv) {
+          await kv.put(saveKey, base64Data);
+          let existingIdx = [];
+          try {
+            const rawIdx = await kv.get(indexKey);
+            if (rawIdx) existingIdx = JSON.parse(rawIdx);
+          } catch (e) {}
+          existingIdx = existingIdx.filter((item) => item.key !== saveKey);
+          existingIdx.unshift(metaEntry);
+          await kv.put(indexKey, JSON.stringify(existingIdx.slice(0, 200)));
+        } else {
+          MEMORY_SAVES.set(saveKey, { meta: metaEntry, data_b64: base64Data });
+        }
+
+        return jsonResponse({
+          ok: true,
+          save: metaEntry,
+          message: `Cloud Save synced (${metaEntry.size_kb} KB) to Slot '${slot}' for ${title}!`,
+        });
+      } catch (e) {
+        return jsonResponse({ ok: false, error: String(e) }, 500);
+      }
+    }
+
+    if (url.pathname === "/api/saves/list" && request.method === "GET") {
+      try {
+        const user = normalizeUserKey(url.searchParams.get("user"));
+        const gameFilter = url.searchParams.get("game_id") || "";
+        const indexKey = `save_index:${user}`;
+        let list = [];
+        if (kv) {
+          const rawIdx = await kv.get(indexKey);
+          if (rawIdx) list = JSON.parse(rawIdx);
+        } else {
+          for (const val of MEMORY_SAVES.values()) {
+            if (val.meta.user === user) list.push(val.meta);
+          }
+        }
+        if (gameFilter) {
+          list = list.filter((x) => x.game_id === gameFilter);
+        }
+        return jsonResponse({ ok: true, user, total_saves: list.length, saves: list });
+      } catch (e) {
+        return jsonResponse({ ok: false, error: String(e) }, 500);
+      }
+    }
+
+    if (url.pathname === "/api/saves/download" && request.method === "GET") {
+      try {
+        const user = normalizeUserKey(url.searchParams.get("user"));
+        const gameId = (url.searchParams.get("game_id") || "").trim();
+        const slot = (url.searchParams.get("slot") || "slot1").trim();
+        const saveKey = `save:${user}:${gameId}:${slot}`;
+
+        let base64Data = null;
+        if (kv) {
+          base64Data = await kv.get(saveKey);
+        } else if (MEMORY_SAVES.has(saveKey)) {
+          base64Data = MEMORY_SAVES.get(saveKey).data_b64;
+        }
+
+        if (!base64Data) {
+          return jsonResponse({ ok: false, error: "No cloud save found in that slot yet." }, 404);
+        }
+        return jsonResponse({ ok: true, user, game_id: gameId, slot, data_b64: base64Data });
+      } catch (e) {
+        return jsonResponse({ ok: false, error: String(e) }, 500);
+      }
+    }
+
+    if (url.pathname === "/api/saves/delete" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        const user = normalizeUserKey(body.user);
+        const saveKey = body.key || `save:${user}:${body.game_id}:${body.slot || "slot1"}`;
+        const indexKey = `save_index:${user}`;
+        if (kv) {
+          await kv.delete(saveKey);
+          const rawIdx = await kv.get(indexKey);
+          if (rawIdx) {
+            const filtered = JSON.parse(rawIdx).filter((x) => x.key !== saveKey);
+            await kv.put(indexKey, JSON.stringify(filtered));
+          }
+        } else {
+          MEMORY_SAVES.delete(saveKey);
+        }
+        return jsonResponse({ ok: true, deleted: saveKey });
+      } catch (e) {
+        return jsonResponse({ ok: false, error: String(e) }, 500);
+      }
+    }
+
+    // Sync User Profile (Favorites, Recently Played, Custom Settings across devices)
+    if (url.pathname === "/api/saves/profile") {
+      const user = normalizeUserKey(url.searchParams.get("user") || "rick-master-owner");
+      const profKey = `profile:${user}`;
+      if (request.method === "GET") {
+        let profile = { favorites: [], recent: [], settings: {} };
+        if (kv) {
+          const raw = await kv.get(profKey);
+          if (raw) profile = JSON.parse(raw);
+        }
+        return jsonResponse({ ok: true, user, profile });
+      }
+      if (request.method === "POST") {
+        const body = await request.json();
+        const uKey = normalizeUserKey(body.user || user);
+        const profile = {
+          favorites: body.favorites || [],
+          recent: body.recent || [],
+          settings: body.settings || {},
+          updated_at: new Date().toISOString(),
+        };
+        if (kv) {
+          await kv.put(`profile:${uKey}`, JSON.stringify(profile));
+        }
+        return jsonResponse({ ok: true, user: uKey, profile });
+      }
+    }
+
+    // =========================================================================
+    // 2. LEAD CAPTURE & $3/MONTH MEMBERSHIP API (/api/leads)
+    // =========================================================================
     if (url.pathname === "/api/leads" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -110,7 +273,7 @@ export default {
           name,
           phone,
           email,
-          plan: "$3.00/month Unlimited Cloud Play & Downloads",
+          plan: "$3.00/month Unlimited Cloud Play, Cloud Saves & Downloads",
           device_ua: request.headers.get("User-Agent") || "unknown",
           ip_country: request.cf?.country || "US",
           created_at: new Date().toISOString(),
@@ -119,12 +282,22 @@ export default {
         MEMORY_LEADS.unshift(leadRecord);
         if (MEMORY_LEADS.length > 1000) MEMORY_LEADS.pop();
 
-        // Persist to Cloudflare KV if bound as LEADS_KV
-        if (env.LEADS_KV) {
-          ctx.waitUntil(env.LEADS_KV.put(`lead:${email}`, JSON.stringify(leadRecord)));
+        if (kv) {
+          ctx.waitUntil(
+            (async () => {
+              await kv.put(`lead:${email}`, JSON.stringify(leadRecord));
+              let allLeads = [];
+              try {
+                const rawLeads = await kv.get("leads:master_list");
+                if (rawLeads) allLeads = JSON.parse(rawLeads);
+              } catch (e) {}
+              allLeads = allLeads.filter((l) => l.email !== email);
+              allLeads.unshift(leadRecord);
+              await kv.put("leads:master_list", JSON.stringify(allLeads.slice(0, 2000)));
+            })()
+          );
         }
 
-        // Optional webhook forwarding (e.g. GoHighLevel / RJ CRM webhook if configured)
         if (env.LEAD_WEBHOOK_URL) {
           ctx.waitUntil(
             fetch(env.LEAD_WEBHOOK_URL, {
@@ -148,7 +321,6 @@ export default {
       }
     }
 
-    // 2. POST /api/verify-pass — Verify Member Pass / Promo / Owner VIP Unlock Code
     if (url.pathname === "/api/verify-pass" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -167,20 +339,24 @@ export default {
       }
     }
 
-    // 3. GET /api/leads — Admin Endpoint to view/export captured Name, Phone, Email leads
     if (url.pathname === "/api/leads" && request.method === "GET") {
       const key = url.searchParams.get("key") || "";
       if (key !== ADMIN_EXPORT_KEY) {
         return jsonResponse({ ok: false, error: "Unauthorized. Provide ?key=rj-sovereign-admin-2026" }, 401);
       }
+      let leads = MEMORY_LEADS;
+      if (kv) {
+        const rawLeads = await kv.get("leads:master_list");
+        if (rawLeads) leads = JSON.parse(rawLeads);
+      }
       return jsonResponse({
         ok: true,
-        total_leads: MEMORY_LEADS.length,
-        leads: MEMORY_LEADS,
+        total_leads: leads.length,
+        leads,
       });
     }
 
-    // 4. Serve static assets with no-cache on index.html, sw.js, and games.json so updates never get stuck in browser cache
+    // 4. Serve static assets with no-cache on index.html, sw.js, and games.json
     if (env.ASSETS) {
       const assetResp = await env.ASSETS.fetch(request);
       if (url.pathname === "/" || url.pathname === "/index.html" || url.pathname === "/sw.js" || url.pathname === "/games.json") {

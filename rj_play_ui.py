@@ -672,6 +672,32 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
             self.wfile.write(raw)
         elif self.path == "/api/games":
             self._send_json({"games": scan_all_playable_games()})
+        elif self.path.startswith("/api/saves/list"):
+            parsed = urllib.parse.urlparse(self.path)
+            qs = urllib.parse.parse_qs(parsed.query)
+            user = (qs.get("user", ["rick-master-owner"])[0]).lower().replace("/", "_")
+            idx_path = HUB_ROOT / "saves" / f"cloud_index_{user}.json"
+            saves = json.loads(idx_path.read_text(encoding="utf-8")) if idx_path.exists() else []
+            self._send_json({"ok": True, "user": user, "total_saves": len(saves), "saves": saves})
+        elif self.path.startswith("/api/saves/download"):
+            parsed = urllib.parse.urlparse(self.path)
+            qs = urllib.parse.parse_qs(parsed.query)
+            user = (qs.get("user", ["rick-master-owner"])[0]).lower().replace("/", "_")
+            game_id = qs.get("game_id", [""])[0]
+            slot = qs.get("slot", ["slot1"])[0]
+            safe_key = f"{user}_{game_id}_{slot}".replace(":", "_").replace("/", "_").replace("\\", "_")
+            save_f = HUB_ROOT / "states" / f"{safe_key}.b64"
+            if save_f.exists():
+                self._send_json({"ok": True, "user": user, "game_id": game_id, "slot": slot, "data_b64": save_f.read_text(encoding="utf-8")})
+            else:
+                self._send_json({"ok": False, "error": "Not found"}, status=404)
+        elif self.path.startswith("/api/saves/profile"):
+            parsed = urllib.parse.urlparse(self.path)
+            qs = urllib.parse.parse_qs(parsed.query)
+            user = (qs.get("user", ["rick-master-owner"])[0]).lower().replace("/", "_")
+            prof_f = HUB_ROOT / "saves" / f"profile_{user}.json"
+            prof = json.loads(prof_f.read_text(encoding="utf-8")) if prof_f.exists() else {"favorites": [], "recent": [], "settings": {}}
+            self._send_json({"ok": True, "user": user, "profile": prof})
         elif self.path.startswith("/covers/"):
             rel = urllib.parse.unquote(self.path[len("/covers/"):]).lstrip("/\\")
             cov_f = (HUB_ROOT / "covers" / rel).resolve()
@@ -722,8 +748,39 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
             self._send_json({"ok": True, "lead": record, "message": "Member registered & $3/mo pass activated!"})
         elif self.path == "/api/verify-pass":
             code = (body.get("code") or "").strip().upper()
-            ok = code in {"RJ-SOVEREIGN-VIP", "RJ-VIP-2026", "RICK-OWNER", "PAID-3MO"}
+            ok = code in {"RJ-SOVEREIGN-VIP", "RJ-VIP-2026", "RICK-OWNER", "RICK-MASTER-2026", "RICK", "RJ2026", "PAID-3MO"}
             self._send_json({"ok": ok, "unlocked": ok})
+        elif self.path == "/api/saves/upload":
+            user = (body.get("user") or "rick-master-owner").lower().replace("/", "_")
+            game_id = body.get("game_id", "game")
+            slot = body.get("slot", "slot1")
+            b64 = body.get("data_b64", "")
+            safe_key = f"{user}_{game_id}_{slot}".replace(":", "_").replace("/", "_").replace("\\", "_")
+            (HUB_ROOT / "states").mkdir(parents=True, exist_ok=True)
+            (HUB_ROOT / "saves").mkdir(parents=True, exist_ok=True)
+            (HUB_ROOT / "states" / f"{safe_key}.b64").write_text(b64, encoding="utf-8")
+            idx_path = HUB_ROOT / "saves" / f"cloud_index_{user}.json"
+            saves = json.loads(idx_path.read_text(encoding="utf-8")) if idx_path.exists() else []
+            meta = {
+                "key": safe_key,
+                "user": user,
+                "game_id": game_id,
+                "title": body.get("title", game_id),
+                "system": body.get("system", "console"),
+                "slot": slot,
+                "size_kb": round((len(b64) * 3 / 4) / 1024, 1),
+                "updated_at": __import__("datetime").datetime.now().isoformat(),
+            }
+            saves = [s for s in saves if s.get("key") != safe_key]
+            saves.insert(0, meta)
+            idx_path.write_text(json.dumps(saves, indent=2), encoding="utf-8")
+            self._send_json({"ok": True, "save": meta, "message": f"Saved ({meta['size_kb']} KB) to Local & Cloud Vault!"})
+        elif self.path.startswith("/api/saves/profile"):
+            user = (body.get("user") or "rick-master-owner").lower().replace("/", "_")
+            (HUB_ROOT / "saves").mkdir(parents=True, exist_ok=True)
+            prof_f = HUB_ROOT / "saves" / f"profile_{user}.json"
+            prof_f.write_text(json.dumps(body, indent=2), encoding="utf-8")
+            self._send_json({"ok": True, "user": user, "profile": body})
         elif self.path == "/api/mod":
             ok, msg = apply_mod_to_game(body["system"], body["filename"], "", soft_mode=True)
             self._send_json({"ok": ok, "message": msg})

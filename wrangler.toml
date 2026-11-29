@@ -5,3 +5,7 @@ compatibility_date = "2025-11-01"
 [assets]
 directory = "./cloudflare-dist"
 binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "ARCADE_SAVES_KV"
+id = "8149f2aec9d24abd9b382686483154b8"

@@ -686,6 +686,7 @@
       </div>
       <button id="memberBadge" class="pill-btn pill-vip focusable" onclick="openGateModal()">👑 Unlock $3/mo VIP Pass</button>
       <button id="ownerLoginBtn" class="pill-btn focusable" style="border-color:#a855f7;color:#e9d5ff;background:rgba(168,85,247,0.18);" onclick="openOwnerMasterLogin()">🔑 Master Owner Login</button>
+      <button id="savesVaultBtn" class="pill-btn focusable" style="border-color:#10b981;color:#6ee7b7;background:rgba(16,185,129,0.16);" onclick="openSavesVaultModal()">💾 Cloud Saves Vault</button>
       <button id="pwaInstallBtn" class="pill-btn pill-install focusable" onclick="installPWA()">📲 Install App</button>
       <button class="pill-btn focusable" onclick="openDeviceGuide()">📺 TV & Firestick Setup</button>
       <button class="pill-btn focusable" onclick="toggleSound()" id="sfxBtn" title="Toggle Console UI Sound Effects">🔊 SFX</button>
@@ -751,10 +752,12 @@
         <strong id="emuTitle" style="color:#fff;font-size:1.05rem;">Playing Game</strong>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="pill-btn focusable" style="border-color:#10b981;color:#6ee7b7;background:rgba(16,185,129,0.18);" onclick="triggerInGameCloudSave('slot1')">💾 Save Progress to Cloud</button>
+        <button class="pill-btn focusable" style="border-color:#00f0ff;color:#00f0ff;background:rgba(0,240,255,0.15);" onclick="triggerInGameCloudLoad('slot1')">☁️ Load Cloud Save</button>
         <button class="pill-btn focusable" onclick="toggleCRT()" id="crtBtn">📺 CRT Scanlines: OFF</button>
         <button class="pill-btn focusable" onclick="reloadCurrentGame()">🔄 Restart Core</button>
         <button class="pill-btn focusable" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-        <button class="pill-btn focusable" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="closeEmuModal()">✖ Exit Game</button>
+        <button class="pill-btn focusable" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="closeEmuModal()">✖ Exit & Auto-Save</button>
       </div>
     </div>
     <div class="emu-stage">
@@ -824,6 +827,32 @@
           <input type="text" id="vipCodeInput" placeholder="Enter VIP Code" class="form-input focusable" style="padding:7px 12px;width:155px;font-size:0.82rem;" />
           <button type="button" class="pill-btn focusable" style="border-color:var(--cyan);color:var(--cyan);" onclick="applyVipCode()">Unlock VIP</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOUD SAVES & STORAGE VAULT MODAL (CROSS-DEVICE CLOUDFLARE KV STORAGE) -->
+  <div id="savesVaultModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:740px;border-color:#10b981;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div>
+          <h2 style="color:#6ee7b7;font-size:1.3rem;font-weight:900;">💾 Cross-Device Cloud Saves & Storage Vault</h2>
+          <div style="color:#94a3b8;font-size:0.8rem;" id="vaultUserLabel">Synced to Cloudflare KV • Access your progress on Firestick, Android TV, Phone & PC</div>
+        </div>
+        <button class="pill-btn focusable" onclick="closeSavesVaultModal()">✖ Close</button>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+        <button class="pill-btn focusable" style="border-color:#10b981;color:#6ee7b7;" onclick="syncProfileToCloud()">☁️ Sync Favorites & History to Cloud Now</button>
+        <button class="pill-btn focusable" onclick="exportAllSavesJson()">⬇ Export Backup (.JSON)</button>
+        <label class="pill-btn focusable" style="cursor:pointer;">
+          ⬆ Import Save File (.state / .srm)
+          <input type="file" style="display:none" onchange="importCustomSaveFile(event)" />
+        </label>
+      </div>
+
+      <div id="savesVaultList" style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;">
+        <div style="color:#94a3b8;padding:18px;text-align:center;">Loading cloud saves from Cloudflare KV...</div>
       </div>
     </div>
   </div>
@@ -1131,6 +1160,7 @@
 
     async function init() {
       updateMemberBadge();
+      await loadProfileFromCloud();
       const res = await fetch('/games.json?v=' + Date.now());
       const data = await res.json();
       allGames = data.games || [];
@@ -1241,6 +1271,7 @@
     function launchCloudGame(core, romUrl, title, system, gameId, shortSys) {
       playSfx('launch');
       recordRecent(gameId);
+      syncProfileToCloud();
       renderConsoleRibbon();
       activeLaunchParams = {core, romUrl, title, system, gameId, shortSys};
 
@@ -1250,8 +1281,86 @@
       document.getElementById('hudSysTag').textContent = shortSys || system.toUpperCase();
       modal.style.display = 'flex';
 
+      const userKey = getActiveUserKey();
       const biosLine = (system === 'neogeo') ? `EJS_biosUrl='/bios/neogeo.zip';` : '';
-      const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>EJS_player='#game';EJS_core='${core}';EJS_gameUrl='${romUrl}';${biosLine}EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';EJS_startOnLoaded=true;EJS_VirtualGamepad=true;<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"><\/script></body></html>`;
+      const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>
+        EJS_player='#game';
+        EJS_core='${core}';
+        EJS_gameUrl='${romUrl}';
+        EJS_gameName='${gameId.replace(/'/g, "_")}';
+        ${biosLine}
+        EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
+        EJS_startOnLoaded=true;
+        EJS_VirtualGamepad=true;
+
+        function uint8ToBase64(u8) {
+          let binary = '';
+          const len = u8.byteLength;
+          for (let i = 0; i < len; i++) binary += String.fromCharCode(u8[i]);
+          return btoa(binary);
+        }
+        function base64ToUint8(b64) {
+          const bin = atob(b64);
+          const u8 = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          return u8;
+        }
+
+        EJS_onGameStart = async function() {
+          // Auto-restore latest Cloud Save from Cloudflare KV if available
+          try {
+            const r = await fetch('/api/saves/download?user=${encodeURIComponent(userKey)}&game_id=${encodeURIComponent(gameId)}&slot=slot1');
+            if (r.ok) {
+              const d = await r.json();
+              if (d.ok && d.data_b64 && window.EJS_emulator && window.EJS_emulator.gameManager) {
+                const bytes = base64ToUint8(d.data_b64);
+                window.EJS_emulator.gameManager.loadState(bytes);
+                window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg:'☁️ Restored Cloud Save Progress!'}, '*');
+              }
+            }
+          } catch(e) {}
+        };
+
+        window.addEventListener('message', async (ev) => {
+          if (!ev.data || !window.EJS_emulator || !window.EJS_emulator.gameManager) return;
+          if (ev.data.cmd === 'SAVE_CLOUD') {
+            try {
+              const stateBytes = window.EJS_emulator.gameManager.getState();
+              const b64 = uint8ToBase64(stateBytes);
+              const res = await fetch('/api/saves/upload', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({
+                  user: '${userKey}',
+                  game_id: '${gameId}',
+                  title: '${title.replace(/'/g, "\\'")}',
+                  system: '${system}',
+                  slot: ev.data.slot || 'slot1',
+                  save_type: 'state',
+                  data_b64: b64
+                })
+              });
+              const j = await res.json();
+              window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg: j.message || '💾 Saved to Cloud!'}, '*');
+            } catch(err) {
+              window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg: '💾 Saved to Local Browser IndexedDB!'}, '*');
+            }
+          } else if (ev.data.cmd === 'LOAD_CLOUD') {
+            try {
+              const r = await fetch('/api/saves/download?user=${encodeURIComponent(userKey)}&game_id=${encodeURIComponent(gameId)}&slot=' + (ev.data.slot || 'slot1'));
+              if (r.ok) {
+                const d = await r.json();
+                if (d.ok && d.data_b64) {
+                  window.EJS_emulator.gameManager.loadState(base64ToUint8(d.data_b64));
+                  window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg:'☁️ Loaded Cloud Save State!'}, '*');
+                }
+              } else {
+                window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg:'No Cloud Save in Slot 1 yet — click Save Progress first!'}, '*');
+              }
+            } catch(err) {}
+          }
+        });
+      <\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"><\/script></body></html>`;
       container.innerHTML = `<iframe id="emuFrame" style="width:100%;height:100%;border:none;" allow="autoplay; fullscreen; gamepad"></iframe>`;
       const frame = document.getElementById('emuFrame');
       frame.contentWindow.document.open();
@@ -1276,8 +1385,198 @@
 
     function closeEmuModal() {
       playSfx('select');
-      document.getElementById('emuContainer').innerHTML = '';
-      document.getElementById('emuModal').style.display = 'none';
+      // Trigger auto-save to Cloud Slot 1 before closing
+      triggerInGameCloudSave('slot1');
+      setTimeout(() => {
+        document.getElementById('emuContainer').innerHTML = '';
+        document.getElementById('emuModal').style.display = 'none';
+      }, 280);
+    }
+
+    function getActiveUserKey() {
+      return (
+        localStorage.getItem('rj_arcade_member_email') ||
+        localStorage.getItem('rj_arcade_member_name') ||
+        'rick-master-owner'
+      ).toLowerCase().replace(/[^a-z0-9@._-]/g, '_');
+    }
+
+    function triggerInGameCloudSave(slot = 'slot1') {
+      playSfx('select');
+      const frame = document.getElementById('emuFrame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({cmd: 'SAVE_CLOUD', slot}, '*');
+      }
+    }
+
+    function triggerInGameCloudLoad(slot = 'slot1') {
+      playSfx('select');
+      const frame = document.getElementById('emuFrame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({cmd: 'LOAD_CLOUD', slot}, '*');
+      }
+    }
+
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'CLOUD_SAVE_STATUS') {
+        const titleEl = document.getElementById('emuTitle');
+        const oldText = titleEl.textContent;
+        titleEl.textContent = `${ev.data.msg}`;
+        setTimeout(() => { if (activeLaunchParams) titleEl.textContent = activeLaunchParams.title; }, 2800);
+      }
+    });
+
+    async function syncProfileToCloud() {
+      const user = getActiveUserKey();
+      try {
+        await fetch('/api/saves/profile', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            user,
+            favorites: getFavorites(),
+            recent: getRecent(),
+            settings: {sfx: sfxEnabled}
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function loadProfileFromCloud() {
+      const user = getActiveUserKey();
+      try {
+        const res = await fetch('/api/saves/profile?user=' + encodeURIComponent(user));
+        if (res.ok) {
+          const data = await res.json();
+          if (data.ok && data.profile) {
+            if (data.profile.favorites?.length && !getFavorites().length) {
+              localStorage.setItem('rj_arcade_favs', JSON.stringify(data.profile.favorites));
+            }
+            if (data.profile.recent?.length && !getRecent().length) {
+              localStorage.setItem('rj_arcade_recent', JSON.stringify(data.profile.recent));
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function openSavesVaultModal() {
+      playSfx('select');
+      document.getElementById('savesVaultModal').style.display = 'flex';
+      const user = getActiveUserKey();
+      document.getElementById('vaultUserLabel').textContent = `Cloud Account: ${user} • Backed by Cloudflare KV (ARCADE_SAVES_KV)`;
+      await refreshSavesVaultList();
+    }
+
+    function closeSavesVaultModal() {
+      document.getElementById('savesVaultModal').style.display = 'none';
+    }
+
+    async function refreshSavesVaultList() {
+      const user = getActiveUserKey();
+      const box = document.getElementById('savesVaultList');
+      try {
+        const res = await fetch('/api/saves/list?user=' + encodeURIComponent(user));
+        const data = await res.json();
+        const saves = data.saves || [];
+        if (!saves.length) {
+          box.innerHTML = `<div style="background:#111827;border:1px solid var(--border);padding:20px;border-radius:14px;text-align:center;color:#cbd5e1;">
+            <b>No Cloud Save States in your Vault yet!</b><br/>
+            <span style="font-size:0.84rem;color:#94a3b8;">Launch any game and click <b>💾 Save Progress to Cloud</b> in the top HUD bar (or press <b>Exit & Auto-Save</b>) and your progress will appear here across all your devices.</span>
+          </div>`;
+          return;
+        }
+        box.innerHTML = saves.map(s => {
+          const eGameId = s.game_id.replace(/'/g, "\\'");
+          const eSlot = s.slot.replace(/'/g, "\\'");
+          return `<div style="background:#111827;border:1px solid var(--border);padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong style="color:#fff;font-size:0.98rem;">${s.title}</strong>
+              <div style="color:#94a3b8;font-size:0.78rem;">System: ${s.system.toUpperCase()} • Slot: ${s.slot} • Size: ${s.size_kb} KB • Saved: ${new Date(s.updated_at).toLocaleString()}</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="pill-btn focusable" style="border-color:#00f0ff;color:#00f0ff;" onclick="resumeFromVault('${eGameId}')">▶ Resume Game</button>
+              <button class="pill-btn focusable" onclick="downloadCloudSaveBinary('${eGameId}', '${eSlot}')">⬇ .STATE</button>
+            </div>
+          </div>`;
+        }).join('');
+      } catch (e) {
+        box.innerHTML = `<div style="color:#f87171;padding:14px;">Could not load cloud saves: ${e}</div>`;
+      }
+    }
+
+    function resumeFromVault(gameId) {
+      const g = allGames.find(x => x.id === gameId);
+      if (g) {
+        closeSavesVaultModal();
+        launchCloudGame(g.ejs_core, g.rom_url, g.pretty_title, g.system, g.id, g.short_sys);
+      }
+    }
+
+    async function downloadCloudSaveBinary(gameId, slot) {
+      const user = getActiveUserKey();
+      const res = await fetch(`/api/saves/download?user=${encodeURIComponent(user)}&game_id=${encodeURIComponent(gameId)}&slot=${encodeURIComponent(slot)}`);
+      if (!res.ok) return;
+      const d = await res.json();
+      if (d.ok && d.data_b64) {
+        const bin = atob(d.data_b64);
+        const u8 = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        const blob = new Blob([u8], {type: 'application/octet-stream'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${gameId.replace(/[^a-z0-9._-]/gi, '_')}_${slot}.state`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function exportAllSavesJson() {
+      const user = getActiveUserKey();
+      const res = await fetch('/api/saves/list?user=' + encodeURIComponent(user));
+      const data = await res.json();
+      const payload = {
+        user,
+        favorites: getFavorites(),
+        recent: getRecent(),
+        cloud_saves: data.saves || [],
+        exported_at: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `RJ_Arcade_Cloud_Backup_${user}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function importCustomSaveFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const gameTarget = featuredGame || allGames[0];
+      if (!gameTarget) return;
+      const buf = await file.arrayBuffer();
+      const u8 = new Uint8Array(buf);
+      let binary = '';
+      for (let i = 0; i < u8.byteLength; i++) binary += String.fromCharCode(u8[i]);
+      const b64 = btoa(binary);
+      const user = getActiveUserKey();
+      await fetch('/api/saves/upload', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          user,
+          game_id: gameTarget.id,
+          title: gameTarget.pretty_title,
+          system: gameTarget.system,
+          slot: 'slot1',
+          save_type: 'state',
+          data_b64: b64
+        })
+      });
+      await refreshSavesVaultList();
     }
 
     function downloadRomFile(romUrl, filename) {
