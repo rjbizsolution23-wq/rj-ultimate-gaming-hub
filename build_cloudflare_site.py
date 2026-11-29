@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """
-RJ SOVEREIGN 24/7 CLOUDFLARE PAGES STATIC BUILDER (build_cloudflare_site.py)
-Generates a self-contained, 24/7 Cloud-Playable Arcade Web Application in `cloudflare-dist/`
-with 80+ embedded console & arcade ROMs and WebAssembly EmulatorJS cores so it runs 100% serverless
-on Cloudflare's global edge 24/7 (even when your local PC is turned off!).
+RJ SOVEREIGN 24/7 CLOUDFLARE PAGES & MULTI-DEVICE PWA BUILDER (build_cloudflare_site.py)
+Generates a self-contained, 24/7 Cloud-Playable Arcade Progressive Web App (PWA) in `cloudflare-dist/`
+engineered for:
+  - Amazon Fire TV Stick / Fire TV Cube (D-Pad Remote + Bluetooth Xbox/PS/Luna Gamepad Navigation)
+  - Android TV Boxes (Nvidia Shield, ONN 4K, Chromecast with Google TV, Mi Box)
+  - Android Phones & Tablets / iPhone & iPad (Installable Home Screen App + Virtual Touch Gamepad)
+  - Windows / Mac / Linux / Chromebook / Steam Deck / ROG Ally (1-Click Desktop PWA Install)
 """
 
 import json
@@ -37,6 +40,84 @@ EJS_CORE_MAP = {
     "atari2600": "atari2600",
 }
 
+ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#07090e"/>
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="none" stroke="url(#g)" stroke-width="16"/>
+  <path d="M140 200 h232 a60 60 0 0 1 56 80 l-24 72 a40 40 0 0 1-68 12 l-40-44 h-80 l-40 44 a40 40 0 0 1-68-12 l-24-72 a60 60 0 0 1 56-80 z" fill="url(#g)"/>
+  <rect x="148" y="238" width="20" height="60" rx="6" fill="#07090e"/>
+  <rect x="128" y="258" width="60" height="20" rx="6" fill="#07090e"/>
+  <circle cx="356" cy="248" r="14" fill="#07090e"/>
+  <circle cx="324" cy="280" r="14" fill="#07090e"/>
+  <text x="256" y="138" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="68">RJ ARCADE</text>
+</svg>
+"""
+
+MANIFEST_JSON = {
+    "name": "RJ Sovereign Cloud Arcade & Console Hub",
+    "short_name": "RJ Arcade",
+    "description": "24/7 Cloud-Playable Multi-Console Arcade for Firestick, Android TV, Mobile & PC",
+    "start_url": "/?source=pwa",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#07090e",
+    "theme_color": "#00f0ff",
+    "categories": ["games", "entertainment"],
+    "icons": [
+        {
+            "src": "/icon.svg",
+            "sizes": "192x192 512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable",
+        }
+    ],
+}
+
+SW_JS = """const CACHE_NAME = 'rj-sovereign-arcade-v3';
+const CORE_ASSETS = ['/', '/index.html', '/games.json', '/manifest.json', '/icon.svg'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((response) => {
+        if (response && response.status === 200 && event.request.url.startsWith(self.location.origin)) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      }).catch(() => cached);
+    })
+  );
+});
+"""
+
+HEADERS_FILE = """/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  X-Frame-Options: SAMEORIGIN
+"""
+
 
 def build_dist() -> None:
     if DIST_DIR.exists():
@@ -54,7 +135,6 @@ def build_dist() -> None:
         src = Path(g["path"])
         if not src.exists():
             continue
-        # Bundle fast-loading cartridge & arcade ROMs under 8 MB each for instant Cloudflare edge CDN streaming
         fsize = src.stat().st_size
         if fsize > 8 * 1024 * 1024:
             continue
@@ -68,16 +148,32 @@ def build_dist() -> None:
         cloud_games.append(g_copy)
 
     (DIST_DIR / "games.json").write_text(json.dumps({"games": cloud_games}, indent=2), encoding="utf-8")
+    (DIST_DIR / "icon.svg").write_text(ICON_SVG, encoding="utf-8")
+    (DIST_DIR / "manifest.json").write_text(json.dumps(MANIFEST_JSON, indent=2), encoding="utf-8")
+    (DIST_DIR / "sw.js").write_text(SW_JS, encoding="utf-8")
+    (DIST_DIR / "_headers").write_text(HEADERS_FILE, encoding="utf-8")
 
-    # Build standalone index.html for 24/7 Cloudflare Edge Arcade
-    index_html = f"""<!DOCTYPE html>
+    # Copy Neo Geo BIOS into cloudflare-dist/bios/neogeo.zip so Cloud Neo Geo games have BIOS on edge
+    neogeo_bios = HUB_ROOT / "bios" / "neogeo.zip"
+    if neogeo_bios.exists():
+        (DIST_DIR / "bios").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(neogeo_bios, DIST_DIR / "bios" / "neogeo.zip")
+
+    index_html = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RJ SOVEREIGN ARCADE — 24/7 CLOUDFLARE EDGE EDITION</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#00f0ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RJ Arcade" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <title>RJ SOVEREIGN CLOUD ARCADE — FIRESTICK • ANDROID TV • MOBILE • PC</title>
   <style>
-    :root {{
+    :root {
       --bg: #07090e;
       --panel: #111827;
       --card: #161f33;
@@ -87,21 +183,22 @@ def build_dist() -> None:
       --green: #22c55e;
       --text: #f8fafc;
       --muted: #94a3b8;
-    }}
-    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
       background: radial-gradient(circle at 20% 0%, #1e1b4b 0%, #07090e 55%);
       color: var(--text);
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-    }}
-    header {{
-      background: rgba(17, 24, 39, 0.92);
+      overflow-x: hidden;
+    }
+    header {
+      background: rgba(17, 24, 39, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 18px 28px;
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -109,152 +206,233 @@ def build_dist() -> None:
       top: 0;
       z-index: 50;
       flex-wrap: wrap;
-      gap: 16px;
-    }}
-    .brand h1 {{
-      font-size: 1.55rem;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 44px; height: 44px; border-radius: 10px; }
+    .brand h1 {
+      font-size: 1.4rem;
       font-weight: 800;
       background: linear-gradient(90deg, #00f0ff, #c084fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-    }}
-    .brand p {{ color: var(--muted); font-size: 0.85rem; margin-top: 2px; }}
-    .controls {{ display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }}
-    input[type="search"] {{
+    }
+    .brand p { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input[type="search"] {
       background: #0b0f19;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 10px;
-      width: 280px;
+      width: 240px;
       font-size: 0.92rem;
       outline: none;
-    }}
-    input[type="search"]:focus {{ border-color: var(--accent); }}
-    .badge {{
-      padding: 8px 14px;
-      border-radius: 99px;
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #4ade80;
-      font-size: 0.82rem;
+    }
+    input[type="search"]:focus, .focusable:focus {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.35) !important;
+      outline: none;
+    }
+    .btn {
+      border: 2px solid transparent;
+      padding: 10px 14px;
+      border-radius: 10px;
       font-weight: 700;
-    }}
-    .layout {{ display: flex; flex: 1; min-height: 0; }}
-    aside {{
-      width: 260px;
-      background: rgba(17, 24, 39, 0.75);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-install {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+    }
+    .btn-devices {
+      background: rgba(168, 85, 247, 0.2);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+    }
+    .btn-tv {
+      background: rgba(0, 240, 255, 0.15);
+      border-color: rgba(0, 240, 255, 0.45);
+      color: var(--accent);
+    }
+
+    .layout { display: flex; flex: 1; min-height: 0; }
+    aside {
+      width: 250px;
+      background: rgba(17, 24, 39, 0.78);
       border-right: 1px solid var(--border);
-      padding: 18px 12px;
+      padding: 16px 10px;
       overflow-y: auto;
-    }}
-    .sys-btn {{
+      flex-shrink: 0;
+    }
+    .sys-btn {
       width: 100%;
       text-align: left;
       background: transparent;
-      border: 1px solid transparent;
+      border: 2px solid transparent;
       color: var(--muted);
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 4px;
-    }}
-    .sys-btn:hover, .sys-btn.active {{
-      background: rgba(0, 240, 255, 0.1);
-      border-color: rgba(0, 240, 255, 0.3);
+    }
+    .sys-btn:hover, .sys-btn.active {
+      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(0, 240, 255, 0.35);
       color: #fff;
-    }}
-    .count-pill {{
+    }
+    .count-pill {
       background: #1e293b;
       color: #cbd5e1;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 2px 8px;
       border-radius: 99px;
-    }}
-    main {{ flex: 1; padding: 24px; overflow-y: auto; }}
-    .stats-row {{
+    }
+
+    main { flex: 1; padding: 20px; overflow-y: auto; }
+    .stats-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       color: var(--muted);
-      font-size: 0.9rem;
-    }}
-    .game-grid {{
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .game-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 16px;
-    }}
-    .game-card {{
+    }
+    .game-card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }}
-    .game-card:hover {{
-      transform: translateY(-3px);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .game-card:hover, .game-card.tv-focused {
+      transform: translateY(-4px) scale(1.02);
       border-color: var(--accent);
-    }}
-    .sys-tag {{
+      box-shadow: 0 10px 28px rgba(0, 240, 255, 0.25);
+    }
+    .sys-tag {
       display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 800;
       padding: 3px 9px;
       border-radius: 6px;
       color: #fff;
       margin-bottom: 10px;
       text-transform: uppercase;
-    }}
-    .game-title {{
-      font-size: 1.04rem;
+    }
+    .game-title {
+      font-size: 1.02rem;
       font-weight: 700;
       color: #fff;
       margin-bottom: 6px;
       line-height: 1.35;
       word-break: break-word;
-    }}
-    .game-meta {{ font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }}
-    .btn-play {{
+    }
+    .game-meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 14px; }
+    .btn-play {
       width: 100%;
       background: linear-gradient(135deg, #00f0ff, #2563eb);
       color: #000;
-      border: none;
+      border: 2px solid transparent;
       padding: 11px 14px;
       border-radius: 9px;
       font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
-    }}
-    .btn-play:hover {{ filter: brightness(1.15); }}
-    .btn-close {{
+    }
+    .btn-play:hover, .btn-play:focus { filter: brightness(1.15); border-color: #fff; }
+    .btn-close {
       background: #ef4444;
       color: #fff;
-      border: none;
-      padding: 10px 16px;
+      border: 2px solid transparent;
+      padding: 10px 18px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-    }}
+    }
+
+    /* Mobile & TV responsive adjustments */
+    @media (max-width: 820px) {
+      .layout { flex-direction: column; }
+      aside {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 10px 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .sys-btn { width: auto; white-space: nowrap; gap: 8px; margin-bottom: 0; }
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.92);
+      z-index: 250;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-box {
+      background: #111827;
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-box h2 { color: var(--accent); margin-bottom: 14px; }
+    .device-step {
+      background: #161f33;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .device-step h3 { color: #fff; font-size: 1rem; margin-bottom: 6px; }
+    .device-step p { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+    .device-step code { color: #67e8f9; background: #07090e; padding: 2px 6px; border-radius: 4px; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <h1>🕹️ RJ SOVEREIGN ARCADE — 24/7 CLOUDFLARE GLOBAL EDITION</h1>
-      <p>Click any game to play instantly in your browser via WebAssembly Console Cores (Gamepad + Keyboard Supported)</p>
+      <img src="/icon.svg" alt="RJ Arcade" />
+      <div>
+        <h1>🕹️ RJ SOVEREIGN CLOUD ARCADE — ALL-DEVICE EDITION</h1>
+        <p>Firestick • Android TV Box • Phone/Tablet • Smart TV • PC/Mac • Gamepad & D-Pad Ready</p>
+      </div>
     </div>
     <div class="controls">
-      <input type="search" id="searchInput" placeholder="Search games..." oninput="renderGames()" />
-      <span class="badge">⚡ 24/7 Cloudflare Edge Online</span>
+      <input type="search" id="searchInput" class="focusable" placeholder="Search 189+ cloud games..." oninput="renderGames()" />
+      <button id="pwaInstallBtn" class="btn btn-install focusable" onclick="installPWA()">📲 Install App on This Device</button>
+      <button class="btn btn-devices focusable" onclick="openDeviceGuide()">📺 Firestick & Android Box Setup</button>
+      <button class="btn btn-tv focusable" onclick="toggleFullscreen()">⛶ Fullscreen TV Mode</button>
     </div>
   </header>
 
@@ -263,97 +441,227 @@ def build_dist() -> None:
     <main>
       <div class="stats-row">
         <span id="showingLabel">Loading cloud library...</span>
-        <span>Supports Xbox / PlayStation / 8BitDo Controllers & Keyboard</span>
+        <span id="gamepadStatus">🎮 Use Firestick Remote D-Pad, Xbox/PS Controller, Touch, or Mouse/Keyboard</span>
       </div>
       <div class="game-grid" id="gameGrid"></div>
     </main>
   </div>
 
-  <div id="emuModal" style="display:none;position:fixed;inset:0;background:rgba(5,7,12,0.95);z-index:200;flex-direction:column;padding:20px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h2 id="emuTitle" style="color:#00f0ff;font-size:1.25rem;">Playing Game</h2>
-      <button class="btn-close" onclick="closeEmuModal()">✖ Exit Game</button>
+  <!-- Cloud Emulator Modal -->
+  <div id="emuModal" style="display:none;position:fixed;inset:0;background:rgba(5,7,12,0.96);z-index:200;flex-direction:column;padding:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 id="emuTitle" style="color:#00f0ff;font-size:1.15rem;">Playing Game</h2>
+      <button id="exitGameBtn" class="btn-close focusable" onclick="closeEmuModal()">✖ Exit to Library (or Press Back)</button>
     </div>
     <div id="emuContainer" style="flex:1;background:#000;border:1px solid #26324d;border-radius:14px;overflow:hidden;"></div>
+  </div>
+
+  <!-- Multi-Device Install Guide Modal -->
+  <div id="deviceModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2>📺 Install & Play on Firestick, Android TV Box, Phone & Any Device</h2>
+        <button class="btn-close focusable" onclick="closeDeviceGuide()">✖ Close</button>
+      </div>
+      <div class="device-step">
+        <h3>🔥 1. Amazon Fire TV Stick / Fire TV Cube</h3>
+        <p>
+          • <b>Option A (Amazon Silk Browser — Instant Cloud Play):</b> Open <b>Amazon Silk Browser</b> on your Firestick, go to <code>https://rj-sovereign-arcade.rickjefferson.workers.dev</code>, press the Menu button (3 lines) → <b>Add to Bookmarks / Pin to Home</b>. Pair any Bluetooth controller (Xbox, PS4/PS5, 8BitDo, Luna) or use your Firestick Remote D-Pad to select any game and play!<br/>
+          • <b>Option B (Downloader App Shortcode):</b> Open the free <b>Downloader</b> app on Firestick and enter URL <code>https://rj-sovereign-arcade.rickjefferson.workers.dev</code> to launch full-screen TV mode immediately.
+        </p>
+      </div>
+      <div class="device-step">
+        <h3>📦 2. Android TV Boxes (Nvidia Shield, ONN 4K, Chromecast, Mi Box)</h3>
+        <p>
+          • Open Chrome, Brave, or TV Bro on your Android Box and visit <code>https://rj-sovereign-arcade.rickjefferson.workers.dev</code>.<br/>
+          • Click <b>📲 Install App on This Device</b> (or browser menu → <b>Add to Home Screen / Install App</b>) to install <b>RJ Arcade</b> as a standalone Android TV app tile.<br/>
+          • Supports full D-Pad spatial navigation and automatic USB/Bluetooth controller mapping.
+        </p>
+      </div>
+      <div class="device-step">
+        <h3>📱 3. Android Phones/Tablets, iPhone & iPad (On-Screen Touch Gamepad Built-In!)</h3>
+        <p>
+          • <b>Android (Chrome):</b> Tap <b>📲 Install App on This Device</b> above (or Menu → <b>Install App</b>) to add the RJ Arcade app icon to your phone's app drawer.<br/>
+          • <b>iPhone / iPad (Safari):</b> Tap the <b>Share</b> button → <b>Add to Home Screen</b>. Launches full-screen with automatic on-screen virtual D-Pad & A/B/X/Y touch buttons!
+        </p>
+      </div>
+      <div class="device-step">
+        <h3>💻 4. Any Windows PC, Mac, Chromebook, Steam Deck or ROG Ally</h3>
+        <p>
+          • Visit <code>https://rj-sovereign-arcade.rickjefferson.workers.dev</code> and click <b>📲 Install App on This Device</b> (or the install icon in the address bar) to install it as a native desktop app anywhere in the world.
+        </p>
+      </div>
+    </div>
   </div>
 
   <script>
     let allGames = [];
     let currentSystem = 'ALL';
+    let deferredPrompt = null;
 
-    async function init() {{
+    // Register PWA Service Worker for Offline Caching & Home Screen Installation
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function installPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        openDeviceGuide();
+      }
+    }
+
+    function openDeviceGuide() {
+      document.getElementById('deviceModal').style.display = 'flex';
+    }
+    function closeDeviceGuide() {
+      document.getElementById('deviceModal').style.display = 'none';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    async function init() {
       const res = await fetch('/games.json');
       const data = await res.json();
       allGames = data.games || [];
       renderSidebar();
       renderGames();
-    }}
+    }
 
-    function renderSidebar() {{
+    function renderSidebar() {
       const sb = document.getElementById('sidebar');
-      const counts = {{}};
-      allGames.forEach(g => {{ counts[g.system] = (counts[g.system] || 0) + 1; }});
+      const counts = {};
+      allGames.forEach(g => { counts[g.system] = (counts[g.system] || 0) + 1; });
 
-      let html = `<button class="sys-btn ${{currentSystem === 'ALL' ? 'active' : ''}}" onclick="selectSystem('ALL')">
+      let html = `<button class="sys-btn focusable ${currentSystem === 'ALL' ? 'active' : ''}" onclick="selectSystem('ALL')">
         <span>🔥 All Cloud Games</span>
-        <span class="count-pill">${{allGames.length}}</span>
+        <span class="count-pill">${allGames.length}</span>
       </button>`;
 
-      Object.keys(counts).sort((a,b) => counts[b] - counts[a]).forEach(sys => {{
+      Object.keys(counts).sort((a,b) => counts[b] - counts[a]).forEach(sys => {
         const sample = allGames.find(g => g.system === sys);
         const label = sample ? sample.system_label : sys.toUpperCase();
-        html += `<button class="sys-btn ${{currentSystem === sys ? 'active' : ''}}" onclick="selectSystem('${{sys}}')">
-          <span>${{label}}</span>
-          <span class="count-pill">${{counts[sys]}}</span>
+        html += `<button class="sys-btn focusable ${currentSystem === sys ? 'active' : ''}" onclick="selectSystem('${sys}')">
+          <span>${label}</span>
+          <span class="count-pill">${counts[sys]}</span>
         </button>`;
-      }});
+      });
       sb.innerHTML = html;
-    }}
+    }
 
-    function selectSystem(sys) {{
+    function selectSystem(sys) {
       currentSystem = sys;
       renderSidebar();
       renderGames();
-    }}
+    }
 
-    function renderGames() {{
+    function renderGames() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const filtered = allGames.filter(g => {{
+      const filtered = allGames.filter(g => {
         if (currentSystem !== 'ALL' && g.system !== currentSystem) return false;
         if (q && !g.title.toLowerCase().includes(q) && !g.system_label.toLowerCase().includes(q)) return false;
         return true;
-      }});
-      document.getElementById('showingLabel').textContent = `Showing ${{filtered.length}} cloud-playable games (${{allGames.length}} total)`;
+      });
+      document.getElementById('showingLabel').textContent = `Showing ${filtered.length} cloud-playable games (${allGames.length} total)`;
       const grid = document.getElementById('gameGrid');
-      grid.innerHTML = filtered.map((g, idx) => {{
-        return `<div class="game-card">
+      grid.innerHTML = filtered.map((g, idx) => {
+        const eCore = g.ejs_core;
+        const eUrl = g.rom_url.replace(/'/g, "\\'");
+        const eTitle = g.title.replace(/'/g, "\\'");
+        const eSys = g.system;
+        return `<div class="game-card" id="card-${idx}">
           <div>
-            <span class="sys-tag" style="background:${{g.color}}">${{g.system_label}}</span>
-            <div class="game-title">${{g.title}}</div>
-            <div class="game-meta">${{g.filename}} • ${{g.size_kb}} KB</div>
+            <span class="sys-tag" style="background:${g.color}">${g.system_label}</span>
+            <div class="game-title">${g.title}</div>
+            <div class="game-meta">${g.filename} • ${g.size_kb} KB</div>
           </div>
-          <button class="btn-play" onclick="launchCloudGame('${{g.ejs_core}}', '${{g.rom_url.replace(/'/g, "\\'")}}', '${{g.title.replace(/'/g, "\\'")}}')">▶ SELECT & PLAY NOW</button>
+          <button class="btn-play focusable" data-card="card-${idx}" onclick="launchCloudGame('${eCore}', '${eUrl}', '${eTitle}', '${eSys}')">▶ SELECT & PLAY NOW</button>
         </div>`;
-      }}).join('');
-    }}
+      }).join('');
+    }
 
-    function launchCloudGame(core, romUrl, title) {{
+    function launchCloudGame(core, romUrl, title, system) {
       const modal = document.getElementById('emuModal');
       const container = document.getElementById('emuContainer');
-      document.getElementById('emuTitle').textContent = `🕹️ Playing: ${{title}}`;
+      document.getElementById('emuTitle').textContent = `🕹️ ${title}`;
       modal.style.display = 'flex';
-      const html = `<!DOCTYPE html><html><head><style>body,html{{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}}#game{{width:100%;height:100%}}</style></head><body><div id="game"></div><script>EJS_player='#game';EJS_core='${{core}}';EJS_gameUrl='${{romUrl}}';EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';EJS_startOnLoaded=true;<\\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"><\\/script></body></html>`;
+      const biosLine = (system === 'neogeo') ? `EJS_biosUrl='/bios/neogeo.zip';` : '';
+      const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>EJS_player='#game';EJS_core='${core}';EJS_gameUrl='${romUrl}';${biosLine}EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';EJS_startOnLoaded=true;EJS_VirtualGamepad=true;<\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"><\/script></body></html>`;
       container.innerHTML = `<iframe id="emuFrame" style="width:100%;height:100%;border:none;" allow="autoplay; fullscreen; gamepad"></iframe>`;
       const frame = document.getElementById('emuFrame');
       frame.contentWindow.document.open();
       frame.contentWindow.document.write(html);
       frame.contentWindow.document.close();
-    }}
+      frame.focus();
+    }
 
-    function closeEmuModal() {{
+    function closeEmuModal() {
       document.getElementById('emuContainer').innerHTML = '';
       document.getElementById('emuModal').style.display = 'none';
-    }}
+    }
+
+    // Firestick Remote / Android TV D-Pad / Gamepad Navigation Support
+    window.addEventListener('gamepadconnected', (e) => {
+      document.getElementById('gamepadStatus').textContent = `🎮 Controller Connected: ${e.gamepad.id}`;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' || e.key === 'Backspace') {
+        if (document.getElementById('emuModal').style.display === 'flex' && document.activeElement.tagName !== 'INPUT') {
+          closeEmuModal();
+        } else if (document.getElementById('deviceModal').style.display === 'flex') {
+          closeDeviceGuide();
+        }
+      }
+    });
+
+    // Poll Gamepad D-Pad & A-Button while browsing the menu on Firestick / Android TV
+    let lastPadTime = 0;
+    function pollGamepadMenu() {
+      const modalOpen = document.getElementById('emuModal').style.display === 'flex';
+      if (!modalOpen) {
+        const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+        const pad = pads[0];
+        if (pad && Date.now() - lastPadTime > 180) {
+          const playBtns = Array.from(document.querySelectorAll('.btn-play'));
+          if (playBtns.length > 0) {
+            let idx = playBtns.indexOf(document.activeElement);
+            const up = pad.buttons[12]?.pressed || pad.axes[1] < -0.5;
+            const down = pad.buttons[13]?.pressed || pad.axes[1] > 0.5;
+            const left = pad.buttons[14]?.pressed || pad.axes[0] < -0.5;
+            const right = pad.buttons[15]?.pressed || pad.axes[0] > 0.5;
+            const btnA = pad.buttons[0]?.pressed;
+
+            if (right) { idx = Math.min(playBtns.length - 1, idx + 1); playBtns[idx].focus(); lastPadTime = Date.now(); }
+            else if (left) { idx = Math.max(0, idx - 1); playBtns[idx].focus(); lastPadTime = Date.now(); }
+            else if (down) { idx = Math.min(playBtns.length - 1, (idx < 0 ? 0 : idx + 4)); playBtns[idx].focus(); lastPadTime = Date.now(); }
+            else if (up) { idx = Math.max(0, idx - 4); playBtns[idx].focus(); lastPadTime = Date.now(); }
+            else if (btnA && document.activeElement && document.activeElement.classList.contains('btn-play')) {
+              document.activeElement.click();
+              lastPadTime = Date.now() + 400;
+            }
+          }
+        }
+      }
+      requestAnimationFrame(pollGamepadMenu);
+    }
+    requestAnimationFrame(pollGamepadMenu);
 
     init();
   </script>
@@ -361,7 +669,7 @@ def build_dist() -> None:
 </html>
 """
     (DIST_DIR / "index.html").write_text(index_html, encoding="utf-8")
-    print(f"[+] Built Cloudflare 24/7 Edge distribution in {DIST_DIR}: {len(cloud_games)} games ({round(total_bytes/1048576, 2)} MB)")
+    print(f"[+] Built All-Device PWA + Firestick/Android TV Cloudflare distribution in {DIST_DIR}: {len(cloud_games)} games ({round(total_bytes/1048576, 2)} MB)")
 
 
 if __name__ == "__main__":

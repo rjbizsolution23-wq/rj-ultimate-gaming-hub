@@ -720,15 +720,27 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
 
 
 def run_server(port: int = 7777, open_browser: bool = True) -> None:
+    import socket
     ensure_retroarch_configured()
-    server = ThreadingHTTPServer(("127.0.0.1", port), ArcadeUIHandler)
-    url = f"http://127.0.0.1:{port}"
+    # Bind to 0.0.0.0 so any Firestick, Android TV box, phone, or tablet on the Wi-Fi LAN or Tailscale can connect!
+    server = ThreadingHTTPServer(("0.0.0.0", port), ArcadeUIHandler)
+    local_url = f"http://127.0.0.1:{port}"
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        lan_ip = s.getsockname()[0]
+        s.close()
+    except Exception:
+        lan_ip = "127.0.0.1"
     print("=" * 78)
-    print(f"  🕹️ RJ SOVEREIGN 1-CLICK SELECT & PLAY ARCADE UI LIVE AT: {url}")
+    print(f"  🕹️ RJ SOVEREIGN 1-CLICK SELECT & PLAY ARCADE UI LIVE!")
+    print(f"  [+] Local PC URL            : {local_url}")
+    print(f"  [+] Home Wi-Fi / LAN TV URL : http://{lan_ip}:{port}")
+    print(f"  [+] 24/7 Cloudflare URL     : https://rj-sovereign-arcade.rickjefferson.workers.dev")
     print(f"  [+] Loaded {len(scan_all_playable_games())} Playable Games across 14 Console Systems")
     print("=" * 78)
     if open_browser:
-        webbrowser.open(url)
+        webbrowser.open(local_url)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
