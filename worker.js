@@ -153,9 +153,13 @@ export default {
       try {
         const body = await request.json();
         const code = (body.code || "").trim().toUpperCase();
-        const validCodes = new Set([VIP_ACCESS_CODE, "RJ-VIP-2026", "RICK-OWNER", "PAID-3MO"]);
+        const validCodes = new Set([
+          VIP_ACCESS_CODE, "RJ-VIP-2026", "RICK-OWNER", "RICK-MASTER-2026",
+          "RICK@RJBUSINESSSOLUTIONS.ORG", "RICKJEFFERSON@RICKJEFFERSONSOLUTIONS.COM",
+          "RICK", "RJ2026", "PAID-3MO"
+        ]);
         if (validCodes.has(code)) {
-          return jsonResponse({ ok: true, unlocked: true, plan: "Unlimited $3/mo VIP Member" });
+          return jsonResponse({ ok: true, unlocked: true, plan: "Master Owner / VIP Unlimited" });
         }
         return jsonResponse({ ok: false, unlocked: false, error: "Invalid pass code." }, 401);
       } catch (e) {
@@ -176,9 +180,19 @@ export default {
       });
     }
 
-    // 4. Serve static assets (index.html, games.json, /roms/*, /bios/*, PWA manifest & service worker)
+    // 4. Serve static assets with no-cache on index.html, sw.js, and games.json so updates never get stuck in browser cache
     if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      const assetResp = await env.ASSETS.fetch(request);
+      if (url.pathname === "/" || url.pathname === "/index.html" || url.pathname === "/sw.js" || url.pathname === "/games.json") {
+        const newHeaders = new Headers(assetResp.headers);
+        newHeaders.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        return new Response(assetResp.body, {
+          status: assetResp.status,
+          statusText: assetResp.statusText,
+          headers: newHeaders,
+        });
+      }
+      return assetResp;
     }
 
     return new Response("RJ Sovereign Cloud Arcade Worker Active", { status: 200 });

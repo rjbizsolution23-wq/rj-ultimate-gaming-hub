@@ -119,33 +119,24 @@ MANIFEST_JSON = {
     ],
 }
 
-SW_JS = """const CACHE_NAME = 'rj-sovereign-arcade-v4';
-const CORE_ASSETS = ['/', '/index.html', '/games.json', '/manifest.json', '/icon.svg'];
-
+SW_JS = """const CACHE_NAME = 'rj-sovereign-arcade-v5';
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
-  );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Network-first for HTML and JSON so updates & new covers always show immediately
   event.respondWith(
-    fetch(event.request).then((response) => {
-      if (response && response.status === 200 && event.request.url.startsWith(self.location.origin)) {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-      }
-      return response;
-    }).catch(() => caches.match(event.request))
+    fetch(event.request).catch(() => caches.match(event.request))
   );
 });
 """
@@ -154,6 +145,15 @@ HEADERS_FILE = """/*
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, HEAD, OPTIONS
   X-Frame-Options: SAMEORIGIN
+
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/games.json
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
 """
 
 
@@ -844,6 +844,7 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
         <input type="search" id="searchInput" class="search-input focusable" placeholder="Search 189+ console & arcade games..." oninput="renderGames()" />
       </div>
       <button id="memberBadge" class="pill-btn pill-vip focusable" onclick="openGateModal()">👑 Unlock $3/mo VIP Pass</button>
+      <button id="ownerLoginBtn" class="pill-btn focusable" style="border-color:#a855f7;color:#e9d5ff;background:rgba(168,85,247,0.18);" onclick="openOwnerMasterLogin()">🔑 Master Owner Login</button>
       <button id="pwaInstallBtn" class="pill-btn pill-install focusable" onclick="installPWA()">📲 Install App</button>
       <button class="pill-btn focusable" onclick="openDeviceGuide()">📺 TV & Firestick Setup</button>
       <button class="pill-btn focusable" onclick="toggleSound()" id="sfxBtn" title="Toggle Console UI Sound Effects">🔊 SFX</button>
@@ -986,6 +987,25 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     </div>
   </div>
 
+  <!-- MASTER OWNER LOGIN MODAL (100% FREE UNLIMITED ACCESS FOR RICK JEFFERSON) -->
+  <div id="ownerModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:440px;border-color:#a855f7;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="color:#e9d5ff;font-size:1.25rem;font-weight:900;">🔑 Master Owner Login (Free Unlimited)</h2>
+        <button class="pill-btn focusable" onclick="closeOwnerMasterLogin()">✖</button>
+      </div>
+      <p style="color:#cbd5e1;font-size:0.88rem;line-height:1.45;margin-bottom:14px;">
+        Enter your Master Owner Email or Master Key (<code style="color:#00f0ff;">RICK-MASTER-2026</code> or <code style="color:#00f0ff;">rick@rjbusinesssolutions.org</code>) to unlock 100% free unlimited play & downloads forever on this device.
+      </p>
+      <form onsubmit="submitOwnerMasterLogin(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="text" id="ownerMasterInput" required placeholder="Master Email or Key (e.g. RICK-MASTER-2026)" class="form-input focusable" />
+        <button type="submit" class="btn-hero-play focusable" style="width:100%;justify-content:center;background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;">
+          👑 Unlock Master Owner Free Access
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- MULTI-DEVICE FIRESTICK / ANDROID TV GUIDE MODAL -->
   <div id="deviceModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:680px;">
@@ -1086,13 +1106,42 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
       localStorage.setItem('rj_arcade_recent', JSON.stringify(rec.slice(0, 24)));
     }
 
-    // Membership Gate
+    // Membership & Master Owner Gate
     function isMemberUnlocked() {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('vip_unlocked') === '1') {
+      if (params.get('vip_unlocked') === '1' || params.get('owner') === 'rick' || params.get('master') === '1') {
         localStorage.setItem('rj_arcade_vip_active', 'true');
+        localStorage.setItem('rj_arcade_member_name', 'Rick Jefferson (Master Owner)');
       }
       return localStorage.getItem('rj_arcade_vip_active') === 'true';
+    }
+
+    function openOwnerMasterLogin() {
+      playSfx('select');
+      document.getElementById('ownerModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('ownerMasterInput')?.focus(), 50);
+    }
+    function closeOwnerMasterLogin() {
+      document.getElementById('ownerModal').style.display = 'none';
+    }
+    async function submitOwnerMasterLogin(e) {
+      e.preventDefault();
+      const val = (document.getElementById('ownerMasterInput').value || '').trim().toUpperCase();
+      const validMaster = [
+        'RICK-MASTER-2026', 'RICK-OWNER', 'RJ-SOVEREIGN-VIP', 'RJ-VIP-2026',
+        'RICK@RJBUSINESSSOLUTIONS.ORG', 'RICKJEFFERSON@RICKJEFFERSONSOLUTIONS.COM', 'RICK', 'RJ2026'
+      ];
+      if (validMaster.includes(val)) {
+        localStorage.setItem('rj_arcade_vip_active', 'true');
+        localStorage.setItem('rj_arcade_member_name', 'Rick Jefferson (Master Owner)');
+        updateMemberBadge();
+        closeOwnerMasterLogin();
+        closeGateModal();
+        playSfx('launch');
+        if (pendingAction) { const act = pendingAction; pendingAction = null; act(); }
+      } else {
+        alert('Invalid Master Key. Use: RICK-MASTER-2026 or rick@rjbusinesssolutions.org');
+      }
     }
 
     function updateMemberBadge() {
@@ -1182,9 +1231,22 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
       }
     }
 
-    // PWA Installation
+    // Force purge old Service Workers & Cache Storage so new UI and real box-art covers load immediately
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+      window.addEventListener('load', async () => {
+        try {
+          if (localStorage.getItem('rj_sw_version') !== 'v5_real_boxart') {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const r of regs) await r.unregister();
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              for (const k of keys) await caches.delete(k);
+            }
+            localStorage.setItem('rj_sw_version', 'v5_real_boxart');
+          }
+          navigator.serviceWorker.register('/sw.js?v=5').catch(() => {});
+        } catch (e) {}
+      });
     }
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
     async function installPWA() {
@@ -1228,7 +1290,7 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
 
     async function init() {
       updateMemberBadge();
-      const res = await fetch('/games.json');
+      const res = await fetch('/games.json?v=' + Date.now());
       const data = await res.json();
       allGames = data.games || [];
       const defaultHero = allGames.find(g => g.pretty_title.toLowerCase().includes('mario')) || allGames[0];
