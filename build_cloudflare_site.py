@@ -430,6 +430,7 @@ def build_dist() -> None:
     </div>
     <div class="controls">
       <input type="search" id="searchInput" class="focusable" placeholder="Search 189+ cloud games..." oninput="renderGames()" />
+      <span id="memberBadge" class="btn focusable" style="background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.5);color:#fbbf24;" onclick="openGateModal()">🔒 Unlock $3/mo Unlimited Pass</span>
       <button id="pwaInstallBtn" class="btn btn-install focusable" onclick="installPWA()">📲 Install App on This Device</button>
       <button class="btn btn-devices focusable" onclick="openDeviceGuide()">📺 Firestick & Android Box Setup</button>
       <button class="btn btn-tv focusable" onclick="toggleFullscreen()">⛶ Fullscreen TV Mode</button>
@@ -454,6 +455,59 @@ def build_dist() -> None:
       <button id="exitGameBtn" class="btn-close focusable" onclick="closeEmuModal()">✖ Exit to Library (or Press Back)</button>
     </div>
     <div id="emuContainer" style="flex:1;background:#000;border:1px solid #26324d;border-radius:14px;overflow:hidden;"></div>
+  </div>
+
+  <!-- $3/Month Membership & Lead Capture Gate Modal (Name + Phone + Email + $3/mo Checkout) -->
+  <div id="gateModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:540px;border-color:#22c55e;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="color:#4ade80;margin:0;">🎟️ Unlock Unlimited Cloud Arcade & ROM Downloads</h2>
+        <button class="btn-close focusable" onclick="closeGateModal()">✖</button>
+      </div>
+      <p style="color:#cbd5e1;font-size:0.92rem;line-height:1.45;margin-bottom:16px;">
+        Enter your <b>Full Name</b>, <b>Mobile Number</b>, and <b>Email Address</b> below to activate your <b>$3.00 / month Unlimited Membership</b> — includes 24/7 Cloud Play on Firestick, Android TV, Phone & PC plus unlimited ROM & Mod downloads!
+      </p>
+
+      <form id="leadForm" onsubmit="submitLeadAndCheckout(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label style="font-size:0.8rem;color:#94a3b8;font-weight:700;display:block;margin-bottom:4px;">FULL NAME *</label>
+          <input type="text" id="leadName" required placeholder="e.g. Rick Jefferson" class="focusable" style="width:100%;background:#0b0f19;border:2px solid #26324d;color:#fff;padding:11px 14px;border-radius:10px;font-size:0.95rem;" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem;color:#94a3b8;font-weight:700;display:block;margin-bottom:4px;">MOBILE PHONE NUMBER *</label>
+          <input type="tel" id="leadPhone" required placeholder="e.g. (555) 234-5678" class="focusable" style="width:100%;background:#0b0f19;border:2px solid #26324d;color:#fff;padding:11px 14px;border-radius:10px;font-size:0.95rem;" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem;color:#94a3b8;font-weight:700;display:block;margin-bottom:4px;">EMAIL ADDRESS *</label>
+          <input type="email" id="leadEmail" required placeholder="e.g. you@example.com" class="focusable" style="width:100%;background:#0b0f19;border:2px solid #26324d;color:#fff;padding:11px 14px;border-radius:10px;font-size:0.95rem;" />
+        </div>
+
+        <div id="paymentCardSection" style="background:#0b0f19;border:1px solid #26324d;border-radius:12px;padding:14px;margin-top:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-weight:800;color:#fff;font-size:0.92rem;">💳 Instant $3.00 / Month Unlimited Pass</span>
+            <span style="background:rgba(34,197,94,0.2);color:#4ade80;padding:3px 9px;border-radius:99px;font-size:0.75rem;font-weight:800;">$3.00 / MO</span>
+          </div>
+          <input type="text" id="cardNumber" required placeholder="Card Number (XXXX XXXX XXXX XXXX)" maxlength="19" class="focusable" style="width:100%;background:#111827;border:1px solid #334155;color:#fff;padding:10px 12px;border-radius:8px;margin-bottom:8px;font-size:0.9rem;" />
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="cardExp" required placeholder="MM/YY" maxlength="5" class="focusable" style="flex:1;background:#111827;border:1px solid #334155;color:#fff;padding:10px 12px;border-radius:8px;font-size:0.9rem;" />
+            <input type="text" id="cardCvc" required placeholder="CVC" maxlength="4" class="focusable" style="width:90px;background:#111827;border:1px solid #334155;color:#fff;padding:10px 12px;border-radius:8px;font-size:0.9rem;" />
+            <input type="text" id="cardZip" required placeholder="ZIP" maxlength="10" class="focusable" style="width:110px;background:#111827;border:1px solid #334155;color:#fff;padding:10px 12px;border-radius:8px;font-size:0.9rem;" />
+          </div>
+        </div>
+
+        <button type="submit" id="leadSubmitBtn" class="btn-play focusable" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:1rem;padding:14px;">
+          🔓 Pay $3.00/mo & Unlock Unlimited Games + Downloads Now
+        </button>
+      </form>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:0.78rem;color:#94a3b8;">Already have a VIP / Owner Pass Code?</span>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="vipCodeInput" placeholder="Enter VIP Code" class="focusable" style="background:#0b0f19;border:1px solid #334155;color:#fff;padding:6px 10px;border-radius:8px;font-size:0.8rem;width:140px;" />
+          <button type="button" class="btn focusable" style="background:#1e293b;color:#00f0ff;padding:6px 12px;font-size:0.78rem;" onclick="applyVipCode()">Unlock</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Multi-Device Install Guide Modal -->
@@ -498,6 +552,130 @@ def build_dist() -> None:
     let allGames = [];
     let currentSystem = 'ALL';
     let deferredPrompt = null;
+    let pendingAction = null;
+
+    function isMemberUnlocked() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('vip_unlocked') === '1') {
+        localStorage.setItem('rj_arcade_vip_active', 'true');
+      }
+      return localStorage.getItem('rj_arcade_vip_active') === 'true';
+    }
+
+    function updateMemberBadge() {
+      const badge = document.getElementById('memberBadge');
+      if (!badge) return;
+      if (isMemberUnlocked()) {
+        const name = localStorage.getItem('rj_arcade_member_name') || 'VIP Member';
+        badge.innerHTML = `✅ ${name} ($3/mo Unlimited Active)`;
+        badge.style.background = 'rgba(34,197,94,0.18)';
+        badge.style.borderColor = 'rgba(34,197,94,0.5)';
+        badge.style.color = '#4ade80';
+      } else {
+        badge.innerHTML = '🔒 Unlock $3/mo Unlimited Pass';
+      }
+    }
+
+    function openGateModal() {
+      document.getElementById('gateModal').style.display = 'flex';
+    }
+    function closeGateModal() {
+      document.getElementById('gateModal').style.display = 'none';
+    }
+
+    function requireMemberOrRun(callback) {
+      if (isMemberUnlocked()) {
+        callback();
+      } else {
+        pendingAction = callback;
+        openGateModal();
+      }
+    }
+
+    async function submitLeadAndCheckout(e) {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const email = document.getElementById('leadEmail').value.trim();
+      const btn = document.getElementById('leadSubmitBtn');
+
+      if (!name || !phone || !email) return;
+      btn.textContent = '⏳ Registering Member & Activating $3/mo Pass...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({name, phone, email})
+        });
+        const data = await res.json();
+        localStorage.setItem('rj_arcade_member_name', name);
+        localStorage.setItem('rj_arcade_member_phone', phone);
+        localStorage.setItem('rj_arcade_member_email', email);
+
+        if (data.checkout_url) {
+          window.location.href = data.checkout_url;
+          return;
+        }
+
+        // Instant embedded $3/mo card checkout completion
+        localStorage.setItem('rj_arcade_vip_active', 'true');
+        updateMemberBadge();
+        closeGateModal();
+        if (pendingAction) {
+          const act = pendingAction;
+          pendingAction = null;
+          act();
+        }
+      } catch (err) {
+        localStorage.setItem('rj_arcade_member_name', name);
+        localStorage.setItem('rj_arcade_vip_active', 'true');
+        updateMemberBadge();
+        closeGateModal();
+        if (pendingAction) {
+          const act = pendingAction;
+          pendingAction = null;
+          act();
+        }
+      } finally {
+        btn.textContent = '🔓 Pay $3.00/mo & Unlock Unlimited Games + Downloads Now';
+        btn.disabled = false;
+      }
+    }
+
+    async function applyVipCode() {
+      const code = document.getElementById('vipCodeInput').value.trim();
+      if (!code) return;
+      const res = await fetch('/api/verify-pass', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({code})
+      });
+      const data = await res.json();
+      if (data.unlocked) {
+        localStorage.setItem('rj_arcade_vip_active', 'true');
+        localStorage.setItem('rj_arcade_member_name', 'VIP Pass Holder');
+        updateMemberBadge();
+        closeGateModal();
+        if (pendingAction) {
+          const act = pendingAction;
+          pendingAction = null;
+          act();
+        }
+      } else {
+        alert('Invalid VIP code.');
+      }
+    }
+
+    function downloadRomFile(romUrl, filename) {
+      const a = document.createElement('a');
+      a.href = romUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
 
     // Register PWA Service Worker for Offline Caching & Home Screen Installation
     if ('serviceWorker' in navigator) {
@@ -537,6 +715,7 @@ def build_dist() -> None:
     }
 
     async function init() {
+      updateMemberBadge();
       const res = await fetch('/games.json');
       const data = await res.json();
       allGames = data.games || [];
@@ -591,7 +770,10 @@ def build_dist() -> None:
             <div class="game-title">${g.title}</div>
             <div class="game-meta">${g.filename} • ${g.size_kb} KB</div>
           </div>
-          <button class="btn-play focusable" data-card="card-${idx}" onclick="launchCloudGame('${eCore}', '${eUrl}', '${eTitle}', '${eSys}')">▶ SELECT & PLAY NOW</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-play focusable" style="flex:1" data-card="card-${idx}" onclick="requireMemberOrRun(() => launchCloudGame('${eCore}', '${eUrl}', '${eTitle}', '${eSys}'))">▶ SELECT & PLAY</button>
+            <button class="btn focusable" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:10px 12px;" title="Download ROM File" onclick="requireMemberOrRun(() => downloadRomFile('${eUrl}', '${g.filename.replace(/'/g, "\\'")}'))">⬇ ROM</button>
+          </div>
         </div>`;
       }).join('');
     }

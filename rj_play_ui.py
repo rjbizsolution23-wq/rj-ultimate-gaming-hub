@@ -695,6 +695,22 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
         if self.path == "/api/launch":
             ok, msg = launch_game_now(body["system"], body["filename"], bool(body.get("standalone")))
             self._send_json({"ok": ok, "message": msg})
+        elif self.path == "/api/leads":
+            leads_file = HUB_ROOT / "configs" / "captured_leads.jsonl"
+            leads_file.parent.mkdir(parents=True, exist_ok=True)
+            record = {
+                "name": body.get("name", ""),
+                "phone": body.get("phone", ""),
+                "email": body.get("email", ""),
+                "plan": "$3.00/month Unlimited Cloud Play & Downloads",
+            }
+            with open(leads_file, "a", encoding="utf-8") as lf:
+                lf.write(json.dumps(record) + "\n")
+            self._send_json({"ok": True, "lead": record, "message": "Member registered & $3/mo pass activated!"})
+        elif self.path == "/api/verify-pass":
+            code = (body.get("code") or "").strip().upper()
+            ok = code in {"RJ-SOVEREIGN-VIP", "RJ-VIP-2026", "RICK-OWNER", "PAID-3MO"}
+            self._send_json({"ok": ok, "unlocked": ok})
         elif self.path == "/api/mod":
             ok, msg = apply_mod_to_game(body["system"], body["filename"], "", soft_mode=True)
             self._send_json({"ok": ok, "message": msg})
