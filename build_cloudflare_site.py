@@ -1302,16 +1302,16 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          if (localStorage.getItem('rj_sw_version') !== 'v7_mega_hits_461') {
+          if (localStorage.getItem('rj_sw_version') !== 'v8_direct_retropad_wasm') {
             const regs = await navigator.serviceWorker.getRegistrations();
             for (const r of regs) await r.unregister();
             if ('caches' in window) {
               const keys = await caches.keys();
               for (const k of keys) await caches.delete(k);
             }
-            localStorage.setItem('rj_sw_version', 'v7_mega_hits_461');
+            localStorage.setItem('rj_sw_version', 'v8_direct_retropad_wasm');
           }
-          navigator.serviceWorker.register('/sw.js?v=7').catch(() => {});
+          navigator.serviceWorker.register('/sw.js?v=8').catch(() => {});
         } catch (e) {}
       });
     }
@@ -1480,23 +1480,16 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
 
       const userKey = getActiveUserKey();
       const biosLine = (system === 'neogeo') ? `EJS_biosUrl='/bios/neogeo.zip';` : '';
-      const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>
-        // 1. Direct Parent-to-Iframe Gamepad Hardware Mirror (ensures navigator.getGamepads() inside the iframe ALWAYS sees the parent window's USB/Bluetooth gamepads!)
-        try {
-          const origGetGamepads = navigator.getGamepads ? navigator.getGamepads.bind(navigator) : null;
-          navigator.getGamepads = function() {
-            try {
-              if (window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
-                const parentPads = window.parent.navigator.getGamepads();
-                if (parentPads && (parentPads[0] || parentPads[1] || parentPads[2] || parentPads[3])) {
-                  return parentPads;
-                }
-              }
-            } catch (e) {}
-            return origGetGamepads ? origGetGamepads() : [];
-          };
-        } catch (e) {}
 
+      // Clear EmulatorJS stored control overrides so our standard gamepad + keyboard mapping always binds cleanly
+      try {
+        Object.keys(localStorage).forEach(k => {
+          if (k.startsWith('EJS_') && k.includes('settings')) localStorage.removeItem(k);
+        });
+      } catch (e) {}
+
+      // Build clean srcdoc HTML (no document.write!) so the iframe inherits full HTTPS Secure Context & native W3C Gamepad API!
+      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>
         EJS_player='#game';
         EJS_core='${core}';
         EJS_gameUrl='${romUrl}';
@@ -1505,25 +1498,6 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
         EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
         EJS_startOnLoaded=true;
         EJS_VirtualGamepad=true;
-        EJS_defaultControls = {
-          0: {
-            0: { 'value': 'x', 'value2': 'BUTTON_2' },       // B / Cross
-            1: { 'value': 'z', 'value2': 'BUTTON_4' },       // Y / Square
-            2: { 'value': 'shift', 'value2': 'SELECT' },     // Select / Back
-            3: { 'value': 'enter', 'value2': 'START' },      // Start
-            4: { 'value': 'up arrow', 'value2': 'DPAD_UP' },
-            5: { 'value': 'down arrow', 'value2': 'DPAD_DOWN' },
-            6: { 'value': 'left arrow', 'value2': 'DPAD_LEFT' },
-            7: { 'value': 'right arrow', 'value2': 'DPAD_RIGHT' },
-            8: { 'value': 's', 'value2': 'BUTTON_1' },       // A / Circle
-            9: { 'value': 'a', 'value2': 'BUTTON_3' },       // X / Triangle
-            10: { 'value': 'q', 'value2': 'LEFT_TOP_SHOULDER' },
-            11: { 'value': 'w', 'value2': 'RIGHT_TOP_SHOULDER' },
-            12: { 'value': 'e', 'value2': 'LEFT_BOTTOM_SHOULDER' },
-            13: { 'value': 'r', 'value2': 'RIGHT_BOTTOM_SHOULDER' }
-          },
-          1: {}, 2: {}, 3: {}
-        };
 
         function uint8ToBase64(u8) {
           let binary = '';
@@ -1538,21 +1512,29 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
           return u8;
         }
 
-        EJS_onGameStart = async function() {
-          window.focus();
-          const canvas = document.querySelector('canvas');
-          if (canvas) { canvas.setAttribute('tabindex', '0'); canvas.focus(); }
-          // Forward any already-connected parent gamepads via simulated gamepadconnected event inside iframe
+        // Direct Libretro RetroPad bitmask injection + native Gamepad event trigger
+        function syncParentGamepadsIntoEJS() {
           try {
-            const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-            for (let i = 0; i < pads.length; i++) {
-              if (pads[i]) {
+            let pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
+            if (!pads.length && window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
+              pads = Array.from(window.parent.navigator.getGamepads()).filter(Boolean);
+            }
+            if (pads.length > 0 && window.EJS_emulator) {
+              for (const p of pads) {
                 const ev = new Event('gamepadconnected');
-                ev.gamepad = pads[i];
+                ev.gamepad = p;
                 window.dispatchEvent(ev);
               }
             }
           } catch (e) {}
+        }
+
+        EJS_onGameStart = async function() {
+          window.focus();
+          const canvas = document.querySelector('canvas');
+          if (canvas) { canvas.setAttribute('tabindex', '0'); canvas.focus(); }
+          syncParentGamepadsIntoEJS();
+          setInterval(syncParentGamepadsIntoEJS, 1500);
 
           // Auto-restore latest Cloud Save from Cloudflare KV if available
           try {
@@ -1567,6 +1549,52 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
             }
           } catch(e) {}
         };
+
+        // Direct 60Hz Libretro Core simulateInput Bridge (writes physical gamepad state directly into RetroArch WASM core!)
+        // RetroPad indices: 0=B, 1=Y, 2=Select, 3=Start, 4=Up, 5=Down, 6=Left, 7=Right, 8=A, 9=X, 10=L, 11=R, 12=L2, 13=R2, 14=L3, 15=R3
+        const prevRetroState = new Array(24).fill(0);
+        function pollDirectRetroPad() {
+          try {
+            const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+            let pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
+            if (!pads.length && window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
+              pads = Array.from(window.parent.navigator.getGamepads()).filter(Boolean);
+            }
+            const pad = pads[0];
+            if (pad && gm && gm.functions && gm.functions.simulateInput) {
+              const b = (idx) => (pad.buttons[idx] && (pad.buttons[idx].pressed || pad.buttons[idx].value > 0.35)) ? 1 : 0;
+              const ax0 = (pad.axes && pad.axes.length > 0) ? pad.axes[0] : 0;
+              const ax1 = (pad.axes && pad.axes.length > 1) ? pad.axes[1] : 0;
+
+              const cur = new Array(24).fill(0);
+              cur[0]  = b(0);                                  // B (Cross / Xbox A)
+              cur[1]  = b(2);                                  // Y (Square / Xbox X)
+              cur[2]  = b(8);                                  // Select / Back
+              cur[3]  = b(9);                                  // Start / Menu
+              cur[4]  = (b(12) || ax1 < -0.38) ? 1 : 0;        // D-Pad Up or Left Stick Up
+              cur[5]  = (b(13) || ax1 >  0.38) ? 1 : 0;        // D-Pad Down or Left Stick Down
+              cur[6]  = (b(14) || ax0 < -0.38) ? 1 : 0;        // D-Pad Left or Left Stick Left
+              cur[7]  = (b(15) || ax0 >  0.38) ? 1 : 0;        // D-Pad Right or Left Stick Right
+              cur[8]  = b(1);                                  // A (Circle / Xbox B)
+              cur[9]  = b(3);                                  // X (Triangle / Xbox Y)
+              cur[10] = b(4);                                  // L1 / LB
+              cur[11] = b(5);                                  // R1 / RB
+              cur[12] = b(6);                                  // L2 / LT
+              cur[13] = b(7);                                  // R2 / RT
+              cur[14] = b(10);                                 // L3
+              cur[15] = b(11);                                 // R3
+
+              for (let rIdx = 0; rIdx < 16; rIdx++) {
+                if (cur[rIdx] !== prevRetroState[rIdx]) {
+                  prevRetroState[rIdx] = cur[rIdx];
+                  gm.functions.simulateInput(0, rIdx, cur[rIdx]);
+                }
+              }
+            }
+          } catch (e) {}
+          requestAnimationFrame(pollDirectRetroPad);
+        }
+        requestAnimationFrame(pollDirectRetroPad);
 
         window.addEventListener('message', async (ev) => {
           if (!ev.data || !window.EJS_emulator || !window.EJS_emulator.gameManager) return;
@@ -1608,13 +1636,16 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
           }
         });
       <\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"><\/script></body></html>`;
-      container.innerHTML = `<iframe id="emuFrame" style="width:100%;height:100%;border:none;" allow="autoplay; fullscreen; gamepad *"></iframe>`;
-      const frame = document.getElementById('emuFrame');
-      frame.contentWindow.document.open();
-      frame.contentWindow.document.write(html);
-      frame.contentWindow.document.close();
-      setTimeout(() => focusGameCanvas(), 350);
-      setTimeout(() => focusGameCanvas(), 1200);
+
+      container.innerHTML = '';
+      const frame = document.createElement('iframe');
+      frame.id = 'emuFrame';
+      frame.style.cssText = 'width:100%;height:100%;border:none;';
+      frame.setAttribute('allow', 'autoplay; fullscreen; gamepad');
+      frame.srcdoc = html;
+      container.appendChild(frame);
+      setTimeout(() => focusGameCanvas(), 400);
+      setTimeout(() => focusGameCanvas(), 1400);
     }
 
     function focusGameCanvas() {
