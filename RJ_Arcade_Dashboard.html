@@ -1142,16 +1142,16 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          if (localStorage.getItem('rj_sw_version') !== 'v8_direct_retropad_wasm') {
+          if (localStorage.getItem('rj_sw_version') !== 'v9_gmsimulateinput_fix') {
             const regs = await navigator.serviceWorker.getRegistrations();
             for (const r of regs) await r.unregister();
             if ('caches' in window) {
               const keys = await caches.keys();
               for (const k of keys) await caches.delete(k);
             }
-            localStorage.setItem('rj_sw_version', 'v8_direct_retropad_wasm');
+            localStorage.setItem('rj_sw_version', 'v9_gmsimulateinput_fix');
           }
-          navigator.serviceWorker.register('/sw.js?v=8').catch(() => {});
+          navigator.serviceWorker.register('/sw.js?v=9').catch(() => {});
         } catch (e) {}
       });
     }
@@ -1352,18 +1352,40 @@
           return u8;
         }
 
-        // Direct Libretro RetroPad bitmask injection + native Gamepad event trigger
+        // Direct Parent-to-Iframe Gamepad Mirror + Automatic Player 1 gamepadSelection Binding
+        try {
+          const origGetGamepads = navigator.getGamepads ? navigator.getGamepads.bind(navigator) : null;
+          navigator.getGamepads = function() {
+            try {
+              const localPads = origGetGamepads ? Array.from(origGetGamepads()).filter(Boolean) : [];
+              if (localPads.length > 0) return origGetGamepads();
+              if (window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
+                return window.parent.navigator.getGamepads();
+              }
+            } catch (e) {}
+            return origGetGamepads ? origGetGamepads() : [];
+          };
+        } catch (e) {}
+
         function syncParentGamepadsIntoEJS() {
           try {
             let pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
             if (!pads.length && window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
               pads = Array.from(window.parent.navigator.getGamepads()).filter(Boolean);
             }
-            if (pads.length > 0 && window.EJS_emulator) {
-              for (const p of pads) {
-                const ev = new Event('gamepadconnected');
-                ev.gamepad = p;
-                window.dispatchEvent(ev);
+            const emu = window.EJS_emulator;
+            if (pads.length > 0 && emu) {
+              // Ensure EmulatorJS's gamepadSelection array assigns connected controllers to Player 1..4 automatically!
+              if (Array.isArray(emu.gamepadSelection)) {
+                pads.forEach((p, idx) => {
+                  if (p && idx < 4) {
+                    const padKey = p.id + '_' + p.index;
+                    if (!emu.gamepadSelection.includes(padKey)) {
+                      emu.gamepadSelection[idx] = padKey;
+                    }
+                  }
+                });
+                if (typeof emu. updateGamepadLabels === 'function') emu.updateGamepadLabels();
               }
             }
           } catch (e) {}
@@ -1374,7 +1396,7 @@
           const canvas = document.querySelector('canvas');
           if (canvas) { canvas.setAttribute('tabindex', '0'); canvas.focus(); }
           syncParentGamepadsIntoEJS();
-          setInterval(syncParentGamepadsIntoEJS, 1500);
+          setInterval(syncParentGamepadsIntoEJS, 1000);
 
           // Auto-restore latest Cloud Save from Cloudflare KV if available
           try {
@@ -1390,44 +1412,62 @@
           } catch(e) {}
         };
 
-        // Direct 60Hz Libretro Core simulateInput Bridge (writes physical gamepad state directly into RetroArch WASM core!)
+        // Direct 60Hz Libretro Core simulateInput Bridge (calls gm.simulateInput AND gm.functions.simulateInput!)
         // RetroPad indices: 0=B, 1=Y, 2=Select, 3=Start, 4=Up, 5=Down, 6=Left, 7=Right, 8=A, 9=X, 10=L, 11=R, 12=L2, 13=R2, 14=L3, 15=R3
         const prevRetroState = new Array(24).fill(0);
+        function fireRetroInput(player, index, val) {
+          const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+          if (!gm) return;
+          if (typeof gm.simulateInput === 'function') {
+            gm.simulateInput(player, index, val);
+          } else if (gm.functions && typeof gm.functions.simulateInput === 'function') {
+            gm.functions.simulateInput(player, index, val);
+          }
+        }
+
         function pollDirectRetroPad() {
           try {
-            const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
             let pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
             if (!pads.length && window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
               pads = Array.from(window.parent.navigator.getGamepads()).filter(Boolean);
             }
             const pad = pads[0];
-            if (pad && gm && gm.functions && gm.functions.simulateInput) {
-              const b = (idx) => (pad.buttons[idx] && (pad.buttons[idx].pressed || pad.buttons[idx].value > 0.35)) ? 1 : 0;
+            if (pad && window.EJS_emulator && window.EJS_emulator.gameManager) {
+              syncParentGamepadsIntoEJS();
+              const b = (idx) => {
+                const btn = pad.buttons[idx];
+                if (!btn) return 0;
+                if (typeof btn === 'object') return (btn.pressed || btn.value > 0.35) ? 1 : 0;
+                return btn === 1.0 ? 1 : 0;
+              };
               const ax0 = (pad.axes && pad.axes.length > 0) ? pad.axes[0] : 0;
               const ax1 = (pad.axes && pad.axes.length > 1) ? pad.axes[1] : 0;
+              // Some DirectInput / 8BitDo D-Pad hats report on axes[9] or axes[6]/axes[7]
+              const ax6 = (pad.axes && pad.axes.length > 6) ? pad.axes[6] : 0;
+              const ax7 = (pad.axes && pad.axes.length > 7) ? pad.axes[7] : 0;
 
               const cur = new Array(24).fill(0);
-              cur[0]  = b(0);                                  // B (Cross / Xbox A)
-              cur[1]  = b(2);                                  // Y (Square / Xbox X)
-              cur[2]  = b(8);                                  // Select / Back
-              cur[3]  = b(9);                                  // Start / Menu
-              cur[4]  = (b(12) || ax1 < -0.38) ? 1 : 0;        // D-Pad Up or Left Stick Up
-              cur[5]  = (b(13) || ax1 >  0.38) ? 1 : 0;        // D-Pad Down or Left Stick Down
-              cur[6]  = (b(14) || ax0 < -0.38) ? 1 : 0;        // D-Pad Left or Left Stick Left
-              cur[7]  = (b(15) || ax0 >  0.38) ? 1 : 0;        // D-Pad Right or Left Stick Right
-              cur[8]  = b(1);                                  // A (Circle / Xbox B)
-              cur[9]  = b(3);                                  // X (Triangle / Xbox Y)
-              cur[10] = b(4);                                  // L1 / LB
-              cur[11] = b(5);                                  // R1 / RB
-              cur[12] = b(6);                                  // L2 / LT
-              cur[13] = b(7);                                  // R2 / RT
-              cur[14] = b(10);                                 // L3
-              cur[15] = b(11);                                 // R3
+              cur[0]  = b(0);                                                  // B (Bottom Face Button: Xbox A / Cross)
+              cur[1]  = b(2);                                                  // Y (Left Face Button: Xbox X / Square)
+              cur[2]  = b(8) || b(6);                                          // Select / Back / Coin
+              cur[3]  = b(9) || b(7);                                          // Start / Menu
+              cur[4]  = (b(12) || ax1 < -0.38 || ax7 < -0.38) ? 1 : 0;         // D-Pad Up or Left Stick Up
+              cur[5]  = (b(13) || ax1 >  0.38 || ax7 >  0.38) ? 1 : 0;         // D-Pad Down or Left Stick Down
+              cur[6]  = (b(14) || ax0 < -0.38 || ax6 < -0.38) ? 1 : 0;         // D-Pad Left or Left Stick Left
+              cur[7]  = (b(15) || ax0 >  0.38 || ax6 >  0.38) ? 1 : 0;         // D-Pad Right or Left Stick Right
+              cur[8]  = b(1);                                                  // A (Right Face Button: Xbox B / Circle)
+              cur[9]  = b(3);                                                  // X (Top Face Button: Xbox Y / Triangle)
+              cur[10] = b(4);                                                  // L1 / LB
+              cur[11] = b(5);                                                  // R1 / RB
+              cur[12] = b(6);                                                  // L2 / LT
+              cur[13] = b(7);                                                  // R2 / RT
+              cur[14] = b(10);                                                 // L3
+              cur[15] = b(11);                                                 // R3
 
               for (let rIdx = 0; rIdx < 16; rIdx++) {
                 if (cur[rIdx] !== prevRetroState[rIdx]) {
                   prevRetroState[rIdx] = cur[rIdx];
-                  gm.functions.simulateInput(0, rIdx, cur[rIdx]);
+                  fireRetroInput(0, rIdx, cur[rIdx]);
                 }
               }
             }
@@ -1435,6 +1475,13 @@
           requestAnimationFrame(pollDirectRetroPad);
         }
         requestAnimationFrame(pollDirectRetroPad);
+
+        // Also accept parent-window postMessage GAMEPAD_STATE packets at 60Hz (guaranteed cross-frame fallback!)
+        window.addEventListener('message', (ev) => {
+          if (ev.data && ev.data.cmd === 'RETROPAD_INPUT') {
+            fireRetroInput(0, ev.data.rIdx, ev.data.val);
+          }
+        });
 
         window.addEventListener('message', async (ev) => {
           if (!ev.data || !window.EJS_emulator || !window.EJS_emulator.gameManager) return;
@@ -1827,6 +1874,7 @@
       } catch (e) {}
     }
 
+    const parentPrevRetro = new Array(16).fill(0);
     let lastPadNav = 0;
     function pollGamepad() {
       const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
@@ -1840,7 +1888,7 @@
           box.innerHTML = `<div style="color:#fbbf24;font-weight:800;">⚡ No controller detected yet — press ANY button on your USB or Bluetooth controller to wake it up!</div>`;
         } else {
           const pressedList = [];
-          pad.buttons.forEach((b, i) => { if (b && b.pressed) pressedList.push('BTN ' + i); });
+          pad.buttons.forEach((b, i) => { if (b && (b.pressed || b.value > 0.35)) pressedList.push('BTN ' + i); });
           const ax = pad.axes.map((v, i) => `Axis ${i}: ${v.toFixed(2)}`).join(' • ');
           box.innerHTML = `
             <div style="color:#4ade80;font-weight:900;font-size:1rem;margin-bottom:6px;">✅ Connected: ${pad.id}</div>
@@ -1855,39 +1903,50 @@
         if (ind && !ind.textContent.includes('Controller')) {
           ind.textContent = `🎮 Controller Synced: ${pad.id}`;
         }
+        const pill = document.getElementById('inGamePadPill');
+        if (pill) {
+          const activeBtns = [];
+          pad.buttons.forEach((b, i) => { if (b && (b.pressed || b.value > 0.35)) activeBtns.push('B' + i); });
+          pill.textContent = activeBtns.length ? `🎮 INPUT: ${activeBtns.join('+')}` : `🎮 ${pad.id.slice(0, 18)} READY`;
+        }
       }
 
       const emuOpen = document.getElementById('emuModal').style.display === 'flex';
 
       if (emuOpen && pad) {
-        // 2. While game is running: mirror all controller buttons + analog stick to the game iframe at 60Hz!
-        const desiredState = {};
-        for (const [btnIdxStr, kInfo] of Object.entries(PAD_BTN_TO_KEY)) {
-          const bIdx = Number(btnIdxStr);
-          if (pad.buttons[bIdx] && pad.buttons[bIdx].pressed) {
-            desiredState[kInfo.code] = kInfo;
-          }
-        }
-        // Left Analog Stick -> D-Pad directional keys (deadzone 0.38)
-        if (pad.axes && pad.axes.length >= 2) {
-          if (pad.axes[0] < -0.38) desiredState['ArrowLeft'] = PAD_BTN_TO_KEY[14];
-          if (pad.axes[0] >  0.38) desiredState['ArrowRight'] = PAD_BTN_TO_KEY[15];
-          if (pad.axes[1] < -0.38) desiredState['ArrowUp'] = PAD_BTN_TO_KEY[12];
-          if (pad.axes[1] >  0.38) desiredState['ArrowDown'] = PAD_BTN_TO_KEY[13];
-        }
+        // 2. Parent-to-Iframe 60Hz postMessage RETROPAD_INPUT stream + Keyboard fallback
+        const b = (idx) => (pad.buttons[idx] && (pad.buttons[idx].pressed || pad.buttons[idx].value > 0.35)) ? 1 : 0;
+        const ax0 = (pad.axes && pad.axes.length > 0) ? pad.axes[0] : 0;
+        const ax1 = (pad.axes && pad.axes.length > 1) ? pad.axes[1] : 0;
+        const ax6 = (pad.axes && pad.axes.length > 6) ? pad.axes[6] : 0;
+        const ax7 = (pad.axes && pad.axes.length > 7) ? pad.axes[7] : 0;
 
-        // Fire keydown for newly pressed buttons
-        for (const [code, kInfo] of Object.entries(desiredState)) {
-          if (!activeVirtualKeys[code]) {
-            activeVirtualKeys[code] = kInfo;
-            dispatchKeyToGameIframe('keydown', kInfo);
-          }
-        }
-        // Fire keyup for released buttons
-        for (const [code, kInfo] of Object.entries(activeVirtualKeys)) {
-          if (!desiredState[code]) {
-            delete activeVirtualKeys[code];
-            dispatchKeyToGameIframe('keyup', kInfo);
+        const curRetro = [
+          b(0),                                            // 0: B
+          b(2),                                            // 1: Y
+          b(8) || b(6),                                    // 2: Select
+          b(9) || b(7),                                    // 3: Start
+          (b(12) || ax1 < -0.38 || ax7 < -0.38) ? 1 : 0,   // 4: Up
+          (b(13) || ax1 >  0.38 || ax7 >  0.38) ? 1 : 0,   // 5: Down
+          (b(14) || ax0 < -0.38 || ax6 < -0.38) ? 1 : 0,   // 6: Left
+          (b(15) || ax0 >  0.38 || ax6 >  0.38) ? 1 : 0,   // 7: Right
+          b(1),                                            // 8: A
+          b(3),                                            // 9: X
+          b(4),                                            // 10: L1
+          b(5),                                            // 11: R1
+          b(6),                                            // 12: L2
+          b(7),                                            // 13: R2
+          b(10),                                           // 14: L3
+          b(11)                                            // 15: R3
+        ];
+
+        const frame = document.getElementById('emuFrame');
+        for (let rIdx = 0; rIdx < 16; rIdx++) {
+          if (curRetro[rIdx] !== parentPrevRetro[rIdx]) {
+            parentPrevRetro[rIdx] = curRetro[rIdx];
+            if (frame && frame.contentWindow) {
+              frame.contentWindow.postMessage({cmd: 'RETROPAD_INPUT', rIdx, val: curRetro[rIdx]}, '*');
+            }
           }
         }
       } else if (!emuOpen && pad && Date.now() - lastPadNav > 175) {
