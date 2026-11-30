@@ -1302,16 +1302,16 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          if (localStorage.getItem('rj_sw_version') !== 'v9_gmsimulateinput_fix') {
+          if (localStorage.getItem('rj_sw_version') !== 'v10_kernel_xinput_bridge') {
             const regs = await navigator.serviceWorker.getRegistrations();
             for (const r of regs) await r.unregister();
             if ('caches' in window) {
               const keys = await caches.keys();
               for (const k of keys) await caches.delete(k);
             }
-            localStorage.setItem('rj_sw_version', 'v9_gmsimulateinput_fix');
+            localStorage.setItem('rj_sw_version', 'v10_kernel_xinput_bridge');
           }
-          navigator.serviceWorker.register('/sw.js?v=9').catch(() => {});
+          navigator.serviceWorker.register('/sw.js?v=10').catch(() => {});
         } catch (e) {}
       });
     }
@@ -2036,9 +2036,44 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
 
     const parentPrevRetro = new Array(16).fill(0);
     let lastPadNav = 0;
+    let kernelXInputPad = null;
+
+    // Poll Windows Kernel XInput Hardware Bridge (http://127.0.0.1:7777/api/xinput) so controllers work even inside Antigravity's embedded webview!
+    async function pollWindowsKernelXInput() {
+      try {
+        const res = await fetch('http://127.0.0.1:7777/api/xinput', {cache: 'no-store'});
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.connected) {
+            kernelXInputPad = {
+              id: data.id,
+              index: data.slot || 0,
+              mapping: 'standard',
+              axes: data.axes || [0, 0, 0, 0],
+              buttons: (data.buttons || []).map(v => ({pressed: v === 1, value: v}))
+            };
+          } else {
+            kernelXInputPad = null;
+          }
+        }
+      } catch (e) {}
+      setTimeout(pollWindowsKernelXInput, 18);
+    }
+    pollWindowsKernelXInput();
+
+    function getActiveGamepad() {
+      const browserPads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
+      const bPad = browserPads[0];
+      // If browser Gamepad API has active buttons or non-zero stick axes, use it; otherwise if kernelXInputPad is active, merge/use kernelXInputPad!
+      if (bPad) {
+        const hasBrowserInput = bPad.buttons.some(b => b && (b.pressed || b.value > 0.35)) || bPad.axes.some(a => Math.abs(a) > 0.25);
+        if (hasBrowserInput || !kernelXInputPad) return bPad;
+      }
+      return kernelXInputPad || bPad || null;
+    }
+
     function pollGamepad() {
-      const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
-      const pad = pads[0];
+      const pad = getActiveGamepad();
 
       // 1. Update Live Gamepad Diagnostic Modal if open
       const gpModal = document.getElementById('gamepadModal');

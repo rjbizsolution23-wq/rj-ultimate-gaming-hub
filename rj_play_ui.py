@@ -659,17 +659,81 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(raw)
 
     def do_GET(self) -> None:
-        if self.path == "/" or self.path.startswith("/index"):
+        if self.path == "/" or self.path.startswith("/index") or self.path.startswith("/?"):
             raw = HTML_UI.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
             self.wfile.write(raw)
+        elif self.path == "/api/xinput":
+            # Direct Windows Kernel XInput1_4 Hardware Polling Endpoint (Bypasses Antigravity Embedded Webview Gamepad Sandboxing!)
+            try:
+                import ctypes
+                class XINPUT_GAMEPAD(ctypes.Structure):
+                    _fields_ = [
+                        ("wButtons", ctypes.c_ushort),
+                        ("bLeftTrigger", ctypes.c_ubyte),
+                        ("bRightTrigger", ctypes.c_ubyte),
+                        ("sThumbLX", ctypes.c_short),
+                        ("sThumbLY", ctypes.c_short),
+                        ("sThumbRX", ctypes.c_short),
+                        ("sThumbRY", ctypes.c_short),
+                    ]
+                class XINPUT_STATE(ctypes.Structure):
+                    _fields_ = [("dwPacketNumber", ctypes.c_ulong), ("Gamepad", XINPUT_GAMEPAD)]
+                xinput = ctypes.windll.xinput1_4
+                for slot in range(4):
+                    st = XINPUT_STATE()
+                    if xinput.XInputGetState(slot, ctypes.byref(st)) == 0:
+                        gp = st.Gamepad
+                        wb = gp.wButtons
+                        # Map XInput wButtons bitmask -> standard 17-button W3C array
+                        # XInput masks: UP=0x0001, DOWN=0x0002, LEFT=0x0004, RIGHT=0x0008, START=0x0010, BACK=0x0020,
+                        # LTHUMB=0x0040, RTHUMB=0x0080, LB=0x0100, RB=0x0200, GUIDE=0x0400, A=0x1000, B=0x2000, X=0x4000, Y=0x8000
+                        buttons = [
+                            1 if (wb & 0x1000) else 0,  # 0: A
+                            1 if (wb & 0x2000) else 0,  # 1: B
+                            1 if (wb & 0x4000) else 0,  # 2: X
+                            1 if (wb & 0x8000) else 0,  # 3: Y
+                            1 if (wb & 0x0100) else 0,  # 4: LB
+                            1 if (wb & 0x0200) else 0,  # 5: RB
+                            1 if gp.bLeftTrigger > 60 else 0,   # 6: LT
+                            1 if gp.bRightTrigger > 60 else 0,  # 7: RT
+                            1 if (wb & 0x0020) else 0,  # 8: Back / Select
+                            1 if (wb & 0x0010) else 0,  # 9: Start
+                            1 if (wb & 0x0040) else 0,  # 10: L3
+                            1 if (wb & 0x0080) else 0,  # 11: R3
+                            1 if (wb & 0x0001) else 0,  # 12: D-Pad Up
+                            1 if (wb & 0x0002) else 0,  # 13: D-Pad Down
+                            1 if (wb & 0x0004) else 0,  # 14: D-Pad Left
+                            1 if (wb & 0x0008) else 0,  # 15: D-Pad Right
+                            1 if (wb & 0x0400) else 0,  # 16: Guide
+                        ]
+                        axes = [
+                            round(gp.sThumbLX / 32768.0, 3),
+                            round(-gp.sThumbLY / 32768.0, 3),
+                            round(gp.sThumbRX / 32768.0, 3),
+                            round(-gp.sThumbRY / 32768.0, 3),
+                        ]
+                        self._send_json({
+                            "ok": True,
+                            "connected": True,
+                            "slot": slot,
+                            "id": "8BitDo / Xbox 360 Controller (Windows Kernel XInput Bridge)",
+                            "packet": st.dwPacketNumber,
+                            "buttons": buttons,
+                            "axes": axes,
+                        })
+                        return
+                self._send_json({"ok": True, "connected": False})
+            except Exception as e:
+                self._send_json({"ok": False, "connected": False, "error": str(e)})
         elif self.path == "/api/games":
             self._send_json({"games": scan_all_playable_games()})
         elif self.path.startswith("/api/saves/list"):
