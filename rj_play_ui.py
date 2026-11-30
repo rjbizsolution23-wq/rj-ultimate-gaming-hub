@@ -660,8 +660,18 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+        self.send_header("Access-Control-Allow-Headers", "*")
         self.end_headers()
         self.wfile.write(raw)
+
+    def do_OPTIONS(self) -> None:
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "*")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+        self.end_headers()
 
     def do_GET(self) -> None:
         if self.path == "/" or self.path.startswith("/index") or self.path.startswith("/?"):
@@ -672,7 +682,7 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(raw)
         elif self.path == "/api/xinput":
-            # Direct Windows Kernel XInput1_4 Hardware Polling Endpoint (Bypasses Antigravity Embedded Webview Gamepad Sandboxing!)
+            # Direct Windows Kernel XInput1_4 + WinMM joyGetPosEx Hardware Polling Endpoint (Scans XInput Slots 0-3 AND WinMM Joysticks 0-15!)
             try:
                 import ctypes
                 class XINPUT_GAMEPAD(ctypes.Structure):
@@ -693,9 +703,6 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
                     if xinput.XInputGetState(slot, ctypes.byref(st)) == 0:
                         gp = st.Gamepad
                         wb = gp.wButtons
-                        # Map XInput wButtons bitmask -> standard 17-button W3C array
-                        # XInput masks: UP=0x0001, DOWN=0x0002, LEFT=0x0004, RIGHT=0x0008, START=0x0010, BACK=0x0020,
-                        # LTHUMB=0x0040, RTHUMB=0x0080, LB=0x0100, RB=0x0200, GUIDE=0x0400, A=0x1000, B=0x2000, X=0x4000, Y=0x8000
                         buttons = [
                             1 if (wb & 0x1000) else 0,  # 0: A
                             1 if (wb & 0x2000) else 0,  # 1: B
@@ -721,14 +728,68 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
                             round(gp.sThumbRX / 32768.0, 3),
                             round(-gp.sThumbRY / 32768.0, 3),
                         ]
+                        if any(buttons) or any(abs(a) > 0.15 for a in axes):
+                            self._send_json({
+                                "ok": True, "connected": True, "slot": slot,
+                                "id": f"8BitDo / Xbox Controller (XInput Slot {slot})",
+                                "packet": st.dwPacketNumber, "buttons": buttons, "axes": axes,
+                            })
+                            return
+
+                # Fallback / Primary WinMM Multimedia Joystick Driver (Catches WINMM Joystick 1+ & DirectInput / XInput hybrid pads!)
+                class JOYINFOEX(ctypes.Structure):
+                    _fields_ = [
+                        ("dwSize", ctypes.c_ulong), ("dwFlags", ctypes.c_ulong),
+                        ("dwXpos", ctypes.c_ulong), ("dwYpos", ctypes.c_ulong),
+                        ("dwZpos", ctypes.c_ulong), ("dwRpos", ctypes.c_ulong),
+                        ("dwUpos", ctypes.c_ulong), ("dwVpos", ctypes.c_ulong),
+                        ("dwButtons", ctypes.c_ulong), ("dwButtonNumber", ctypes.c_ulong),
+                        ("dwPOV", ctypes.c_ulong), ("dwReserved1", ctypes.c_ulong), ("dwReserved2", ctypes.c_ulong),
+                    ]
+                winmm = ctypes.windll.winmm
+                for jid in range(16):
+                    ji = JOYINFOEX()
+                    ji.dwSize = ctypes.sizeof(JOYINFOEX)
+                    ji.dwFlags = 0xFF
+                    if winmm.joyGetPosEx(jid, ctypes.byref(ji)) == 0:
+                        db = ji.dwButtons
+                        pov = ji.dwPOV
+                        # POV is in hundredths of degrees (0=Up, 9000=Right, 18000=Down, 27000=Left, 65535=Centered)
+                        d_up    = 1 if (pov != 65535 and (pov <= 4500 or pov >= 31500)) else 0
+                        d_right = 1 if (pov != 65535 and (4500 <= pov <= 13500)) else 0
+                        d_down  = 1 if (pov != 65535 and (13500 <= pov <= 22500)) else 0
+                        d_left  = 1 if (pov != 65535 and (22500 <= pov <= 31500)) else 0
+                        lx = round((int(ji.dwXpos) - 32767) / 32768.0, 3)
+                        ly = round((int(ji.dwYpos) - 32767) / 32768.0, 3)
+                        rx = round((int(ji.dwUpos) - 32767) / 32768.0, 3)
+                        ry = round((int(ji.dwRpos) - 32767) / 32768.0, 3)
+                        # Trigger Z axis on Xbox WinMM: resting=32767, LT>42000, RT<23000
+                        lt_z = 1 if int(ji.dwZpos) > 42000 else 0
+                        rt_z = 1 if int(ji.dwZpos) < 23000 else 0
+                        buttons = [
+                            1 if (db & (1 << 0)) else 0,               # 0: A
+                            1 if (db & (1 << 1)) else 0,               # 1: B
+                            1 if (db & (1 << 2)) else 0,               # 2: X
+                            1 if (db & (1 << 3)) else 0,               # 3: Y
+                            1 if (db & (1 << 4)) else 0,               # 4: LB
+                            1 if (db & (1 << 5)) else 0,               # 5: RB
+                            1 if ((db & (1 << 6)) or lt_z) else 0,     # 6: LT
+                            1 if ((db & (1 << 7)) or rt_z) else 0,     # 7: RT
+                            1 if (db & (1 << 6)) else 0,               # 8: Select / Back (Bit 6 on Xbox WinMM)
+                            1 if (db & (1 << 7)) else 0,               # 9: Start (Bit 7 on Xbox WinMM)
+                            1 if (db & (1 << 8)) else 0,               # 10: L3
+                            1 if (db & (1 << 9)) else 0,               # 11: R3
+                            d_up,                                      # 12: D-Pad Up
+                            d_down,                                    # 13: D-Pad Down
+                            d_left,                                    # 14: D-Pad Left
+                            d_right,                                   # 15: D-Pad Right
+                            1 if (db & (1 << 10)) else 0,              # 16: Guide
+                        ]
+                        axes = [lx, ly, rx, ry]
                         self._send_json({
-                            "ok": True,
-                            "connected": True,
-                            "slot": slot,
-                            "id": "8BitDo / Xbox 360 Controller (Windows Kernel XInput Bridge)",
-                            "packet": st.dwPacketNumber,
-                            "buttons": buttons,
-                            "axes": axes,
+                            "ok": True, "connected": True, "slot": jid,
+                            "id": f"8BitDo / Xbox Controller (WinMM Slot {jid})",
+                            "packet": int(db) + int(pov), "buttons": buttons, "axes": axes,
                         })
                         return
                 self._send_json({"ok": True, "connected": False})

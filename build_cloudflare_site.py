@@ -1302,16 +1302,16 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          if (localStorage.getItem('rj_sw_version') !== 'v10_kernel_xinput_bridge') {
+          if (localStorage.getItem('rj_sw_version') !== 'v11_winmm_slot1_fix') {
             const regs = await navigator.serviceWorker.getRegistrations();
             for (const r of regs) await r.unregister();
             if ('caches' in window) {
               const keys = await caches.keys();
               for (const k of keys) await caches.delete(k);
             }
-            localStorage.setItem('rj_sw_version', 'v10_kernel_xinput_bridge');
+            localStorage.setItem('rj_sw_version', 'v11_winmm_slot1_fix');
           }
-          navigator.serviceWorker.register('/sw.js?v=10').catch(() => {});
+          navigator.serviceWorker.register('/sw.js?v=11').catch(() => {});
         } catch (e) {}
       });
     }
@@ -1591,7 +1591,13 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
             if (!pads.length && window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
               pads = Array.from(window.parent.navigator.getGamepads()).filter(Boolean);
             }
-            const pad = pads[0];
+            // Pick whichever connected controller slot (0..3) has active buttons/stick, or fallback to first connected pad
+            let pad = pads[0];
+            for (const cand of pads) {
+              if (!cand) continue;
+              const active = cand.buttons.some(btn => btn && (btn.pressed || btn.value > 0.35)) || cand.axes.some(ax => Math.abs(ax) > 0.25);
+              if (active) { pad = cand; break; }
+            }
             if (pad && window.EJS_emulator && window.EJS_emulator.gameManager) {
               syncParentGamepadsIntoEJS();
               const b = (idx) => {
@@ -2063,13 +2069,22 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
 
     function getActiveGamepad() {
       const browserPads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
-      const bPad = browserPads[0];
-      // If browser Gamepad API has active buttons or non-zero stick axes, use it; otherwise if kernelXInputPad is active, merge/use kernelXInputPad!
-      if (bPad) {
-        const hasBrowserInput = bPad.buttons.some(b => b && (b.pressed || b.value > 0.35)) || bPad.axes.some(a => Math.abs(a) > 0.25);
-        if (hasBrowserInput || !kernelXInputPad) return bPad;
+      // Scan ALL 4 browser gamepad slots (0, 1, 2, 3) for whichever slot has active buttons or axes!
+      let activeBrowserPad = null;
+      for (const bp of browserPads) {
+        if (!bp) continue;
+        const hasInput = bp.buttons.some(b => b && (b.pressed || b.value > 0.35)) || bp.axes.some(a => Math.abs(a) > 0.22);
+        if (hasInput) { activeBrowserPad = bp; break; }
       }
-      return kernelXInputPad || bPad || null;
+      if (activeBrowserPad) return activeBrowserPad;
+
+      // Next check our Windows Kernel XInput + WinMM Slot 0-15 Bridge
+      if (kernelXInputPad) {
+        const hasKernelInput = kernelXInputPad.buttons.some(b => b && (b.pressed || b.value > 0.35)) || kernelXInputPad.axes.some(a => Math.abs(a) > 0.22);
+        if (hasKernelInput) return kernelXInputPad;
+      }
+
+      return kernelXInputPad || browserPads[0] || browserPads[1] || null;
     }
 
     function pollGamepad() {
