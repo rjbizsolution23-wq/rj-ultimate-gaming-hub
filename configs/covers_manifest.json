@@ -1,4 +1,124 @@
 {
+  "nes::Battletoads & Double Dragon.nes": {
+    "local_cover": "/covers/nes/Battletoads_Double_Dragon.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Battletoads-Double%20Dragon%20%28USA%29.png"
+  },
+  "nes::Castlevania I.nes": {
+    "local_cover": "/covers/nes/Castlevania_I.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Castlevania%20%28World%29%20%28Castlevania%20Anniversary%20Collection%29.png"
+  },
+  "nes::Castlevania II - Simon's Quest.nes": {
+    "local_cover": "/covers/nes/Castlevania_II_-_Simon_s_Quest.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Castlevania%20II%20-%20Simon%27s%20Quest%20%28World%29%20%28Castlevania%20Anniversary%20Collection%29.png"
+  },
+  "nes::Castlevania III - Dracula's Curse.nes": {
+    "local_cover": "/covers/nes/Castlevania_III_-_Dracula_s_Curse.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Castlevania%20III%20-%20Dracula%27s%20Curse%20%28World%29%20%28Castlevania%20Anniversary%20Collection%29.png"
+  },
+  "nes::Castlevania III - Legend Demon Castle.nes": {
+    "local_cover": "/covers/nes/Castlevania_III_-_Legend_Demon_Castle.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Castlevania%20%28World%29%20%28Castlevania%20Anniversary%20Collection%29.png"
+  },
+  "nes::Chip 'n Dale Rescue Rangers I.nes": {
+    "local_cover": "/covers/nes/Chip_n_Dale_Rescue_Rangers_I.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Chip%20%27n%20Dale%20-%20Rescue%20Rangers%20%28World%29%20%28The%20Disney%20Afternoon%20Collection%29.png"
+  },
+  "nes::Chip 'n Dale Rescue Rangers II.nes": {
+    "local_cover": "/covers/nes/Chip_n_Dale_Rescue_Rangers_II.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Chip%20%27n%20Dale%20-%20Rescue%20Rangers%20%28World%29%20%28The%20Disney%20Afternoon%20Collection%29.png"
+  },
+  "nes::Contra [Stardust Crusaders].nes": {
+    "local_cover": "/covers/nes/Contra_Stardust_Crusaders_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Contra%20%28World%29%20%28Ja%29%20%28Contra%20Anniversary%20Collection%29.png"
+  },
+  "nes::Contra Fighter.nes": {
+    "local_cover": "/covers/nes/Contra_Fighter.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Titles/Contra%20Fighter%20%28Asia%29%20%28En%29%20%28Pirate%29.png"
+  },
+  "nes::Contra Force.nes": {
+    "local_cover": "/covers/nes/Contra_Force.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Contra%20Force%20%28USA%29.png"
+  },
+  "nes::Contra I.nes": {
+    "local_cover": "/covers/nes/Contra_I.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Contra%20%28World%29%20%28Ja%29%20%28Contra%20Anniversary%20Collection%29.png"
+  },
+  "nes::Contra II - Super C.nes": {
+    "local_cover": "/covers/nes/Contra_II_-_Super_C.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Contra%20%28World%29%20%28Ja%29%20%28Contra%20Anniversary%20Collection%29.png"
+  },
+  "nes::Contra Spirits.nes": {
+    "local_cover": "/covers/nes/Contra_Spirits.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Contra%20Spirits%20%28199x%29%28-%29%28AS%29%5Bp%5D.png"
+  },
+  "nes::Crystalis.nes": {
+    "local_cover": "/covers/nes/Crystalis.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Crystalis%20%28USA%2C%20Europe%29%20%28SNK%2040th%20Anniversary%20Collection%29.png"
+  },
+  "nes::Donkey Kong Classics.nes": {
+    "local_cover": "/covers/nes/Donkey_Kong_Classics.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Donkey%20Kong%20Classics%20%28USA%2C%20Europe%29.png"
+  },
+  "nes::Donkey Kong Country IV.nes": {
+    "local_cover": "/covers/nes/Donkey_Kong_Country_IV.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Donkey%20Kong%20%28World%29%20%28Rev%20A%29.png"
+  },
+  "nes::Donkey Kong I.nes": {
+    "local_cover": "/covers/nes/Donkey_Kong_I.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Donkey%20Kong%20%28World%29%20%28Rev%20A%29.png"
+  },
+  "nes::Donkey Kong II - Donkey Kong Jr.nes": {
+    "local_cover": "/covers/nes/Donkey_Kong_II_-_Donkey_Kong_Jr.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Donkey%20Kong%20%28World%29%20%28Rev%20A%29.png"
+  },
+  "nes::Donkey Kong III.nes": {
+    "local_cover": "/covers/nes/Donkey_Kong_III.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Donkey%20Kong%20%28World%29%20%28Rev%20A%29.png"
+  },
+  "nes::Donkey Kong Jr Math.nes": {
+    "local_cover": "/covers/nes/Donkey_Kong_Jr_Math.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Donkey%20Kong%20Jr.%20Math%20%28USA%2C%20Europe%29.png"
+  },
+  "nes::Double Dragon I.nes": {
+    "local_cover": "/covers/nes/Double_Dragon_I.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Double%20Dragon%20%28USA%29.png"
+  },
+  "nes::Double Dragon II - The Revenge.nes": {
+    "local_cover": "/covers/nes/Double_Dragon_II_-_The_Revenge.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Double%20Dragon%20II%20-%20The%20Revenge%20%28USA%29.png"
+  },
+  "nes::Double Dragon III - The Sacred Stones.nes": {
+    "local_cover": "/covers/nes/Double_Dragon_III_-_The_Sacred_Stones.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Double%20Dragon%20III%20-%20The%20Sacred%20Stones%20%28USA%29.png"
+  },
+  "nes::Double Dragon IV.nes": {
+    "local_cover": "/covers/nes/Double_Dragon_IV.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Double%20Dragon%20IV%20%28199x%29%28-%29%28AS%29%5Bp%5D.png"
+  },
+  "nes::Dragon Warrior I.nes": {
+    "local_cover": "/covers/nes/Dragon_Warrior_I.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Dragon%20Warrior%20%28USA%29.png"
+  },
+  "nes::Dragon Warrior II.nes": {
+    "local_cover": "/covers/nes/Dragon_Warrior_II.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Dragon%20Warrior%20II%20%28USA%29.png"
+  },
+  "nes::Dragon Warrior III.nes": {
+    "local_cover": "/covers/nes/Dragon_Warrior_III.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Dragon%20Warrior%20III%20%28USA%29.png"
+  },
+  "nes::Dragon Warrior IV.nes": {
+    "local_cover": "/covers/nes/Dragon_Warrior_IV.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Dragon%20Warrior%20IV%20%28USA%29.png"
+  },
+  "nes::Duck Tales I.nes": {
+    "local_cover": "/covers/nes/Duck_Tales_I.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Duck%20%28199x%29%28-%29%28AS%29%5Bh%5D%5Bp%5D%5BiNES%20title%5D.png"
+  },
+  "nes::Duck Tales II.nes": {
+    "local_cover": "/covers/nes/Duck_Tales_II.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Duck%20%28199x%29%28-%29%28AS%29%5Bh%5D%5Bp%5D%5BiNES%20title%5D.png"
+  },
   "nes::nova [MOD-nova_TurboMod].nes": {
     "local_cover": "/covers/nes/nova_MOD-nova_TurboMod_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/master/Named_Boxarts/Nova%20the%20Squirrel%20%282018-06-03%29%28NovaSquirrel%29%5BBuild%201074%5D.png"
@@ -59,9 +179,165 @@
     "local_cover": "/covers/snes/AdventuresOfBatmanRobinThee.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Adventures%20of%20Batman%20_%20Robin%2C%20The%20%28USA%29.png"
   },
+  "snes::BarkleyShutUpAndJame.smc": {
+    "local_cover": "/covers/snes/BarkleyShutUpAndJame.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Barkley%20Shut%20Up%20and%20Jam%21%20%28USA%29.png"
+  },
+  "snes::BobbysWorldu.smc": {
+    "local_cover": "/covers/snes/BobbysWorldu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Bobby%27s%20World%20%28USA%29%20%28Proto%29.png"
+  },
+  "snes::BreathOfFireIie.smc": {
+    "local_cover": "/covers/snes/BreathOfFireIie.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Breath%20of%20Fire%20II%20%28USA%2C%20Europe%29%20%28Virtual%20Console%2C%20Switch%20Online%29.png"
+  },
+  "snes::BreathOfFireu.smc": {
+    "local_cover": "/covers/snes/BreathOfFireu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Breath%20of%20Fire%20%28USA%2C%20Europe%29%20%28Switch%20Online%29.png"
+  },
+  "snes::Castlevania-VampiresKisse.smc": {
+    "local_cover": "/covers/snes/Castlevania-VampiresKisse.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Castlevania%20-%20Vampire%27s%20Kiss%20%28Europe%29%20%28Castlevania%20Advance%20Collection%29.png"
+  },
+  "snes::ChronoTriggerusa.sfc": {
+    "local_cover": "/covers/snes/ChronoTriggerusa.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Chrono%20Trigger%20%28USA%29.png"
+  },
+  "snes::DonkeyKongCountry-Version1.0e.smc": {
+    "local_cover": "/covers/snes/DonkeyKongCountry-Version1.0e.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Donkey%20Kong%20Country%20%28USA%2C%20Europe%29%20%28Rev%202%29%20%28Virtual%20Console%2C%20Classic%20Mini%2C%20Switch%20Online%29.png"
+  },
+  "snes::Earthboundusa.sfc": {
+    "local_cover": "/covers/snes/Earthboundusa.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/EarthBound%20%28USA%29.png"
+  },
+  "snes::F-zeroe.smc": {
+    "local_cover": "/covers/snes/F-zeroe.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/F-Zero%20%28USA%2C%20Europe%29%20%28Virtual%20Console%2C%20Classic%20Mini%2C%20Switch%20Online%29.png"
+  },
+  "snes::FatalFurySpecialusa.sfc": {
+    "local_cover": "/covers/snes/FatalFurySpecialusa.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Fatal%20Fury%20%28USA%29.png"
+  },
+  "snes::FinalFantasy-MysticQuestuv1.0.smc": {
+    "local_cover": "/covers/snes/FinalFantasy-MysticQuestuv1.0.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Final%20Fantasy%20-%20Mystic%20Quest%20%28USA%29.png"
+  },
+  "snes::FinalFantasyIiiuv1.0.smc": {
+    "local_cover": "/covers/snes/FinalFantasyIiiuv1.0.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Final%20Fantasy%20III%20%28USA%29.png"
+  },
+  "snes::FinalFantasyIiuv1.0.smc": {
+    "local_cover": "/covers/snes/FinalFantasyIiuv1.0.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Final%20Fantasy%20IV%20%28USA%29.png"
+  },
+  "snes::FinalFantasyViGoldu.smc": {
+    "local_cover": "/covers/snes/FinalFantasyViGoldu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Final%20Fantasy%20VI%20%28USA%29.png"
+  },
+  "snes::GreatCircusMysteryStarringMickeyMinnieThee.smc": {
+    "local_cover": "/covers/snes/GreatCircusMysteryStarringMickeyMinnieThee.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Great%20Circus%20Mystery%20Starring%20Mickey%20_%20Minnie%2C%20The%20%28USA%29.png"
+  },
+  "snes::HarleysHumongousAdventureu.smc": {
+    "local_cover": "/covers/snes/HarleysHumongousAdventureu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Harley%27s%20Humongous%20Adventure%20%28USA%29.png"
+  },
+  "snes::IllusionOfGaiau.smc": {
+    "local_cover": "/covers/snes/IllusionOfGaiau.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Illusion%20of%20Gaia%20%28USA%29.png"
+  },
+  "snes::ItchyScratchyGameThee.smc": {
+    "local_cover": "/covers/snes/ItchyScratchyGameThee.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Itchy%20_%20Scratchy%20Game%2C%20The%20%28USA%29.png"
+  },
+  "snes::IzzysQuestForTheOlympicRingsu.smc": {
+    "local_cover": "/covers/snes/IzzysQuestForTheOlympicRingsu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Izzy%27s%20Quest%20for%20the%20Olympic%20Rings%20%28USA%29.png"
+  },
+  "snes::JamesPondsCrazySportse.smc": {
+    "local_cover": "/covers/snes/JamesPondsCrazySportse.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/James%20Pond%27s%20Crazy%20Sports%20%28Europe%29.png"
+  },
+  "snes::KirbysAvalancheu.smc": {
+    "local_cover": "/covers/snes/KirbysAvalancheu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Kirby%27s%20Avalanche%20%28USA%29.png"
+  },
+  "snes::KirbysDreamCourseu.smc": {
+    "local_cover": "/covers/snes/KirbysDreamCourseu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Kirby%27s%20Dream%20Course%20%28USA%2C%20Europe%29%20%28Virtual%20Console%2C%20Switch%20Online%29.png"
+  },
+  "snes::KirbysDreamland3.smc": {
+    "local_cover": "/covers/snes/KirbysDreamland3.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Kirby%27s%20Dream%20Land%203%20%28USA%29.png"
+  },
+  "snes::KirbysGhostTrape.smc": {
+    "local_cover": "/covers/snes/KirbysGhostTrape.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Kirby%27s%20Ghost%20Trap%20%28Europe%29.png"
+  },
+  "snes::KirbySuperstarus.smc": {
+    "local_cover": "/covers/snes/KirbySuperstarus.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Kirby%20Super%20Star%20%28USA%29.png"
+  },
+  "snes::KrustysSuperFunHousee.smc": {
+    "local_cover": "/covers/snes/KrustysSuperFunHousee.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Krusty%27s%20Super%20Fun%20House%20%28USA%29.png"
+  },
+  "snes::KylePettysNoFearRacingu.smc": {
+    "local_cover": "/covers/snes/KylePettysNoFearRacingu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Kyle%20Petty%27s%20No%20Fear%20Racing%20%28USA%29.png"
+  },
+  "snes::LufiaTheFortressOfDoomu.smc": {
+    "local_cover": "/covers/snes/LufiaTheFortressOfDoomu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Lufia%20_%20the%20Fortress%20of%20Doom%20%28USA%29.png"
+  },
+  "snes::MaryShelleysFrankensteinu.smc": {
+    "local_cover": "/covers/snes/MaryShelleysFrankensteinu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Mary%20Shelley%27s%20Frankenstein%20%28USA%29.png"
+  },
+  "snes::MickeysPlaytownAdventure-ADayOfDiscoveryu.smc": {
+    "local_cover": "/covers/snes/MickeysPlaytownAdventure-ADayOfDiscoveryu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Mickey%27s%20Playtown%20Adventure%20-%20A%20Day%20of%20Discovery%21%20%28USA%29%20%28Proto%29.png"
+  },
+  "snes::MickeysUltimateChallengeu.smc": {
+    "local_cover": "/covers/snes/MickeysUltimateChallengeu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Mickey%27s%20Ultimate%20Challenge%20%28USA%29.png"
+  },
+  "snes::MiraclePianoTeachingSystemTheu.smc": {
+    "local_cover": "/covers/snes/MiraclePianoTeachingSystemTheu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Miracle%20Piano%20Teaching%20System%2C%20The%20%28USA%29.png"
+  },
   "snes::New Super Mario Land (J) (V1.3).sfc": {
     "local_cover": "/covers/snes/New_Super_Mario_Land_J_V1.3_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Super%20Mario%20World%20%28USA%2C%20Europe%29%20%28Virtual%20Console%2C%20Classic%20Mini%2C%20Switch%20Online%29.png"
+  },
+  "snes::OgreBattle-TheMarchOfTheBlackQueenu.smc": {
+    "local_cover": "/covers/snes/OgreBattle-TheMarchOfTheBlackQueenu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Ogre%20Battle%20-%20The%20March%20of%20the%20Black%20Queen%20%28USA%2C%20Europe%29%20%28Virtual%20Console%29.png"
+  },
+  "snes::RenStimpyShowThe-Buckeroosu.smc": {
+    "local_cover": "/covers/snes/RenStimpyShowThe-Buckeroosu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Ren%20_%20Stimpy%20Show%2C%20The%20-%20Buckeroo%24%21%20%28USA%29.png"
+  },
+  "snes::Shadowrunu.smc": {
+    "local_cover": "/covers/snes/Shadowrunu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Shadowrun%20%28USA%29.png"
+  },
+  "snes::SoulBlazeru.smc": {
+    "local_cover": "/covers/snes/SoulBlazeru.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Soul%20Blazer%20%28USA%29.png"
+  },
+  "snes::StreetFighterIiTurbo-HyperFightingu.smc": {
+    "local_cover": "/covers/snes/StreetFighterIiTurbo-HyperFightingu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Street%20Fighter%20II%20%28USA%29.png"
+  },
+  "snes::SuperMarioAll-starsWorldu.smc": {
+    "local_cover": "/covers/snes/SuperMarioAll-starsWorldu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Super%20Mario%20All-Stars%20%28USA%2C%20Europe%29%20%28Switch%20Online%29.png"
+  },
+  "snes::TinyToonAdventures-WackySportsChallengeu.smc": {
+    "local_cover": "/covers/snes/TinyToonAdventures-WackySportsChallengeu.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/Named_Boxarts/Tiny%20Toon%20Adventures%20-%20Wacky%20Sports%20Challenge%20%28USA%29.png"
   },
   "gb::10-Pin Bowling (USA) (Proto).gb": {
     "local_cover": "/covers/gb/10-Pin_Bowling_USA_Proto_.png",
@@ -123,6 +399,106 @@
     "local_cover": "/covers/gb/4-in-1_Fun_Pak_USA_Europe_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/4-in-1%20Fun%20Pak%20%28USA%2C%20Europe%29.png"
   },
+  "gb::Castlevania - The Adventure (USA) (Castlevania Anniversary Collection).gb": {
+    "local_cover": "/covers/gb/Castlevania_-_The_Adventure_USA_Castlevania_Anniversary_Collection_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Castlevania%20-%20The%20Adventure%20%28USA%29%20%28Castlevania%20Anniversary%20Collection%29.png"
+  },
+  "gb::Castlevania II - Belmont's Revenge (USA, Europe) (Castlevania Anniversary Collection).gb": {
+    "local_cover": "/covers/gb/Castlevania_II_-_Belmont_s_Revenge_USA_Europe_Castlevania_Anniversary_Collection_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Castlevania%20II%20-%20Belmont%27s%20Revenge%20%28USA%2C%20Europe%29%20%28Castlevania%20Anniversary%20Collection%29.png"
+  },
+  "gb::Castlevania Legends (USA, Europe) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Castlevania_Legends_USA_Europe_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Castlevania%20Legends%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Contra (World) (Contra Anniversary Collection).gb": {
+    "local_cover": "/covers/gb/Contra_World_Contra_Anniversary_Collection_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Contra%20%28World%29%20%28Contra%20Anniversary%20Collection%29.png"
+  },
+  "gb::Contra - The Alien Wars (USA) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Contra_-_The_Alien_Wars_USA_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Contra%20-%20The%20Alien%20Wars%20%28USA%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Donkey Kong (World) (Rev 1) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Donkey_Kong_World_Rev_1_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Donkey%20Kong%20%28World%29%20%28Rev%201%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Donkey Kong Land (USA, Europe) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Donkey_Kong_Land_USA_Europe_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Donkey%20Kong%20Land%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Donkey Kong Land 2 (USA, Europe) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Donkey_Kong_Land_2_USA_Europe_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Donkey%20Kong%20Land%202%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Donkey Kong Land III (USA, Europe) (Rev 1) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Donkey_Kong_Land_III_USA_Europe_Rev_1_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Donkey%20Kong%20Land%20III%20%28USA%2C%20Europe%29%20%28Rev%201%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Dr. Mario (World) (Rev 1).gb": {
+    "local_cover": "/covers/gb/Dr._Mario_World_Rev_1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Dr.%20Mario%20%28World%29%20%28Rev%201%29.png"
+  },
+  "gb::Final Fantasy Adventure (USA).gb": {
+    "local_cover": "/covers/gb/Final_Fantasy_Adventure_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Final%20Fantasy%20Adventure%20%28USA%29.png"
+  },
+  "gb::Final Fantasy Legend II (USA).gb": {
+    "local_cover": "/covers/gb/Final_Fantasy_Legend_II_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Final%20Fantasy%20Legend%20II%20%28USA%29.png"
+  },
+  "gb::Final Fantasy XI Adventure (World) (Aftermarket) (Unl).gb": {
+    "local_cover": "/covers/gb/Final_Fantasy_XI_Adventure_World_Aftermarket_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Titles/Final%20Fantasy%20XI%20Adventure%20%28World%29%20%28Aftermarket%29%20%28Unl%29.png"
+  },
+  "gb::Gargoyle's Quest (USA, Europe).gb": {
+    "local_cover": "/covers/gb/Gargoyle_s_Quest_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Gargoyle%27s%20Quest%20%28USA%2C%20Europe%29.png"
+  },
+  "gb::Kirby's Block Ball (USA, Europe) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Kirby_s_Block_Ball_USA_Europe_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Kirby%27s%20Block%20Ball%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Kirby's Dream Land (USA, Europe).gb": {
+    "local_cover": "/covers/gb/Kirby_s_Dream_Land_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Kirby%27s%20Dream%20Land%20%28USA%2C%20Europe%29.png"
+  },
+  "gb::Kirby's Dream Land 2 (USA, Europe) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Kirby_s_Dream_Land_2_USA_Europe_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Kirby%27s%20Dream%20Land%202%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Kirby's Pinball Land (USA, Europe).gb": {
+    "local_cover": "/covers/gb/Kirby_s_Pinball_Land_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Kirby%27s%20Pinball%20Land%20%28USA%2C%20Europe%29.png"
+  },
+  "gb::Kirby's Star Stacker (USA, Europe) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Kirby_s_Star_Stacker_USA_Europe_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Kirby%27s%20Star%20Stacker%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Legend of Zelda, The - Link's Awakening (USA, Europe) (Rev 1).gb": {
+    "local_cover": "/covers/gb/Legend_of_Zelda_The_-_Link_s_Awakening_USA_Europe_Rev_1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Link%27s%20Awakening%20%28USA%2C%20Europe%29%20%28Rev%201%29.png"
+  },
+  "gb::Makai Toushi Sa-Ga (World) (Ja) (Rev 1) (Collection of SaGa).gb": {
+    "local_cover": "/covers/gb/Makai_Toushi_Sa-Ga_World_Ja_Rev_1_Collection_of_SaGa_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Makai%20Toushi%20Sa-Ga%20%28World%29%20%28Ja%29%20%28Rev%201%29%20%28Collection%20of%20SaGa%29.png"
+  },
+  "gb::Mario's Picross (USA, Europe) (SGB Enhanced).gb": {
+    "local_cover": "/covers/gb/Mario_s_Picross_USA_Europe_SGB_Enhanced_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Mario%27s%20Picross%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29.png"
+  },
+  "gb::Mega Man - Dr. Wily's Revenge (USA).gb": {
+    "local_cover": "/covers/gb/Mega_Man_-_Dr._Wily_s_Revenge_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Mega%20Man%20-%20Dr.%20Wily%27s%20Revenge%20%28USA%29.png"
+  },
+  "gb::Mega Man II (USA).gb": {
+    "local_cover": "/covers/gb/Mega_Man_II_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Mega%20Man%20II%20%28USA%29.png"
+  },
+  "gb::Mega Man III (USA) (Sample).gb": {
+    "local_cover": "/covers/gb/Mega_Man_III_USA_Sample_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy/master/Named_Boxarts/Mega%20Man%20III%20%28USA%29.png"
+  },
   "gbc::007 - The World Is Not Enough (USA, Europe).gbc": {
     "local_cover": "/covers/gbc/007_-_The_World_Is_Not_Enough_USA_Europe_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/007%20-%20The%20World%20Is%20Not%20Enough%20%28USA%2C%20Europe%29.png"
@@ -154,6 +530,126 @@
   "gbc::1942 (USA, Europe).gbc": {
     "local_cover": "/covers/gbc/1942_USA_Europe_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/1942%20%28USA%2C%20Europe%29.png"
+  },
+  "gbc::Bomberman Max - Blue Champion (USA).gbc": {
+    "local_cover": "/covers/gbc/Bomberman_Max_-_Blue_Champion_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Bomberman%20Max%20-%20Blue%20Champion%20%28USA%29.png"
+  },
+  "gbc::Bomberman Max - Red Challenger (USA).gbc": {
+    "local_cover": "/covers/gbc/Bomberman_Max_-_Red_Challenger_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Bomberman%20Max%20-%20Red%20Challenger%20%28USA%29.png"
+  },
+  "gbc::Bomberman Quest (USA) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Bomberman_Quest_USA_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Bomberman%20Quest%20%28USA%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Donkey Kong Country (USA, Europe) (En,Fr,De,Es,It).gbc": {
+    "local_cover": "/covers/gbc/Donkey_Kong_Country_USA_Europe_En_Fr_De_Es_It_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Donkey%20Kong%20Country%20%28USA%2C%20Europe%29%20%28En%2CFr%2CDe%2CEs%2CIt%29.png"
+  },
+  "gbc::Dragon Warrior I & II (USA) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Dragon_Warrior_I_II_USA_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Dragon%20Warrior%20I%20_%20II%20%28USA%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Dragon Warrior Monsters (USA, Europe) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Dragon_Warrior_Monsters_USA_Europe_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Dragon%20Warrior%20Monsters%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Harvest Moon 2 GBC (USA) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Harvest_Moon_2_GBC_USA_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Harvest%20Moon%202%20GBC%20%28USA%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Harvest Moon 3 GBC (USA).gbc": {
+    "local_cover": "/covers/gbc/Harvest_Moon_3_GBC_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Harvest%20Moon%203%20GBC%20%28USA%29.png"
+  },
+  "gbc::Harvest Moon GBC (USA) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Harvest_Moon_GBC_USA_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Harvest%20Moon%20GBC%20%28USA%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Legend of Zelda, The - Link's Awakening DX (USA, Europe) (Rev 1) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Legend_of_Zelda_The_-_Link_s_Awakening_DX_USA_Europe_Rev_1_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Link%27s%20Awakening%20DX%20%28USA%2C%20Europe%29%20%28Rev%201%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Lufia - The Legend Returns (USA).gbc": {
+    "local_cover": "/covers/gbc/Lufia_-_The_Legend_Returns_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Lufia%20-%20The%20Legend%20Returns%20%28USA%29.png"
+  },
+  "gbc::Magical Tetris Challenge (USA).gbc": {
+    "local_cover": "/covers/gbc/Magical_Tetris_Challenge_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Magical%20Tetris%20Challenge%20%28USA%29.png"
+  },
+  "gbc::Mario Golf (USA).gbc": {
+    "local_cover": "/covers/gbc/Mario_Golf_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Mario%20Golf%20%28USA%29.png"
+  },
+  "gbc::Mario Tennis (USA).gbc": {
+    "local_cover": "/covers/gbc/Mario_Tennis_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Mario%20Tennis%20%28USA%29.png"
+  },
+  "gbc::Mega Man Xtreme (USA, Europe) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Mega_Man_Xtreme_USA_Europe_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Mega%20Man%20Xtreme%20%28USA%2C%20Europe%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Mega Man Xtreme 2 (USA, Europe).gbc": {
+    "local_cover": "/covers/gbc/Mega_Man_Xtreme_2_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Mega%20Man%20Xtreme%202%20%28USA%2C%20Europe%29.png"
+  },
+  "gbc::Metal Gear Solid (USA).gbc": {
+    "local_cover": "/covers/gbc/Metal_Gear_Solid_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Metal%20Gear%20Solid%20%28USA%29.png"
+  },
+  "gbc::Pocket Bomberman (USA, Europe) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Pocket_Bomberman_USA_Europe_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Pocket%20Bomberman%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Pokemon - Crystal Version (USA).gbc": {
+    "local_cover": "/covers/gbc/Pokemon_-_Crystal_Version_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Pokemon%20-%20Crystal%20Version%20%28USA%29.png"
+  },
+  "gbc::Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Pokemon_-_Gold_Version_USA_Europe_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Pokemon%20-%20Gold%20Version%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Pokemon - Sapphire Version (USA) (Unl).gbc": {
+    "local_cover": "/covers/gbc/Pokemon_-_Sapphire_Version_USA_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Pokemon%20-%20Silver%20Version%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Pokemon - Silver Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Pokemon_-_Silver_Version_USA_Europe_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Pokemon%20-%20Silver%20Version%20%28USA%2C%20Europe%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Pokemon Jade Version - Special Pikachu Edition (USA) (Pirate).gbc": {
+    "local_cover": "/covers/gbc/Pokemon_Jade_Version_-_Special_Pikachu_Edition_USA_Pirate_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Pokemon%20-%20Yellow%20Version%20-%20Special%20Pikachu%20Edition%20DX%20%28USA%29.png"
+  },
+  "gbc::Pokemon Pinball (USA, Australia) (Rumble Version) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Pokemon_Pinball_USA_Australia_Rumble_Version_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Pokemon%20Pinball%20%28USA%2C%20Australia%29%20%28Rumble%20Version%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Pokemon Puzzle Challenge (USA, Australia).gbc": {
+    "local_cover": "/covers/gbc/Pokemon_Puzzle_Challenge_USA_Australia_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Pokemon%20Puzzle%20Challenge%20%28USA%2C%20Australia%29.png"
+  },
+  "gbc::Pokemon Trading Card Game (USA, Australia) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Pokemon_Trading_Card_Game_USA_Australia_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Pokemon%20Trading%20Card%20Game%20%28USA%2C%20Australia%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
+  },
+  "gbc::Resident Evil Gaiden (USA).gbc": {
+    "local_cover": "/covers/gbc/Resident_Evil_Gaiden_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Resident%20Evil%20Gaiden%20%28USA%29.png"
+  },
+  "gbc::Shantae (USA).gbc": {
+    "local_cover": "/covers/gbc/Shantae_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Shantae%20%28USA%29.png"
+  },
+  "gbc::Super Mario Bros. Deluxe (USA, Europe) (Rev 1).gbc": {
+    "local_cover": "/covers/gbc/Super_Mario_Bros._Deluxe_USA_Europe_Rev_1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Super%20Mario%20Bros.%20Deluxe%20%28USA%2C%20Europe%29%20%28Rev%201%29.png"
+  },
+  "gbc::Tetris DX (World) (SGB Enhanced) (GB Compatible).gbc": {
+    "local_cover": "/covers/gbc/Tetris_DX_World_SGB_Enhanced_GB_Compatible_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Color/master/Named_Boxarts/Tetris%20DX%20%28World%29%20%28SGB%20Enhanced%29%20%28GB%20Compatible%29.png"
   },
   "gba::007 - Everything or Nothing (USA, Europe) (En,Fr,De).zip": {
     "local_cover": "/covers/gba/007_-_Everything_or_Nothing_USA_Europe_En_Fr_De_.png",
@@ -215,6 +711,42 @@
     "local_cover": "/covers/gba/2_Games_in_1_-_Scooby-Doo_-_Mystery_Mayhem_Scooby-Doo_and_the_Cyber_Chase_USA_En_Fr_De_En_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%201%20-%20Scooby-Doo%21%20-%20Mystery%20Mayhem%20%2B%20Scooby-Doo%20and%20the%20Cyber%20Chase%20%28USA%29%20%28En%2CFr%2CDe%2BEn%29.png"
   },
+  "gba::2 Games in One! - Dr. Mario + Puzzle League (USA).zip": {
+    "local_cover": "/covers/gba/2_Games_in_One_-_Dr._Mario_Puzzle_League_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/2%20Games%20in%20One%21%20-%20Dr.%20Mario%20%2B%20Puzzle%20League%20%28USA%29.png"
+  },
+  "gba::3 Games in One! - Super Breakout + Millipede + Lunar Lander (USA).zip": {
+    "local_cover": "/covers/gba/3_Games_in_One_-_Super_Breakout_Millipede_Lunar_Lander_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/3%20Games%20in%20One%21%20-%20Super%20Breakout%20%2B%20Millipede%20%2B%20Lunar%20Lander%20%28USA%29.png"
+  },
+  "gba::Advance Wars (USA) (Rev 1).zip": {
+    "local_cover": "/covers/gba/Advance_Wars_USA_Rev_1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Advance%20Wars%20%28USA%29%20%28Rev%201%29.png"
+  },
+  "gba::Advance Wars 2 - Black Hole Rising (USA) (Virtual Console).zip": {
+    "local_cover": "/covers/gba/Advance_Wars_2_-_Black_Hole_Rising_USA_Virtual_Console_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Advance%20Wars%202%20-%20Black%20Hole%20Rising%20%28USA%29%20%28Virtual%20Console%29.png"
+  },
+  "gba::Breath of Fire (USA).zip": {
+    "local_cover": "/covers/gba/Breath_of_Fire_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Breath%20of%20Fire%20%28USA%29.png"
+  },
+  "gba::Breath of Fire II (USA).zip": {
+    "local_cover": "/covers/gba/Breath_of_Fire_II_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Breath%20of%20Fire%20II%20%28USA%29.png"
+  },
+  "gba::Castlevania - Aria of Sorrow (USA) (Castlevania Advance Collection).zip": {
+    "local_cover": "/covers/gba/Castlevania_-_Aria_of_Sorrow_USA_Castlevania_Advance_Collection_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Castlevania%20-%20Aria%20of%20Sorrow%20%28USA%29%20%28Castlevania%20Advance%20Collection%29.png"
+  },
+  "gba::Castlevania - Circle of the Moon (USA) (Castlevania Advance Collection).zip": {
+    "local_cover": "/covers/gba/Castlevania_-_Circle_of_the_Moon_USA_Castlevania_Advance_Collection_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Castlevania%20-%20Circle%20of%20the%20Moon%20%28USA%29%20%28Castlevania%20Advance%20Collection%29.png"
+  },
+  "gba::Castlevania - Harmony of Dissonance (USA) (Castlevania Advance Collection).zip": {
+    "local_cover": "/covers/gba/Castlevania_-_Harmony_of_Dissonance_USA_Castlevania_Advance_Collection_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Castlevania%20-%20Harmony%20of%20Dissonance%20%28USA%29%20%28Castlevania%20Advance%20Collection%29.png"
+  },
   "gba::Celeste Classic (v1.0) (homebrew).gba": {
     "local_cover": "/covers/gba/Celeste_Classic_v1.0_homebrew_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Celeste%20Classic.png"
@@ -222,6 +754,106 @@
   "gba::Celeste.Classic.v1.2.Homebrew.gba": {
     "local_cover": "/covers/gba/Celeste.Classic.v1.2.Homebrew.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Celeste%20Classic.png"
+  },
+  "gba::Classic NES Series - Castlevania (USA).zip": {
+    "local_cover": "/covers/gba/Classic_NES_Series_-_Castlevania_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Classic%20NES%20Series%20-%20Castlevania%20%28USA%29.png"
+  },
+  "gba::Combo Pack - Sonic Advance + Sonic Pinball Party (USA) (En,Ja,Fr,De,Es+En,Ja,Fr,De,Es,It).zip": {
+    "local_cover": "/covers/gba/Combo_Pack_-_Sonic_Advance_Sonic_Pinball_Party_USA_En_Ja_Fr_De_Es_En_Ja_Fr_De_Es_It_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Combo%20Pack%20-%20Sonic%20Advance%20%2B%20Sonic%20Pinball%20Party%20%28USA%29%20%28En%2CJa%2CFr%2CDe%2CEs%2BEn%2CJa%2CFr%2CDe%2CEs%2CIt%29.png"
+  },
+  "gba::Donkey Kong 2 (USA) (Unl).zip": {
+    "local_cover": "/covers/gba/Donkey_Kong_2_USA_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Super%20Donkey%20Kong%202%20%28Japan%29.png"
+  },
+  "gba::Donkey Kong Country (USA).zip": {
+    "local_cover": "/covers/gba/Donkey_Kong_Country_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Donkey%20Kong%20Country%20%28USA%29.png"
+  },
+  "gba::Dragon Ball - Advanced Adventure (USA).zip": {
+    "local_cover": "/covers/gba/Dragon_Ball_-_Advanced_Adventure_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Dragon%20Ball%20-%20Advanced%20Adventure%20%28USA%29.png"
+  },
+  "gba::Dragon Ball GT - Transformation (USA).zip": {
+    "local_cover": "/covers/gba/Dragon_Ball_GT_-_Transformation_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Dragon%20Ball%20GT%20-%20Transformation%20%28USA%29.png"
+  },
+  "gba::Dragon Ball Z - Buu's Fury (USA).zip": {
+    "local_cover": "/covers/gba/Dragon_Ball_Z_-_Buu_s_Fury_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Dragon%20Ball%20Z%20-%20Buu%27s%20Fury%20%28USA%29.png"
+  },
+  "gba::Dragon Ball Z - Collectible Card Game (USA).zip": {
+    "local_cover": "/covers/gba/Dragon_Ball_Z_-_Collectible_Card_Game_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Dragon%20Ball%20Z%20-%20Collectible%20Card%20Game%20%28USA%29.png"
+  },
+  "gba::Dragon Ball Z - Taiketsu (USA).zip": {
+    "local_cover": "/covers/gba/Dragon_Ball_Z_-_Taiketsu_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Dragon%20Ball%20Z%20-%20Taiketsu%20%28USA%29.png"
+  },
+  "gba::Dragon Ball Z - The Legacy of Goku (USA).zip": {
+    "local_cover": "/covers/gba/Dragon_Ball_Z_-_The_Legacy_of_Goku_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Dragon%20Ball%20Z%20-%20The%20Legacy%20of%20Goku%20%28USA%29.png"
+  },
+  "gba::F-Zero - GP Legend (USA) (Virtual Console).zip": {
+    "local_cover": "/covers/gba/F-Zero_-_GP_Legend_USA_Virtual_Console_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/F-Zero%20-%20GP%20Legend%20%28USA%29%20%28Virtual%20Console%29.png"
+  },
+  "gba::F-Zero - Maximum Velocity (USA, Europe) (Virtual Console).zip": {
+    "local_cover": "/covers/gba/F-Zero_-_Maximum_Velocity_USA_Europe_Virtual_Console_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/F-Zero%20-%20Maximum%20Velocity%20%28USA%2C%20Europe%29%20%28Virtual%20Console%29.png"
+  },
+  "gba::Final Fantasy IV Advance (USA).zip": {
+    "local_cover": "/covers/gba/Final_Fantasy_IV_Advance_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Final%20Fantasy%20IV%20Advance%20%28USA%29.png"
+  },
+  "gba::Final Fantasy Tactics Advance (USA) (Virtual Console).zip": {
+    "local_cover": "/covers/gba/Final_Fantasy_Tactics_Advance_USA_Virtual_Console_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Final%20Fantasy%20Tactics%20Advance%20%28USA%29%20%28Virtual%20Console%29.png"
+  },
+  "gba::Final Fantasy V Advance (USA).zip": {
+    "local_cover": "/covers/gba/Final_Fantasy_V_Advance_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Final%20Fantasy%20V%20Advance%20%28USA%29.png"
+  },
+  "gba::Final Fantasy VI Advance (USA).zip": {
+    "local_cover": "/covers/gba/Final_Fantasy_VI_Advance_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Final%20Fantasy%20VI%20Advance%20%28USA%29.png"
+  },
+  "gba::Golden Sun (USA, Europe).zip": {
+    "local_cover": "/covers/gba/Golden_Sun_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Golden%20Sun%20%28USA%2C%20Europe%29.png"
+  },
+  "gba::Kirby & The Amazing Mirror (USA) (Virtual Console).zip": {
+    "local_cover": "/covers/gba/Kirby_The_Amazing_Mirror_USA_Virtual_Console_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Kirby%20_%20The%20Amazing%20Mirror%20%28USA%29.png"
+  },
+  "gba::Kirby - Nightmare in Dream Land (USA) (Virtual Console).zip": {
+    "local_cover": "/covers/gba/Kirby_-_Nightmare_in_Dream_Land_USA_Virtual_Console_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Kirby%20-%20Nightmare%20in%20Dream%20Land%20%28USA%29%20%28Virtual%20Console%29.png"
+  },
+  "gba::Legend of Zelda, The - A Link to the Past & Four Swords (USA).zip": {
+    "local_cover": "/covers/gba/Legend_of_Zelda_The_-_A_Link_to_the_Past_Four_Swords_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20A%20Link%20to%20the%20Past%20_%20Four%20Swords%20%28USA%29.png"
+  },
+  "gba::Lunar Legend (USA).zip": {
+    "local_cover": "/covers/gba/Lunar_Legend_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Lunar%20Legend%20%28USA%29.png"
+  },
+  "gba::Mario & Luigi - Superstar Saga (USA) (Virtual Console).zip": {
+    "local_cover": "/covers/gba/Mario_Luigi_-_Superstar_Saga_USA_Virtual_Console_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Mario%20_%20Luigi%20-%20Superstar%20Saga%20%28USA%29.png"
+  },
+  "gba::Mario Kart - Super Circuit (USA) (Virtual Console).zip": {
+    "local_cover": "/covers/gba/Mario_Kart_-_Super_Circuit_USA_Virtual_Console_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Mario%20Kart%20-%20Super%20Circuit%20%28USA%29%20%28Virtual%20Console%29.png"
+  },
+  "gba::Mario Party Advance (USA) (Virtual Console).zip": {
+    "local_cover": "/covers/gba/Mario_Party_Advance_USA_Virtual_Console_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Mario%20Party%20Advance%20%28USA%29%20%28Virtual%20Console%29.png"
+  },
+  "gba::Mario Pinball Land (USA) (Kiosk, GameCube).zip": {
+    "local_cover": "/covers/gba/Mario_Pinball_Land_USA_Kiosk_GameCube_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Mario%20Pinball%20Land%20%28USA%29%20%28Kiosk%2C%20GameCube%29.png"
   },
   "megadrive::3 Ninjas Kick Back (USA).zip": {
     "local_cover": "/covers/megadrive/3_Ninjas_Kick_Back_USA_.png",
@@ -250,6 +882,18 @@
   "megadrive::Addams Family, The (USA, Europe) (Beta).zip": {
     "local_cover": "/covers/megadrive/Addams_Family_The_USA_Europe_Beta_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Addams%20Family%2C%20The%20%28USA%2C%20Europe%29.png"
+  },
+  "megadrive::Aerobiz Supersonic (USA).zip": {
+    "local_cover": "/covers/megadrive/Aerobiz_Supersonic_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Aerobiz%20Supersonic%20%28USA%29.png"
+  },
+  "megadrive::After Burner II (USA, Europe).zip": {
+    "local_cover": "/covers/megadrive/After_Burner_II_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/After%20Burner%20II%20%28USA%2C%20Europe%29.png"
+  },
+  "megadrive::Altered Beast (USA, Europe).zip": {
+    "local_cover": "/covers/megadrive/Altered_Beast_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Altered%20Beast%20%28USA%2C%20Europe%29.png"
   },
   "megadrive::ATP Tour Championship Tennis (USA) (Beta) (1994-05-09).zip": {
     "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_Beta_1994-05-09_.png",
@@ -283,6 +927,130 @@
     "local_cover": "/covers/megadrive/ATP_Tour_Championship_Tennis_USA_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/ATP%20Tour%20Championship%20Tennis%20%28USA%29.png"
   },
+  "megadrive::Bare Knuckle - Ikari no Tekken ~ Streets of Rage (World) (Rev A).zip": {
+    "local_cover": "/covers/megadrive/Bare_Knuckle_-_Ikari_no_Tekken_Streets_of_Rage_World_Rev_A_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Bare%20Knuckle%20-%20Ikari%20no%20Tekken%20~%20Streets%20of%20Rage%20%28World%29%20%28Rev%20A%29.png"
+  },
+  "megadrive::Battletoads-Double Dragon (USA).zip": {
+    "local_cover": "/covers/megadrive/Battletoads-Double_Dragon_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Battletoads-Double%20Dragon%20%28USA%29.png"
+  },
+  "megadrive::Beyond Oasis (USA).zip": {
+    "local_cover": "/covers/megadrive/Beyond_Oasis_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Beyond%20Oasis%20%28USA%29.png"
+  },
+  "megadrive::Castlevania - Bloodlines (USA) (Castlevania Anniversary Collection).zip": {
+    "local_cover": "/covers/megadrive/Castlevania_-_Bloodlines_USA_Castlevania_Anniversary_Collection_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Castlevania%20-%20Bloodlines%20%28USA%29%20%28Castlevania%20Anniversary%20Collection%29.png"
+  },
+  "megadrive::Comix Zone (USA) (Sega Smash Pack).zip": {
+    "local_cover": "/covers/megadrive/Comix_Zone_USA_Sega_Smash_Pack_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Comix%20Zone%20%28USA%29.png"
+  },
+  "megadrive::Contra - Hard Corps (USA, Korea).zip": {
+    "local_cover": "/covers/megadrive/Contra_-_Hard_Corps_USA_Korea_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Contra%20-%20Hard%20Corps%20%28USA%2C%20Korea%29.png"
+  },
+  "megadrive::Crusader of Centy (USA).zip": {
+    "local_cover": "/covers/megadrive/Crusader_of_Centy_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Crusader%20of%20Centy%20%28USA%29.png"
+  },
+  "megadrive::Daimakaimura ~ Ghouls'n Ghosts (World) (Rev A) (Sega Channel).zip": {
+    "local_cover": "/covers/megadrive/Daimakaimura_Ghouls_n_Ghosts_World_Rev_A_Sega_Channel_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Daimakaimura%20%28Japan%29.png"
+  },
+  "megadrive::Double Dragon (USA, Europe) (Unl).zip": {
+    "local_cover": "/covers/megadrive/Double_Dragon_USA_Europe_Unl_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Double%20Dragon%20%28USA%2C%20Europe%29%20%28Unl%29.png"
+  },
+  "megadrive::Double Dragon 3 - The Arcade Game (USA, Europe).zip": {
+    "local_cover": "/covers/megadrive/Double_Dragon_3_-_The_Arcade_Game_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Double%20Dragon%203%20-%20The%20Arcade%20Game%20%28USA%2C%20Europe%29.png"
+  },
+  "megadrive::Double Dragon V - The Shadow Falls (USA).zip": {
+    "local_cover": "/covers/megadrive/Double_Dragon_V_-_The_Shadow_Falls_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Double%20Dragon%20V%20-%20The%20Shadow%20Falls%20%28USA%29.png"
+  },
+  "megadrive::Earthworm Jim (USA).zip": {
+    "local_cover": "/covers/megadrive/Earthworm_Jim_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Earthworm%20Jim%20%28USA%29.png"
+  },
+  "megadrive::Earthworm Jim 2 (USA).zip": {
+    "local_cover": "/covers/megadrive/Earthworm_Jim_2_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Earthworm%20Jim%202%20%28USA%29.png"
+  },
+  "megadrive::Golden Axe (World) (Rev A).zip": {
+    "local_cover": "/covers/megadrive/Golden_Axe_World_Rev_A_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Golden%20Axe%20%28World%29%20%28Rev%20A%29.png"
+  },
+  "megadrive::Golden Axe II (World).zip": {
+    "local_cover": "/covers/megadrive/Golden_Axe_II_World_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Golden%20Axe%20II%20%28World%29.png"
+  },
+  "megadrive::Gunstar Heroes (USA).zip": {
+    "local_cover": "/covers/megadrive/Gunstar_Heroes_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Gunstar%20Heroes%20%28USA%29.png"
+  },
+  "megadrive::Journey from Darkness - Strider Returns (USA).zip": {
+    "local_cover": "/covers/megadrive/Journey_from_Darkness_-_Strider_Returns_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Journey%20from%20Darkness%20-%20Strider%20Returns%20%28USA%29.png"
+  },
+  "megadrive::Landstalker (USA) (1993-07-13) (Sega Channel).zip": {
+    "local_cover": "/covers/megadrive/Landstalker_USA_1993-07-13_Sega_Channel_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Landstalker%20%28USA%29%20%281993-07-13%29%20%28Sega%20Channel%29.png"
+  },
+  "megadrive::Mortal Kombat (World).zip": {
+    "local_cover": "/covers/megadrive/Mortal_Kombat_World_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Mortal%20Kombat%20%28World%29.png"
+  },
+  "megadrive::Mortal Kombat 3 (USA).zip": {
+    "local_cover": "/covers/megadrive/Mortal_Kombat_3_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Mortal%20Kombat%203%20%28USA%29.png"
+  },
+  "megadrive::Mortal Kombat II (World).zip": {
+    "local_cover": "/covers/megadrive/Mortal_Kombat_II_World_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Mortal%20Kombat%20II%20%28World%29.png"
+  },
+  "megadrive::OutRun (USA, Europe) (Sega Smash Pack).zip": {
+    "local_cover": "/covers/megadrive/OutRun_USA_Europe_Sega_Smash_Pack_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/OutRun%20%28USA%2C%20Europe%29%20%28Sega%20Smash%20Pack%29.png"
+  },
+  "megadrive::OutRun 2019 (USA).zip": {
+    "local_cover": "/covers/megadrive/OutRun_2019_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/OutRun%202019%20%28USA%29.png"
+  },
+  "megadrive::OutRunners (USA).zip": {
+    "local_cover": "/covers/megadrive/OutRunners_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/OutRunners%20%28USA%29.png"
+  },
+  "megadrive::Phantasy Star II (USA, Europe) (Rev A) (Steam Version).zip": {
+    "local_cover": "/covers/megadrive/Phantasy_Star_II_USA_Europe_Rev_A_Steam_Version_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Phantasy%20Star%20II%20%28USA%2C%20Europe%29.png"
+  },
+  "megadrive::Phantasy Star III - Generations of Doom (USA, Europe) (Steam Version).zip": {
+    "local_cover": "/covers/megadrive/Phantasy_Star_III_-_Generations_of_Doom_USA_Europe_Steam_Version_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Phantasy%20Star%20III%20-%20Generations%20of%20Doom%20%28USA%2C%20Europe%2C%20Korea%29.png"
+  },
+  "megadrive::Phantasy Star IV (USA) (Sample).zip": {
+    "local_cover": "/covers/megadrive/Phantasy_Star_IV_USA_Sample_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Phantasy%20Star%20IV%20%28USA%29%20%28Sample%29.png"
+  },
+  "megadrive::Revenge of Shinobi, The (USA, Europe) (Rev A).zip": {
+    "local_cover": "/covers/megadrive/Revenge_of_Shinobi_The_USA_Europe_Rev_A_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Revenge%20of%20Shinobi%2C%20The%20%28USA%2C%20Europe%29%20%28Rev%20A%29.png"
+  },
+  "megadrive::Ristar (USA, Europe).zip": {
+    "local_cover": "/covers/megadrive/Ristar_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Ristar%20%28USA%2C%20Europe%29.png"
+  },
+  "megadrive::Shadow Dancer - The Secret of Shinobi (USA, Europe) (Steam Version).zip": {
+    "local_cover": "/covers/megadrive/Shadow_Dancer_-_The_Secret_of_Shinobi_USA_Europe_Steam_Version_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Shadow%20Dancer%20-%20The%20Secret%20of%20Shinobi%20%28World%29.png"
+  },
+  "megadrive::Shadowrun (USA).zip": {
+    "local_cover": "/covers/megadrive/Shadowrun_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/master/Named_Boxarts/Shadowrun%20%28USA%29.png"
+  },
   "mastersystem::20 em 1 (Brazil).zip": {
     "local_cover": "/covers/mastersystem/20_em_1_Brazil_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/20%20em%201%20%28Brazil%29.png"
@@ -294,6 +1062,10 @@
   "mastersystem::94 Super World Cup Soccer (Korea).zip": {
     "local_cover": "/covers/mastersystem/94_Super_World_Cup_Soccer_Korea_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/94%20Super%20World%20Cup%20Soccer%20%28Korea%29%20%28En%29%20%28Unl%29.png"
+  },
+  "mastersystem::[BIOS] Alex Kidd in Miracle World (USA, Europe).zip": {
+    "local_cover": "/covers/mastersystem/_BIOS_Alex_Kidd_in_Miracle_World_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Alex%20Kidd%20in%20Miracle%20World%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29%20%28Rev%201%29.png"
   },
   "mastersystem::Addams Family, The (Europe).zip": {
     "local_cover": "/covers/mastersystem/Addams_Family_The_Europe_.png",
@@ -339,6 +1111,82 @@
     "local_cover": "/covers/mastersystem/Alibaba_and_40_Thieves_Korea_Unl_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Alibaba%20and%2040%20Thieves%20%28Korea%29%20%28En%29%20%28Unl%29.png"
   },
+  "mastersystem::Battle Out Run (Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Battle_Out_Run_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Battle%20Out%20Run%20%28Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Bubble Bobble ~ Dragon Maze (Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Bubble_Bobble_Dragon_Maze_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Bubble%20Bobble%20_%20Dragon%20Maze%20%28Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Castle of Illusion Starring Mickey Mouse (Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Castle_of_Illusion_Starring_Mickey_Mouse_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Castle%20of%20Illusion%20Starring%20Mickey%20Mouse%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Cyber Shinobi, The (Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Cyber_Shinobi_The_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Cyber%20Shinobi%2C%20The%20%28Europe%2C%20Brazil%29%20%28En%29%20%28Beta%29.png"
+  },
+  "mastersystem::Double Dragon (World).zip": {
+    "local_cover": "/covers/mastersystem/Double_Dragon_World_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Double%20Dragon%20%28World%29.png"
+  },
+  "mastersystem::Dragon Crystal (Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Dragon_Crystal_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Dragon%20Crystal%20%28Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Ghouls'n Ghosts (USA, Europe).zip": {
+    "local_cover": "/covers/mastersystem/Ghouls_n_Ghosts_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Ghouls%27n%20Ghosts%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Golden Axe (USA, Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Golden_Axe_USA_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Golden%20Axe%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Golden Axe Warrior (USA, Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Golden_Axe_Warrior_USA_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Golden%20Axe%20Warrior%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Phantasy Star (USA, Europe) (Rev 1).zip": {
+    "local_cover": "/covers/mastersystem/Phantasy_Star_USA_Europe_Rev_1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Phantasy%20Star%20%28World%29%20%28Ja%29%20%28Sega%20Ages%29.png"
+  },
+  "mastersystem::R-Type (World).zip": {
+    "local_cover": "/covers/mastersystem/R-Type_World_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/R-Type%20%28World%29.png"
+  },
+  "mastersystem::Rastan (USA, Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Rastan_USA_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Rastan%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Shinobi (USA, Europe, Brazil) (Rev 1).zip": {
+    "local_cover": "/covers/mastersystem/Shinobi_USA_Europe_Brazil_Rev_1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Shinobi%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29%20%28Rev%201%29.png"
+  },
+  "mastersystem::Sonic The Hedgehog (USA, Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Sonic_The_Hedgehog_USA_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Sonic%20The%20Hedgehog%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Space Harrier 3-D ~ Space Harrier 3D (USA, Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Space_Harrier_3-D_Space_Harrier_3D_USA_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Space%20Harrier%203-D%20_%20Space%20Harrier%203D%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29.png"
+  },
+  "mastersystem::Wonder Boy (USA, Europe, Brazil) (Rev 1).zip": {
+    "local_cover": "/covers/mastersystem/Wonder_Boy_USA_Europe_Brazil_Rev_1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Wonder%20Boy%20%28USA%2C%20Europe%2C%20Brazil%29%20%28En%29%20%28Rev%201%29.png"
+  },
+  "mastersystem::Wonder Boy III - The Dragon's Trap (USA, Europe).zip": {
+    "local_cover": "/covers/mastersystem/Wonder_Boy_III_-_The_Dragon_s_Trap_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Wonder%20Boy%20III%20-%20The%20Dragon%27s%20Trap%20%28USA%2C%20Europe%29.png"
+  },
+  "mastersystem::Wonder Boy in Monster Land (USA, Europe).zip": {
+    "local_cover": "/covers/mastersystem/Wonder_Boy_in_Monster_Land_USA_Europe_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Wonder%20Boy%20in%20Monster%20Land%20%28USA%2C%20Europe%29.png"
+  },
+  "mastersystem::Ys - The Vanished Omens (USA, Europe, Brazil).zip": {
+    "local_cover": "/covers/mastersystem/Ys_-_The_Vanished_Omens_USA_Europe_Brazil_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/master/Named_Boxarts/Ys%20-%20The%20Vanished%20Omens%20%28Proto%29.png"
+  },
   "neogeo::2020bb.zip": {
     "local_cover": "/covers/neogeo/2020bb.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/2020%20Super%20Baseball%20%28set%201%29.png"
@@ -367,6 +1215,14 @@
     "local_cover": "/covers/neogeo/buriki.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Titles/Brick%20Zone%20%28v1.1%2C%20Spinner%29.png"
   },
+  "neogeo::Fatal Fury - King of Fighters ~ Garou Densetsu - Shukumei no Tatakai (NGM-033)(NGH-033).zip": {
+    "local_cover": "/covers/neogeo/Fatal_Fury_-_King_of_Fighters_Garou_Densetsu_-_Shukumei_no_Tatakai_NGM-033_NGH-033_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Fatal%20Fury%20-%20King%20of%20Fighters%20_%20Garou%20Densetsu%20-%20Shukumei%20no%20Tatakai%20%28NGM-033%20~%20NGH-033%29.png"
+  },
+  "neogeo::nam1975.zip": {
+    "local_cover": "/covers/neogeo/nam1975.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/NAM-1975%20%28NGM-001%20~%20NGH-001%29.png"
+  },
   "neogeo::sams64.zip": {
     "local_cover": "/covers/neogeo/sams64.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Samurai.png"
@@ -374,6 +1230,34 @@
   "neogeo::sams64_2.zip": {
     "local_cover": "/covers/neogeo/sams64_2.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Samurai.png"
+  },
+  "neogeo::Sengoku 2 ~ Sengoku Denshou 2.zip": {
+    "local_cover": "/covers/neogeo/Sengoku_2_Sengoku_Denshou_2.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Sengoku%202%20_%20Sengoku%20Denshou%202.png"
+  },
+  "neogeo::Sengoku ~ Sengoku Denshou (NGH-017)(US).zip": {
+    "local_cover": "/covers/neogeo/Sengoku_Sengoku_Denshou_NGH-017_US_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Sengoku%20_%20Sengoku%20Denshou%20%28NGH-017%29%28US%29.png"
+  },
+  "neogeo::sengoku.zip": {
+    "local_cover": "/covers/neogeo/sengoku.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Sengoku%203.png"
+  },
+  "neogeo::sengoku2.zip": {
+    "local_cover": "/covers/neogeo/sengoku2.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Sengoku%202%20_%20Sengoku%20Denshou%202.png"
+  },
+  "neogeo::viewpoin.zip": {
+    "local_cover": "/covers/neogeo/viewpoin.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Viewpoint.png"
+  },
+  "neogeo::Viewpoint.zip": {
+    "local_cover": "/covers/neogeo/Viewpoint.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Viewpoint.png"
+  },
+  "neogeo::Windjammers ~ Flying Power Disc.zip": {
+    "local_cover": "/covers/neogeo/Windjammers_Flying_Power_Disc.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/MAME/master/Named_Boxarts/Windjammers%20_%20Flying%20Power%20Disc.png"
   },
   "arcade::alienar.zip": {
     "local_cover": "/covers/arcade/alienar.png",
@@ -559,6 +1443,50 @@
     "local_cover": "/covers/pcengine/Bravoman_U_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Bravoman%20%28USA%29.png"
   },
+  "pcengine::Cadash (U).pce": {
+    "local_cover": "/covers/pcengine/Cadash_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Cadash%20%28USA%29.png"
+  },
+  "pcengine::Dragon's Curse (U).pce": {
+    "local_cover": "/covers/pcengine/Dragon_s_Curse_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Dragon%27s%20Curse%20%28USA%29.png"
+  },
+  "pcengine::Dungeon Explorer (U).pce": {
+    "local_cover": "/covers/pcengine/Dungeon_Explorer_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Dungeon%20Explorer%20%28USA%29.png"
+  },
+  "pcengine::Legendary Axe II, The (U).pce": {
+    "local_cover": "/covers/pcengine/Legendary_Axe_II_The_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Legendary%20Axe%20II%20%28USA%29.png"
+  },
+  "pcengine::Legendary Axe, The (U).pce": {
+    "local_cover": "/covers/pcengine/Legendary_Axe_The_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Legendary%20Axe%2C%20The%20%28USA%29.png"
+  },
+  "pcengine::Military Madness (U) [a1].pce": {
+    "local_cover": "/covers/pcengine/Military_Madness_U_a1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Military%20Madness%20%28USA%29.png"
+  },
+  "pcengine::Neutopia (U) [a1].pce": {
+    "local_cover": "/covers/pcengine/Neutopia_U_a1_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Neutopia%20%28USA%2C%20Europe%29%20%28Wii%20U%20Virtual%20Console%29.png"
+  },
+  "pcengine::Neutopia II (U).pce": {
+    "local_cover": "/covers/pcengine/Neutopia_II_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Neutopia%20II%20%28USA%2C%20Europe%29%20%28Wii%20U%20Virtual%20Console%29.png"
+  },
+  "pcengine::Ninja Spirit (U).pce": {
+    "local_cover": "/covers/pcengine/Ninja_Spirit_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Ninja%20Spirit%20%28USA%2C%20Europe%29%20%28Wii%20U%20Virtual%20Console%29.png"
+  },
+  "pcengine::R-Type (U).pce": {
+    "local_cover": "/covers/pcengine/R-Type_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/R-Type%20%28USA%29.png"
+  },
+  "pcengine::Splatterhouse (U).pce": {
+    "local_cover": "/covers/pcengine/Splatterhouse_U_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/master/Named_Boxarts/Splatterhouse%20%28USA%29.png"
+  },
   "atari2600::Activision Decathlon, The (USA).a26": {
     "local_cover": "/covers/atari2600/Activision_Decathlon_The_USA_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Activision%20Decathlon%2C%20The%20%28USA%29.png"
@@ -622,6 +1550,86 @@
   "atari2600::BMX Air Master (USA).a26": {
     "local_cover": "/covers/atari2600/BMX_Air_Master_USA_.png",
     "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/BMX%20Air%20Master%20%28USA%29.png"
+  },
+  "atari2600::Breakout (USA).a26": {
+    "local_cover": "/covers/atari2600/Breakout_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Breakout%20%28Europe%29.png"
+  },
+  "atari2600::Centipede (USA).a26": {
+    "local_cover": "/covers/atari2600/Centipede_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Centipede%20%28USA%29.png"
+  },
+  "atari2600::Dig Dug (USA).a26": {
+    "local_cover": "/covers/atari2600/Dig_Dug_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Dig%20Dug%20%28USA%29.png"
+  },
+  "atari2600::Donkey Kong (USA).a26": {
+    "local_cover": "/covers/atari2600/Donkey_Kong_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Donkey%20Kong%20%28USA%29.png"
+  },
+  "atari2600::Donkey Kong Junior (USA).a26": {
+    "local_cover": "/covers/atari2600/Donkey_Kong_Junior_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Donkey%20Kong%20Junior%20%28USA%29.png"
+  },
+  "atari2600::Frogger (USA).a26": {
+    "local_cover": "/covers/atari2600/Frogger_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Frogger%20%28USA%29.png"
+  },
+  "atari2600::Frogger II - ThreeeDeep! (USA).a26": {
+    "local_cover": "/covers/atari2600/Frogger_II_-_ThreeeDeep_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Frogger%20II%20-%20Threeedeep%21%20%28USA%29.png"
+  },
+  "atari2600::Galaxian (USA).a26": {
+    "local_cover": "/covers/atari2600/Galaxian_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Galaxian%20%28USA%29.png"
+  },
+  "atari2600::Jr. Pac-Man (USA).a26": {
+    "local_cover": "/covers/atari2600/Jr._Pac-Man_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Jr.%20Pac-Man%20%28USA%29.png"
+  },
+  "atari2600::Kaboom! (USA).a26": {
+    "local_cover": "/covers/atari2600/Kaboom_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Kaboom%21%20%28USA%29.png"
+  },
+  "atari2600::Mario Bros. (USA).a26": {
+    "local_cover": "/covers/atari2600/Mario_Bros._USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Mario%20Bros.%20%28USA%29.png"
+  },
+  "atari2600::Missile Command (USA).a26": {
+    "local_cover": "/covers/atari2600/Missile_Command_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Missile%20Command%20%28USA%29.png"
+  },
+  "atari2600::Ms. Pac-Man (USA).a26": {
+    "local_cover": "/covers/atari2600/Ms._Pac-Man_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Ms.%20Pac-Man%20%28USA%29.png"
+  },
+  "atari2600::Official Frogger, The (USA).a26": {
+    "local_cover": "/covers/atari2600/Official_Frogger_The_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Official%20Frogger%2C%20The%20%28USA%29.png"
+  },
+  "atari2600::Pac-Man (USA).a26": {
+    "local_cover": "/covers/atari2600/Pac-Man_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Pac-Man%20%28USA%29.png"
+  },
+  "atari2600::Pitfall II - Lost Caverns (USA).a26": {
+    "local_cover": "/covers/atari2600/Pitfall_II_-_Lost_Caverns_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Pitfall%20II%20-%20Lost%20Caverns%20%28USA%29.png"
+  },
+  "atari2600::Pitfall! (USA).a26": {
+    "local_cover": "/covers/atari2600/Pitfall_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Pitfall%20II%20-%20Lost%20Caverns%20%28USA%29.png"
+  },
+  "atari2600::River Raid (USA).a26": {
+    "local_cover": "/covers/atari2600/River_Raid_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/River%20Raid%20%28USA%29.png"
+  },
+  "atari2600::River Raid II (USA).a26": {
+    "local_cover": "/covers/atari2600/River_Raid_II_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/River%20Raid%20II%20%28USA%29.png"
+  },
+  "atari2600::Space Invaders (USA).a26": {
+    "local_cover": "/covers/atari2600/Space_Invaders_USA_.png",
+    "remote_cover": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/master/Named_Boxarts/Space%20Invaders%20%28USA%29.png"
   },
   "scummvm::Beneath_a_Steel_Sky_Freeware.zip": {
     "local_cover": "/covers/scummvm/Beneath_a_Steel_Sky_Freeware.png",

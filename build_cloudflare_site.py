@@ -1302,16 +1302,16 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          if (localStorage.getItem('rj_sw_version') !== 'v6_gamepad_bridge') {
+          if (localStorage.getItem('rj_sw_version') !== 'v7_mega_hits_461') {
             const regs = await navigator.serviceWorker.getRegistrations();
             for (const r of regs) await r.unregister();
             if ('caches' in window) {
               const keys = await caches.keys();
               for (const k of keys) await caches.delete(k);
             }
-            localStorage.setItem('rj_sw_version', 'v6_gamepad_bridge');
+            localStorage.setItem('rj_sw_version', 'v7_mega_hits_461');
           }
-          navigator.serviceWorker.register('/sw.js?v=6').catch(() => {});
+          navigator.serviceWorker.register('/sw.js?v=7').catch(() => {});
         } catch (e) {}
       });
     }
