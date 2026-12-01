@@ -682,7 +682,7 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(raw)
         elif self.path == "/api/xinput":
-            # Direct Windows Kernel XInput1_4 + WinMM joyGetPosEx Hardware Polling Endpoint (Scans XInput Slots 0-3 AND WinMM Joysticks 0-15!)
+            # Direct Windows Kernel XInputGetStateEx (Ordinal 100 in xinput1_4.dll) + WinMM joyGetPosEx Hardware Polling Endpoint
             try:
                 import ctypes
                 class XINPUT_GAMEPAD(ctypes.Structure):
@@ -698,9 +698,17 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
                 class XINPUT_STATE(ctypes.Structure):
                     _fields_ = [("dwPacketNumber", ctypes.c_ulong), ("Gamepad", XINPUT_GAMEPAD)]
                 xinput = ctypes.windll.xinput1_4
+                try:
+                    XInputGetStateFn = xinput[100]  # XInputGetStateEx (reads Guide button 0x0400 + all slots 0-3!)
+                    XInputGetStateFn.argtypes = [ctypes.c_uint, ctypes.POINTER(XINPUT_STATE)]
+                    XInputGetStateFn.restype = ctypes.c_uint
+                except Exception:
+                    XInputGetStateFn = xinput.XInputGetState
+
+                first_connected_payload = None
                 for slot in range(4):
                     st = XINPUT_STATE()
-                    if xinput.XInputGetState(slot, ctypes.byref(st)) == 0:
+                    if XInputGetStateFn(slot, ctypes.byref(st)) == 0:
                         gp = st.Gamepad
                         wb = gp.wButtons
                         buttons = [
@@ -710,8 +718,8 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
                             1 if (wb & 0x8000) else 0,  # 3: Y
                             1 if (wb & 0x0100) else 0,  # 4: LB
                             1 if (wb & 0x0200) else 0,  # 5: RB
-                            1 if gp.bLeftTrigger > 60 else 0,   # 6: LT
-                            1 if gp.bRightTrigger > 60 else 0,  # 7: RT
+                            1 if gp.bLeftTrigger > 45 else 0,   # 6: LT
+                            1 if gp.bRightTrigger > 45 else 0,  # 7: RT
                             1 if (wb & 0x0020) else 0,  # 8: Back / Select
                             1 if (wb & 0x0010) else 0,  # 9: Start
                             1 if (wb & 0x0040) else 0,  # 10: L3
@@ -720,7 +728,7 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
                             1 if (wb & 0x0002) else 0,  # 13: D-Pad Down
                             1 if (wb & 0x0004) else 0,  # 14: D-Pad Left
                             1 if (wb & 0x0008) else 0,  # 15: D-Pad Right
-                            1 if (wb & 0x0400) else 0,  # 16: Guide
+                            1 if (wb & 0x0400) else 0,  # 16: Guide / Power
                         ]
                         axes = [
                             round(gp.sThumbLX / 32768.0, 3),
@@ -728,13 +736,20 @@ class ArcadeUIHandler(BaseHTTPRequestHandler):
                             round(gp.sThumbRX / 32768.0, 3),
                             round(-gp.sThumbRY / 32768.0, 3),
                         ]
+                        payload = {
+                            "ok": True, "connected": True, "slot": slot,
+                            "id": f"8BitDo / Xbox 360 Controller (XInput Slot {slot})",
+                            "packet": st.dwPacketNumber, "buttons": buttons, "axes": axes,
+                        }
                         if any(buttons) or any(abs(a) > 0.15 for a in axes):
-                            self._send_json({
-                                "ok": True, "connected": True, "slot": slot,
-                                "id": f"8BitDo / Xbox Controller (XInput Slot {slot})",
-                                "packet": st.dwPacketNumber, "buttons": buttons, "axes": axes,
-                            })
+                            self._send_json(payload)
                             return
+                        if first_connected_payload is None:
+                            first_connected_payload = payload
+
+                if first_connected_payload is not None:
+                    self._send_json(first_connected_payload)
+                    return
 
                 # Fallback / Primary WinMM Multimedia Joystick Driver (Catches WINMM Joystick 1+ & DirectInput / XInput hybrid pads!)
                 class JOYINFOEX(ctypes.Structure):

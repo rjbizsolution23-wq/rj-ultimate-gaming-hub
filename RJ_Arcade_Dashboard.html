@@ -1142,16 +1142,16 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          if (localStorage.getItem('rj_sw_version') !== 'v11_winmm_slot1_fix') {
+          if (localStorage.getItem('rj_sw_version') !== 'v12_xinput_slot1_merged') {
             const regs = await navigator.serviceWorker.getRegistrations();
             for (const r of regs) await r.unregister();
             if ('caches' in window) {
               const keys = await caches.keys();
               for (const k of keys) await caches.delete(k);
             }
-            localStorage.setItem('rj_sw_version', 'v11_winmm_slot1_fix');
+            localStorage.setItem('rj_sw_version', 'v12_xinput_slot1_merged');
           }
-          navigator.serviceWorker.register('/sw.js?v=11').catch(() => {});
+          navigator.serviceWorker.register('/sw.js?v=12').catch(() => {});
         } catch (e) {}
       });
     }
@@ -1456,11 +1456,11 @@
               cur[0]  = b(0);                                                  // B (Bottom Face Button: Xbox A / Cross)
               cur[1]  = b(2);                                                  // Y (Left Face Button: Xbox X / Square)
               cur[2]  = b(8) || b(6);                                          // Select / Back / Coin
-              cur[3]  = b(9) || b(7);                                          // Start / Menu
-              cur[4]  = (b(12) || ax1 < -0.38 || ax7 < -0.38) ? 1 : 0;         // D-Pad Up or Left Stick Up
-              cur[5]  = (b(13) || ax1 >  0.38 || ax7 >  0.38) ? 1 : 0;         // D-Pad Down or Left Stick Down
-              cur[6]  = (b(14) || ax0 < -0.38 || ax6 < -0.38) ? 1 : 0;         // D-Pad Left or Left Stick Left
-              cur[7]  = (b(15) || ax0 >  0.38 || ax6 >  0.38) ? 1 : 0;         // D-Pad Right or Left Stick Right
+              cur[3]  = b(9) || b(7) || b(16);                                 // Start / Menu (+ BTN 16 Guide/Heart fallback!)
+              cur[4]  = (b(12) || ax1 < -0.35 || ax7 < -0.35) ? 1 : 0;         // D-Pad Up or Left Stick Up
+              cur[5]  = (b(13) || ax1 >  0.35 || ax7 >  0.35) ? 1 : 0;         // D-Pad Down or Left Stick Down
+              cur[6]  = (b(14) || ax0 < -0.35 || ax6 < -0.35) ? 1 : 0;         // D-Pad Left or Left Stick Left
+              cur[7]  = (b(15) || ax0 >  0.35 || ax6 >  0.35) ? 1 : 0;         // D-Pad Right or Left Stick Right
               cur[8]  = b(1);                                                  // A (Right Face Button: Xbox B / Circle)
               cur[9]  = b(3);                                                  // X (Top Face Button: Xbox Y / Triangle)
               cur[10] = b(4);                                                  // L1 / LB
@@ -1909,22 +1909,36 @@
 
     function getActiveGamepad() {
       const browserPads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
-      // Scan ALL 4 browser gamepad slots (0, 1, 2, 3) for whichever slot has active buttons or axes!
-      let activeBrowserPad = null;
-      for (const bp of browserPads) {
-        if (!bp) continue;
-        const hasInput = bp.buttons.some(b => b && (b.pressed || b.value > 0.35)) || bp.axes.some(a => Math.abs(a) > 0.22);
-        if (hasInput) { activeBrowserPad = bp; break; }
-      }
-      if (activeBrowserPad) return activeBrowserPad;
+      const bPad = browserPads.find(bp => bp && (bp.buttons.some(b => b && (b.pressed || b.value > 0.35)) || bp.axes.some(a => Math.abs(a) > 0.2))) || browserPads[0] || browserPads[1] || null;
+      const kPad = kernelXInputPad;
 
-      // Next check our Windows Kernel XInput + WinMM Slot 0-15 Bridge
-      if (kernelXInputPad) {
-        const hasKernelInput = kernelXInputPad.buttons.some(b => b && (b.pressed || b.value > 0.35)) || kernelXInputPad.axes.some(a => Math.abs(a) > 0.22);
-        if (hasKernelInput) return kernelXInputPad;
-      }
+      if (!bPad && !kPad) return null;
+      if (bPad && !kPad) return bPad;
+      if (kPad && !bPad) return kPad;
 
-      return kernelXInputPad || browserPads[0] || browserPads[1] || null;
+      // Merge Browser Gamepad + Windows Kernel XInputGetStateEx Slot 0..3 so EVERY button (0..16) and Stick Axis works!
+      const mergedButtons = [];
+      for (let i = 0; i < 17; i++) {
+        const bb = bPad.buttons[i];
+        const kb = kPad.buttons[i];
+        const bPressed = bb ? (bb.pressed || bb.value > 0.35) : false;
+        const kPressed = kb ? (kb.pressed || kb.value > 0.35) : false;
+        const pressed = Boolean(bPressed || kPressed);
+        mergedButtons.push({pressed, value: pressed ? 1 : 0});
+      }
+      const mergedAxes = [0, 0, 0, 0];
+      for (let a = 0; a < 4; a++) {
+        const ba = (bPad.axes && bPad.axes[a]) ? bPad.axes[a] : 0;
+        const ka = (kPad.axes && kPad.axes[a]) ? kPad.axes[a] : 0;
+        mergedAxes[a] = Math.abs(ka) > Math.abs(ba) ? ka : ba;
+      }
+      return {
+        id: kPad.id || bPad.id,
+        index: kPad.index || bPad.index || 0,
+        mapping: 'standard',
+        buttons: mergedButtons,
+        axes: mergedAxes
+      };
     }
 
     function pollGamepad() {
@@ -1975,11 +1989,11 @@
           b(0),                                            // 0: B
           b(2),                                            // 1: Y
           b(8) || b(6),                                    // 2: Select
-          b(9) || b(7),                                    // 3: Start
-          (b(12) || ax1 < -0.38 || ax7 < -0.38) ? 1 : 0,   // 4: Up
-          (b(13) || ax1 >  0.38 || ax7 >  0.38) ? 1 : 0,   // 5: Down
-          (b(14) || ax0 < -0.38 || ax6 < -0.38) ? 1 : 0,   // 6: Left
-          (b(15) || ax0 >  0.38 || ax6 >  0.38) ? 1 : 0,   // 7: Right
+          b(9) || b(7) || b(16),                           // 3: Start (+ BTN 16 Guide/Heart button!)
+          (b(12) || ax1 < -0.35 || ax7 < -0.35) ? 1 : 0,   // 4: Up
+          (b(13) || ax1 >  0.35 || ax7 >  0.35) ? 1 : 0,   // 5: Down
+          (b(14) || ax0 < -0.35 || ax6 < -0.35) ? 1 : 0,   // 6: Left
+          (b(15) || ax0 >  0.35 || ax6 >  0.35) ? 1 : 0,   // 7: Right
           b(1),                                            // 8: A
           b(3),                                            // 9: X
           b(4),                                            // 10: L1
@@ -2014,7 +2028,7 @@
           else if (left) { idx = Math.max(0, idx - 1); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
           else if (down) { idx = Math.min(btns.length - 1, (idx < 0 ? 0 : idx + 4)); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
           else if (up) { idx = Math.max(0, idx - 4); btns[idx].focus(); playSfx('hover'); lastPadNav = Date.now(); }
-          else if (btnA && document.activeElement && document.activeElement.classList.contains('btn-launch')) {
+          else if ((btnA || pad.buttons[9]?.pressed || pad.buttons[16]?.pressed) && document.activeElement && document.activeElement.classList.contains('btn-launch')) {
             document.activeElement.click();
             lastPadNav = Date.now() + 400;
           }
