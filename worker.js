@@ -356,12 +356,13 @@ export default {
       });
     }
 
-    // 4. Serve static assets with no-cache on index.html, sw.js, and games.json
+    // 4. Serve static assets with no-cache on index.html, play.html, sw.js, and games.json
     if (env.ASSETS) {
       const assetResp = await env.ASSETS.fetch(request);
-      if (url.pathname === "/" || url.pathname === "/index.html" || url.pathname === "/sw.js" || url.pathname === "/games.json") {
+      if (url.pathname === "/" || url.pathname === "/index.html" || url.pathname === "/play.html" || url.pathname === "/sw.js" || url.pathname === "/games.json") {
         const newHeaders = new Headers(assetResp.headers);
         newHeaders.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        newHeaders.set("Permissions-Policy", "gamepad=(self), fullscreen=(self), autoplay=(self)");
         return new Response(assetResp.body, {
           status: assetResp.status,
           statusText: assetResp.statusText,

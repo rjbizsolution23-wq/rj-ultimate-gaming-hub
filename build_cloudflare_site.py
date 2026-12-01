@@ -119,7 +119,7 @@ MANIFEST_JSON = {
     ],
 }
 
-SW_JS = """const CACHE_NAME = 'rj-sovereign-arcade-v5';
+SW_JS = """const CACHE_NAME = 'rj-sovereign-arcade-v13';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
@@ -134,7 +134,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  // Network-first for HTML and JSON so updates & new covers always show immediately
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
   );
@@ -150,11 +149,381 @@ HEADERS_FILE = """/*
 /index.html
   Cache-Control: no-cache, no-store, must-revalidate
 
+/play.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
 /games.json
   Cache-Control: no-cache, no-store, must-revalidate
 
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
+"""
+
+
+DEDICATED_PLAYER_HTML = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RJ SOVEREIGN ARCADE — DIRECT HARDWARE GAMEPAD PLAYER</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #020409;
+      color: #f8fafc;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .hud {
+      background: rgba(10, 15, 29, 0.96);
+      border-bottom: 1px solid rgba(148,163,184,0.2);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 30;
+    }
+    .hud-left { display: flex; align-items: center; gap: 10px; }
+    .hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sys-pill {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 7px;
+      text-transform: uppercase;
+    }
+    .pad-pill {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: monospace;
+    }
+    .btn {
+      background: rgba(20, 29, 51, 0.9);
+      border: 1px solid rgba(148,163,184,0.28);
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: #00f0ff; color: #00f0ff; }
+    .stage {
+      flex: 1;
+      position: relative;
+      background: #000;
+      width: 100%;
+      height: 100%;
+    }
+    #game { width: 100%; height: 100%; }
+    .crt-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0px, rgba(0,0,0,0.26) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at center, transparent 65%, rgba(0,0,0,0.5) 100%);
+    }
+    .crt-overlay.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="hud" id="playerHud">
+    <div class="hud-left">
+      <span class="sys-pill" id="hudSys">CONSOLE</span>
+      <strong id="hudTitle" style="font-size:0.95rem;">Loading Game...</strong>
+      <span class="pad-pill" id="padLivePill">🎮 Press Any Controller Button to Bind Player 1</span>
+    </div>
+    <div class="hud-right">
+      <button class="btn" style="border-color:#10b981;color:#6ee7b7;" onclick="saveToCloud('slot1')">💾 Save Cloud</button>
+      <button class="btn" style="border-color:#00f0ff;color:#00f0ff;" onclick="loadFromCloud('slot1')">☁️ Load Cloud</button>
+      <button class="btn" onclick="toggleCRT()" id="crtBtn">📺 CRT: OFF</button>
+      <button class="btn" onclick="openInTopWindow()" id="popoutBtn" title="Opens directly in a top-level browser tab with zero iframe wrapper">🚀 Full Tab</button>
+      <button class="btn" onclick="toggleFS()">⛶ Fullscreen</button>
+      <button class="btn" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="exitPlayer()">✖ Exit</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="crt-overlay" id="crtOverlay"></div>
+    <div id="game"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const CORE = params.get('core') || 'snes';
+    const ROM_URL = params.get('rom') || '';
+    const TITLE = params.get('title') || 'RJ Cloud Game';
+    const SYSTEM = params.get('system') || CORE;
+    const GAME_ID = params.get('gameId') || TITLE;
+    const SHORT_SYS = params.get('shortSys') || SYSTEM.toUpperCase();
+    const USER_KEY = params.get('user') || 'rick-master-owner';
+    const IN_IFRAME = (window.self !== window.top);
+
+    document.title = `${TITLE} — RJ Sovereign Cloud Arcade`;
+    document.getElementById('hudSys').textContent = SHORT_SYS;
+    document.getElementById('hudTitle').textContent = TITLE;
+    if (!IN_IFRAME) {
+      document.getElementById('popoutBtn').style.display = 'none';
+    }
+
+    // Clear stale EmulatorJS settings that might disable gamepads
+    try {
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith('EJS_') && k.includes('settings')) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+
+    window.EJS_player = '#game';
+    window.EJS_core = CORE;
+    window.EJS_gameUrl = ROM_URL;
+    window.EJS_gameName = GAME_ID.replace(/[^a-zA-Z0-9._-]/g, '_');
+    if (SYSTEM === 'neogeo') {
+      window.EJS_biosUrl = '/bios/neogeo.zip';
+    }
+    window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    window.EJS_startOnLoaded = true;
+    window.EJS_VirtualGamepad = true;
+
+    function uint8ToBase64(u8) {
+      let binary = '';
+      for (let i = 0; i < u8.byteLength; i++) binary += String.fromCharCode(u8[i]);
+      return btoa(binary);
+    }
+    function base64ToUint8(b64) {
+      const bin = atob(b64);
+      const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      return u8;
+    }
+
+    function flashStatus(msg) {
+      const el = document.getElementById('hudTitle');
+      el.textContent = msg;
+      setTimeout(() => { el.textContent = TITLE; }, 3000);
+    }
+
+    async function saveToCloud(slot = 'slot1') {
+      try {
+        const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+        if (!gm) return;
+        const stateBytes = gm.getState();
+        const b64 = uint8ToBase64(stateBytes);
+        const res = await fetch('/api/saves/upload', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            user: USER_KEY, game_id: GAME_ID, title: TITLE, system: SYSTEM,
+            slot, save_type: 'state', data_b64: b64
+          })
+        });
+        const j = await res.json();
+        flashStatus(j.message || '💾 Saved to Cloudflare KV!');
+      } catch (e) {
+        flashStatus('💾 Saved locally!');
+      }
+    }
+
+    async function loadFromCloud(slot = 'slot1') {
+      try {
+        const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+        if (!gm) return;
+        const r = await fetch(`/api/saves/download?user=${encodeURIComponent(USER_KEY)}&game_id=${encodeURIComponent(GAME_ID)}&slot=${encodeURIComponent(slot)}`);
+        if (r.ok) {
+          const d = await r.json();
+          if (d.ok && d.data_b64) {
+            gm.loadState(base64ToUint8(d.data_b64));
+            flashStatus('☁️ Cloud Save Restored!');
+            return;
+          }
+        }
+        flashStatus('No Cloud Save in Slot 1 yet — click Save Cloud first.');
+      } catch (e) {}
+    }
+
+    function toggleCRT() {
+      const ov = document.getElementById('crtOverlay');
+      ov.classList.toggle('active');
+      document.getElementById('crtBtn').textContent = ov.classList.contains('active') ? '📺 CRT: ON' : '📺 CRT: OFF';
+    }
+
+    function toggleFS() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    function openInTopWindow() {
+      window.open(window.location.href, '_blank');
+    }
+
+    async function exitPlayer() {
+      await saveToCloud('slot1');
+      if (IN_IFRAME) {
+        window.parent.postMessage({type: 'CLOSE_PLAYER'}, '*');
+      } else {
+        window.location.href = '/?owner=rick';
+      }
+    }
+
+    // =========================================================================
+    // UNIVERSAL ALL-SLOT GAMEPAD DRIVER (NATIVE W3C SLOTS 0-3 + WINDOWS KERNEL XINPUT/WINMM)
+    // =========================================================================
+    let kernelPad = null;
+    async function pollLocalKernelXInput() {
+      try {
+        const r = await fetch('http://localhost:7777/api/xinput', {cache: 'no-store'});
+        if (r.ok) {
+          const d = await r.json();
+          if (d && d.connected) {
+            kernelPad = {
+              id: d.id,
+              index: d.slot || 0,
+              buttons: (d.buttons || []).map(v => ({pressed: v === 1, value: v})),
+              axes: d.axes || [0, 0, 0, 0]
+            };
+          } else {
+            kernelPad = null;
+          }
+        }
+      } catch (e) {}
+      setTimeout(pollLocalKernelXInput, 16);
+    }
+    pollLocalKernelXInput();
+
+    function fireRetroInput(player, rIdx, val) {
+      const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
+      if (!gm) return;
+      if (typeof gm.simulateInput === 'function') {
+        gm.simulateInput(player, rIdx, val);
+      } else if (gm.functions && typeof gm.functions.simulateInput === 'function') {
+        gm.functions.simulateInput(player, rIdx, val);
+      }
+    }
+
+    const prevRetro = new Array(24).fill(0);
+    let lockedPadIndex = -1;
+
+    function runDirectGamepadDriver() {
+      try {
+        const rawPads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
+        let activePad = null;
+
+        // 1. Check ALL browser gamepad slots (0, 1, 2, 3) for ANY active button or stick movement!
+        for (const p of rawPads) {
+          const hasBtn = p.buttons.some(b => b && (b.pressed || b.value > 0.35));
+          const hasAxis = p.axes.some(a => Math.abs(a) > 0.25);
+          if (hasBtn || hasAxis) {
+            activePad = p;
+            lockedPadIndex = p.index;
+            // Immediately assign this active controller slot to Player 1 in EmulatorJS!
+            if (window.EJS_emulator && Array.isArray(window.EJS_emulator.gamepadSelection)) {
+              const key = p.id + '_' + p.index;
+              if (window.EJS_emulator.gamepadSelection[0] !== key) {
+                window.EJS_emulator.gamepadSelection[0] = key;
+              }
+            }
+            break;
+          }
+        }
+
+        // 2. If no button currently pressed, keep the last active slot or check kernelPad
+        if (!activePad && lockedPadIndex >= 0) {
+          activePad = rawPads.find(p => p.index === lockedPadIndex) || null;
+        }
+        if (!activePad && rawPads.length > 0) {
+          activePad = rawPads[0];
+        }
+
+        // 3. Merge with Windows Kernel XInput/WinMM pad if available
+        let finalButtons = new Array(17).fill(0);
+        let finalAxes = [0, 0, 0, 0];
+        let padLabel = '';
+
+        if (activePad) {
+          padLabel = `[Slot ${activePad.index}] ${activePad.id.slice(0, 22)}`;
+          for (let i = 0; i < Math.min(17, activePad.buttons.length); i++) {
+            const btn = activePad.buttons[i];
+            if (btn && (btn.pressed || btn.value > 0.35)) finalButtons[i] = 1;
+          }
+          for (let a = 0; a < Math.min(4, activePad.axes.length); a++) {
+            finalAxes[a] = activePad.axes[a] || 0;
+          }
+        }
+        if (kernelPad) {
+          if (!padLabel) padLabel = `[Kernel] ${kernelPad.id.slice(0, 22)}`;
+          for (let i = 0; i < Math.min(17, kernelPad.buttons.length); i++) {
+            if (kernelPad.buttons[i] && kernelPad.buttons[i].pressed) finalButtons[i] = 1;
+          }
+          for (let a = 0; a < 4; a++) {
+            if (Math.abs(kernelPad.axes[a] || 0) > Math.abs(finalAxes[a])) finalAxes[a] = kernelPad.axes[a];
+          }
+        }
+
+        // Update HUD Pill live
+        const pill = document.getElementById('padLivePill');
+        if (padLabel) {
+          const pressedNames = [];
+          finalButtons.forEach((v, idx) => { if (v) pressedNames.push('B' + idx); });
+          pill.textContent = pressedNames.length ? `🎮 ${padLabel} → ${pressedNames.join('+')}` : `🎮 ${padLabel} READY`;
+        }
+
+        // 4. Write directly into RetroArch WASM Core via gameManager.simulateInput(0, rIdx, val)!
+        const b = (i) => finalButtons[i] ? 1 : 0;
+        const ax0 = finalAxes[0] || 0;
+        const ax1 = finalAxes[1] || 0;
+        const cur = [
+          b(0),                            // 0: RetroPad B (Bottom face: Xbox A / Cross)
+          b(2),                            // 1: RetroPad Y (Left face: Xbox X / Square)
+          b(8),                            // 2: Select / Back / Coin
+          b(9) || b(16),                   // 3: Start / Menu (+ Guide fallback)
+          (b(12) || ax1 < -0.35) ? 1 : 0,  // 4: D-Pad Up / Stick Up
+          (b(13) || ax1 >  0.35) ? 1 : 0,  // 5: D-Pad Down / Stick Down
+          (b(14) || ax0 < -0.35) ? 1 : 0,  // 6: D-Pad Left / Stick Left
+          (b(15) || ax0 >  0.35) ? 1 : 0,  // 7: D-Pad Right / Stick Right
+          b(1),                            // 8: RetroPad A (Right face: Xbox B / Circle)
+          b(3),                            // 9: RetroPad X (Top face: Xbox Y / Triangle)
+          b(4),                            // 10: L1 / LB
+          b(5),                            // 11: R1 / RB
+          b(6),                            // 12: L2 / LT
+          b(7),                            // 13: R2 / RT
+          b(10),                           // 14: L3
+          b(11)                            // 15: R3
+        ];
+
+        for (let rIdx = 0; rIdx < 16; rIdx++) {
+          if (cur[rIdx] !== prevRetro[rIdx]) {
+            prevRetro[rIdx] = cur[rIdx];
+            fireRetroInput(0, rIdx, cur[rIdx]);
+          }
+        }
+      } catch (e) {}
+      requestAnimationFrame(runDirectGamepadDriver);
+    }
+    requestAnimationFrame(runDirectGamepadDriver);
+
+    window.EJS_onGameStart = async function() {
+      window.focus();
+      const canvas = document.querySelector('canvas');
+      if (canvas) { canvas.setAttribute('tabindex', '0'); canvas.focus(); }
+      await loadFromCloud('slot1');
+    };
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body>
+</html>
 """
 
 
@@ -913,7 +1282,8 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
         <strong id="emuTitle" style="color:#fff;font-size:1.05rem;">Playing Game</strong>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span id="inGamePadPill" class="console-pill" style="background:rgba(16,185,129,0.25);border-color:#10b981;color:#6ee7b7;">🎮 GAMEPAD BRIDGE ACTIVE</span>
+        <span id="inGamePadPill" class="console-pill" style="background:rgba(16,185,129,0.25);border-color:#10b981;color:#6ee7b7;">🎮 GAMEPAD READY</span>
+        <button class="pill-btn focusable" style="border-color:#a855f7;color:#e9d5ff;background:rgba(168,85,247,0.2);" onclick="openActiveGameInDedicatedTab()" title="Opens in a dedicated full browser tab with zero iframe wrapper for 100% direct USB/Bluetooth controller access">🚀 Open Direct Tab</button>
         <button class="pill-btn focusable" style="border-color:#10b981;color:#6ee7b7;background:rgba(16,185,129,0.18);" onclick="triggerInGameCloudSave('slot1')">💾 Save Progress to Cloud</button>
         <button class="pill-btn focusable" style="border-color:#00f0ff;color:#00f0ff;background:rgba(0,240,255,0.15);" onclick="triggerInGameCloudLoad('slot1')">☁️ Load Cloud Save</button>
         <button class="pill-btn focusable" onclick="focusGameCanvas()" title="Click if controller or keys aren't responding">🎯 Focus Controller</button>
@@ -1302,16 +1672,16 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
-          if (localStorage.getItem('rj_sw_version') !== 'v12_xinput_slot1_merged') {
+          if (localStorage.getItem('rj_sw_version') !== 'v13_play_html_same_origin') {
             const regs = await navigator.serviceWorker.getRegistrations();
             for (const r of regs) await r.unregister();
             if ('caches' in window) {
               const keys = await caches.keys();
               for (const k of keys) await caches.delete(k);
             }
-            localStorage.setItem('rj_sw_version', 'v12_xinput_slot1_merged');
+            localStorage.setItem('rj_sw_version', 'v13_play_html_same_origin');
           }
-          navigator.serviceWorker.register('/sw.js?v=12').catch(() => {});
+          navigator.serviceWorker.register('/sw.js?v=13').catch(() => {});
         } catch (e) {}
       });
     }
@@ -1479,226 +1849,25 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
       modal.style.display = 'flex';
 
       const userKey = getActiveUserKey();
-      const biosLine = (system === 'neogeo') ? `EJS_biosUrl='/bios/neogeo.zip';` : '';
+      const playerUrl = `/play.html?core=${encodeURIComponent(core)}&rom=${encodeURIComponent(romUrl)}&title=${encodeURIComponent(title)}&system=${encodeURIComponent(system)}&gameId=${encodeURIComponent(gameId)}&shortSys=${encodeURIComponent(shortSys || system)}&user=${encodeURIComponent(userKey)}`;
 
-      // Clear EmulatorJS stored control overrides so our standard gamepad + keyboard mapping always binds cleanly
-      try {
-        Object.keys(localStorage).forEach(k => {
-          if (k.startsWith('EJS_') && k.includes('settings')) localStorage.removeItem(k);
-        });
-      } catch (e) {}
-
-      // Build clean srcdoc HTML (no document.write!) so the iframe inherits full HTTPS Secure Context & native W3C Gamepad API!
-      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/><style>body,html{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>
-        EJS_player='#game';
-        EJS_core='${core}';
-        EJS_gameUrl='${romUrl}';
-        EJS_gameName='${gameId.replace(/'/g, "_")}';
-        ${biosLine}
-        EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
-        EJS_startOnLoaded=true;
-        EJS_VirtualGamepad=true;
-
-        function uint8ToBase64(u8) {
-          let binary = '';
-          const len = u8.byteLength;
-          for (let i = 0; i < len; i++) binary += String.fromCharCode(u8[i]);
-          return btoa(binary);
-        }
-        function base64ToUint8(b64) {
-          const bin = atob(b64);
-          const u8 = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-          return u8;
-        }
-
-        // Direct Parent-to-Iframe Gamepad Mirror + Automatic Player 1 gamepadSelection Binding
-        try {
-          const origGetGamepads = navigator.getGamepads ? navigator.getGamepads.bind(navigator) : null;
-          navigator.getGamepads = function() {
-            try {
-              const localPads = origGetGamepads ? Array.from(origGetGamepads()).filter(Boolean) : [];
-              if (localPads.length > 0) return origGetGamepads();
-              if (window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
-                return window.parent.navigator.getGamepads();
-              }
-            } catch (e) {}
-            return origGetGamepads ? origGetGamepads() : [];
-          };
-        } catch (e) {}
-
-        function syncParentGamepadsIntoEJS() {
-          try {
-            let pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
-            if (!pads.length && window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
-              pads = Array.from(window.parent.navigator.getGamepads()).filter(Boolean);
-            }
-            const emu = window.EJS_emulator;
-            if (pads.length > 0 && emu) {
-              // Ensure EmulatorJS's gamepadSelection array assigns connected controllers to Player 1..4 automatically!
-              if (Array.isArray(emu.gamepadSelection)) {
-                pads.forEach((p, idx) => {
-                  if (p && idx < 4) {
-                    const padKey = p.id + '_' + p.index;
-                    if (!emu.gamepadSelection.includes(padKey)) {
-                      emu.gamepadSelection[idx] = padKey;
-                    }
-                  }
-                });
-                if (typeof emu. updateGamepadLabels === 'function') emu.updateGamepadLabels();
-              }
-            }
-          } catch (e) {}
-        }
-
-        EJS_onGameStart = async function() {
-          window.focus();
-          const canvas = document.querySelector('canvas');
-          if (canvas) { canvas.setAttribute('tabindex', '0'); canvas.focus(); }
-          syncParentGamepadsIntoEJS();
-          setInterval(syncParentGamepadsIntoEJS, 1000);
-
-          // Auto-restore latest Cloud Save from Cloudflare KV if available
-          try {
-            const r = await fetch('/api/saves/download?user=${encodeURIComponent(userKey)}&game_id=${encodeURIComponent(gameId)}&slot=slot1');
-            if (r.ok) {
-              const d = await r.json();
-              if (d.ok && d.data_b64 && window.EJS_emulator && window.EJS_emulator.gameManager) {
-                const bytes = base64ToUint8(d.data_b64);
-                window.EJS_emulator.gameManager.loadState(bytes);
-                window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg:'☁️ Restored Cloud Save Progress!'}, '*');
-              }
-            }
-          } catch(e) {}
-        };
-
-        // Direct 60Hz Libretro Core simulateInput Bridge (calls gm.simulateInput AND gm.functions.simulateInput!)
-        // RetroPad indices: 0=B, 1=Y, 2=Select, 3=Start, 4=Up, 5=Down, 6=Left, 7=Right, 8=A, 9=X, 10=L, 11=R, 12=L2, 13=R2, 14=L3, 15=R3
-        const prevRetroState = new Array(24).fill(0);
-        function fireRetroInput(player, index, val) {
-          const gm = window.EJS_emulator && window.EJS_emulator.gameManager;
-          if (!gm) return;
-          if (typeof gm.simulateInput === 'function') {
-            gm.simulateInput(player, index, val);
-          } else if (gm.functions && typeof gm.functions.simulateInput === 'function') {
-            gm.functions.simulateInput(player, index, val);
-          }
-        }
-
-        function pollDirectRetroPad() {
-          try {
-            let pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
-            if (!pads.length && window.parent && window.parent.navigator && window.parent.navigator.getGamepads) {
-              pads = Array.from(window.parent.navigator.getGamepads()).filter(Boolean);
-            }
-            // Pick whichever connected controller slot (0..3) has active buttons/stick, or fallback to first connected pad
-            let pad = pads[0];
-            for (const cand of pads) {
-              if (!cand) continue;
-              const active = cand.buttons.some(btn => btn && (btn.pressed || btn.value > 0.35)) || cand.axes.some(ax => Math.abs(ax) > 0.25);
-              if (active) { pad = cand; break; }
-            }
-            if (pad && window.EJS_emulator && window.EJS_emulator.gameManager) {
-              syncParentGamepadsIntoEJS();
-              const b = (idx) => {
-                const btn = pad.buttons[idx];
-                if (!btn) return 0;
-                if (typeof btn === 'object') return (btn.pressed || btn.value > 0.35) ? 1 : 0;
-                return btn === 1.0 ? 1 : 0;
-              };
-              const ax0 = (pad.axes && pad.axes.length > 0) ? pad.axes[0] : 0;
-              const ax1 = (pad.axes && pad.axes.length > 1) ? pad.axes[1] : 0;
-              // Some DirectInput / 8BitDo D-Pad hats report on axes[9] or axes[6]/axes[7]
-              const ax6 = (pad.axes && pad.axes.length > 6) ? pad.axes[6] : 0;
-              const ax7 = (pad.axes && pad.axes.length > 7) ? pad.axes[7] : 0;
-
-              const cur = new Array(24).fill(0);
-              cur[0]  = b(0);                                                  // B (Bottom Face Button: Xbox A / Cross)
-              cur[1]  = b(2);                                                  // Y (Left Face Button: Xbox X / Square)
-              cur[2]  = b(8) || b(6);                                          // Select / Back / Coin
-              cur[3]  = b(9) || b(7) || b(16);                                 // Start / Menu (+ BTN 16 Guide/Heart fallback!)
-              cur[4]  = (b(12) || ax1 < -0.35 || ax7 < -0.35) ? 1 : 0;         // D-Pad Up or Left Stick Up
-              cur[5]  = (b(13) || ax1 >  0.35 || ax7 >  0.35) ? 1 : 0;         // D-Pad Down or Left Stick Down
-              cur[6]  = (b(14) || ax0 < -0.35 || ax6 < -0.35) ? 1 : 0;         // D-Pad Left or Left Stick Left
-              cur[7]  = (b(15) || ax0 >  0.35 || ax6 >  0.35) ? 1 : 0;         // D-Pad Right or Left Stick Right
-              cur[8]  = b(1);                                                  // A (Right Face Button: Xbox B / Circle)
-              cur[9]  = b(3);                                                  // X (Top Face Button: Xbox Y / Triangle)
-              cur[10] = b(4);                                                  // L1 / LB
-              cur[11] = b(5);                                                  // R1 / RB
-              cur[12] = b(6);                                                  // L2 / LT
-              cur[13] = b(7);                                                  // R2 / RT
-              cur[14] = b(10);                                                 // L3
-              cur[15] = b(11);                                                 // R3
-
-              for (let rIdx = 0; rIdx < 16; rIdx++) {
-                if (cur[rIdx] !== prevRetroState[rIdx]) {
-                  prevRetroState[rIdx] = cur[rIdx];
-                  fireRetroInput(0, rIdx, cur[rIdx]);
-                }
-              }
-            }
-          } catch (e) {}
-          requestAnimationFrame(pollDirectRetroPad);
-        }
-        requestAnimationFrame(pollDirectRetroPad);
-
-        // Also accept parent-window postMessage GAMEPAD_STATE packets at 60Hz (guaranteed cross-frame fallback!)
-        window.addEventListener('message', (ev) => {
-          if (ev.data && ev.data.cmd === 'RETROPAD_INPUT') {
-            fireRetroInput(0, ev.data.rIdx, ev.data.val);
-          }
-        });
-
-        window.addEventListener('message', async (ev) => {
-          if (!ev.data || !window.EJS_emulator || !window.EJS_emulator.gameManager) return;
-          if (ev.data.cmd === 'SAVE_CLOUD') {
-            try {
-              const stateBytes = window.EJS_emulator.gameManager.getState();
-              const b64 = uint8ToBase64(stateBytes);
-              const res = await fetch('/api/saves/upload', {
-                method: 'POST',
-                headers: {'Content-Type':'application/json'},
-                body: JSON.stringify({
-                  user: '${userKey}',
-                  game_id: '${gameId}',
-                  title: '${title.replace(/'/g, "\\'")}',
-                  system: '${system}',
-                  slot: ev.data.slot || 'slot1',
-                  save_type: 'state',
-                  data_b64: b64
-                })
-              });
-              const j = await res.json();
-              window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg: j.message || '💾 Saved to Cloud!'}, '*');
-            } catch(err) {
-              window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg: '💾 Saved to Local Browser IndexedDB!'}, '*');
-            }
-          } else if (ev.data.cmd === 'LOAD_CLOUD') {
-            try {
-              const r = await fetch('/api/saves/download?user=${encodeURIComponent(userKey)}&game_id=${encodeURIComponent(gameId)}&slot=' + (ev.data.slot || 'slot1'));
-              if (r.ok) {
-                const d = await r.json();
-                if (d.ok && d.data_b64) {
-                  window.EJS_emulator.gameManager.loadState(base64ToUint8(d.data_b64));
-                  window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg:'☁️ Loaded Cloud Save State!'}, '*');
-                }
-              } else {
-                window.parent.postMessage({type:'CLOUD_SAVE_STATUS', msg:'No Cloud Save in Slot 1 yet — click Save Progress first!'}, '*');
-              }
-            } catch(err) {}
-          }
-        });
-      <\/script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"><\/script></body></html>`;
-
+      // Load real same-origin /play.html (NO srcdoc opaque origin!) so Chrome/Edge native Gamepad API works at 100%!
       container.innerHTML = '';
       const frame = document.createElement('iframe');
       frame.id = 'emuFrame';
       frame.style.cssText = 'width:100%;height:100%;border:none;';
       frame.setAttribute('allow', 'autoplay; fullscreen; gamepad');
-      frame.srcdoc = html;
+      frame.src = playerUrl;
       container.appendChild(frame);
       setTimeout(() => focusGameCanvas(), 400);
       setTimeout(() => focusGameCanvas(), 1400);
+    }
+
+    function openActiveGameInDedicatedTab() {
+      const frame = document.getElementById('emuFrame');
+      if (frame && frame.src) {
+        window.open(frame.src, '_blank');
+      }
     }
 
     function focusGameCanvas() {
@@ -1821,9 +1990,11 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     window.addEventListener('message', (ev) => {
       if (ev.data && ev.data.type === 'CLOUD_SAVE_STATUS') {
         const titleEl = document.getElementById('emuTitle');
-        const oldText = titleEl.textContent;
         titleEl.textContent = `${ev.data.msg}`;
         setTimeout(() => { if (activeLaunchParams) titleEl.textContent = activeLaunchParams.title; }, 2800);
+      } else if (ev.data && ev.data.type === 'CLOSE_PLAYER') {
+        document.getElementById('emuContainer').innerHTML = '';
+        document.getElementById('emuModal').style.display = 'none';
       }
     });
 
@@ -2044,10 +2215,10 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     let lastPadNav = 0;
     let kernelXInputPad = null;
 
-    // Poll Windows Kernel XInput Hardware Bridge (http://127.0.0.1:7777/api/xinput) so controllers work even inside Antigravity's embedded webview!
+    // Poll Windows Kernel XInput Hardware Bridge (http://localhost:7777/api/xinput) — localhost is exempt from HTTPS Mixed Content!
     async function pollWindowsKernelXInput() {
       try {
-        const res = await fetch('http://127.0.0.1:7777/api/xinput', {cache: 'no-store'});
+        const res = await fetch('http://localhost:7777/api/xinput', {cache: 'no-store'});
         if (res.ok) {
           const data = await res.json();
           if (data && data.connected) {
@@ -2104,21 +2275,36 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
     function pollGamepad() {
       const pad = getActiveGamepad();
 
-      // 1. Update Live Gamepad Diagnostic Modal if open
+      // 1. Update Live Gamepad Diagnostic Modal if open — SHOW ALL CONNECTED SLOTS (0..3) + KERNEL BRIDGE!
       const gpModal = document.getElementById('gamepadModal');
       if (gpModal && gpModal.style.display === 'flex') {
         const box = document.getElementById('gamepadLiveBox');
-        if (!pad) {
-          box.innerHTML = `<div style="color:#fbbf24;font-weight:800;">⚡ No controller detected yet — press ANY button on your USB or Bluetooth controller to wake it up!</div>`;
+        const allBrowserPads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
+        const rows = [];
+        allBrowserPads.forEach((bp) => {
+          const pressed = [];
+          bp.buttons.forEach((b, i) => { if (b && (b.pressed || b.value > 0.35)) pressed.push('BTN ' + i); });
+          const ax = bp.axes.map((v, i) => `A${i}:${v.toFixed(2)}`).join(' ');
+          rows.push(`<div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #1e293b;">
+            <div style="color:#4ade80;font-weight:900;">✅ Browser Slot ${bp.index}: ${bp.id}</div>
+            <div style="color:#cbd5e1;font-size:0.8rem;">Mapping: ${bp.mapping || 'standard'} • ${ax}</div>
+            <div style="color:#00f0ff;font-weight:800;font-size:0.88rem;">Pressed: ${pressed.length ? pressed.join(', ') : 'None'}</div>
+          </div>`);
+        });
+        if (kernelXInputPad) {
+          const kPressed = [];
+          kernelXInputPad.buttons.forEach((b, i) => { if (b && b.pressed) kPressed.push('BTN ' + i); });
+          const kAx = kernelXInputPad.axes.map((v, i) => `A${i}:${v.toFixed(2)}`).join(' ');
+          rows.push(`<div>
+            <div style="color:#a855f7;font-weight:900;">⚡ Windows Kernel Direct Slot ${kernelXInputPad.index}: ${kernelXInputPad.id}</div>
+            <div style="color:#cbd5e1;font-size:0.8rem;">${kAx}</div>
+            <div style="color:#fde047;font-weight:800;font-size:0.88rem;">Pressed: ${kPressed.length ? kPressed.join(', ') : 'None'}</div>
+          </div>`);
+        }
+        if (!rows.length) {
+          box.innerHTML = `<div style="color:#fbbf24;font-weight:800;">⚡ No controller detected yet — wake your 8BitDo controller (solid LED) and press ANY button!</div>`;
         } else {
-          const pressedList = [];
-          pad.buttons.forEach((b, i) => { if (b && (b.pressed || b.value > 0.35)) pressedList.push('BTN ' + i); });
-          const ax = pad.axes.map((v, i) => `Axis ${i}: ${v.toFixed(2)}`).join(' • ');
-          box.innerHTML = `
-            <div style="color:#4ade80;font-weight:900;font-size:1rem;margin-bottom:6px;">✅ Connected: ${pad.id}</div>
-            <div style="color:#cbd5e1;font-size:0.84rem;margin-bottom:6px;">Mapping: ${pad.mapping || 'standard'} • Buttons: ${pad.buttons.length} • ${ax}</div>
-            <div style="color:#00f0ff;font-weight:800;font-size:0.9rem;">Active Buttons Pressed: ${pressedList.length ? pressedList.join(', ') : 'None (Press buttons to test!)'}</div>
-          `;
+          box.innerHTML = rows.join('');
         }
       }
 
@@ -2261,9 +2447,10 @@ def build_dist() -> None:
         shutil.copy2(neogeo_bios, DIST_DIR / "bios" / "neogeo.zip")
 
     (DIST_DIR / "index.html").write_text(LUXURY_INDEX_HTML, encoding="utf-8")
+    (DIST_DIR / "play.html").write_text(DEDICATED_PLAYER_HTML, encoding="utf-8")
     # Also update local RJ_Arcade_Dashboard.html with the same luxury design
     (HUB_ROOT / "RJ_Arcade_Dashboard.html").write_text(LUXURY_INDEX_HTML, encoding="utf-8")
-    print(f"[+] Built Luxury PS5/SteamOS Edition in {DIST_DIR}: {len(cloud_games)} games ({round(total_bytes/1048576, 2)} MB)")
+    print(f"[+] Built Luxury PS5/SteamOS Edition + Dedicated /play.html in {DIST_DIR}: {len(cloud_games)} games ({round(total_bytes/1048576, 2)} MB)")
 
 
 if __name__ == "__main__":
