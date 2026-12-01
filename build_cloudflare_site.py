@@ -276,7 +276,10 @@ DEDICATED_PLAYER_HTML = r"""<!DOCTYPE html>
     document.title = `${TITLE} — RJ Sovereign Cloud Arcade`;
     document.getElementById('hudSys').textContent = SHORT_SYS;
     document.getElementById('hudTitle').textContent = TITLE;
-    if (!IN_IFRAME) {
+    if (IN_IFRAME) {
+      // Hide duplicate HUD inside iframe since parent modal already renders the Pro HUD bar
+      document.getElementById('playerHud').style.display = 'none';
+    } else {
       document.getElementById('popoutBtn').style.display = 'none';
     }
 
@@ -472,12 +475,16 @@ DEDICATED_PLAYER_HTML = r"""<!DOCTYPE html>
           }
         }
 
-        // Update HUD Pill live
+        // Update HUD Pill live (both local HUD and parent HUD if inside iframe)
         const pill = document.getElementById('padLivePill');
         if (padLabel) {
           const pressedNames = [];
           finalButtons.forEach((v, idx) => { if (v) pressedNames.push('B' + idx); });
-          pill.textContent = pressedNames.length ? `🎮 ${padLabel} → ${pressedNames.join('+')}` : `🎮 ${padLabel} READY`;
+          const text = pressedNames.length ? `🎮 ${padLabel} → ${pressedNames.join('+')}` : `🎮 ${padLabel} READY`;
+          if (pill) pill.textContent = text;
+          if (IN_IFRAME && window.parent) {
+            window.parent.postMessage({type: 'PAD_PILL_UPDATE', text}, '*');
+          }
         }
 
         // 4. Write directly into RetroArch WASM Core via gameManager.simulateInput(0, rIdx, val)!
@@ -1992,6 +1999,9 @@ LUXURY_INDEX_HTML = r"""<!DOCTYPE html>
         const titleEl = document.getElementById('emuTitle');
         titleEl.textContent = `${ev.data.msg}`;
         setTimeout(() => { if (activeLaunchParams) titleEl.textContent = activeLaunchParams.title; }, 2800);
+      } else if (ev.data && ev.data.type === 'PAD_PILL_UPDATE') {
+        const pill = document.getElementById('inGamePadPill');
+        if (pill) pill.textContent = ev.data.text;
       } else if (ev.data && ev.data.type === 'CLOSE_PLAYER') {
         document.getElementById('emuContainer').innerHTML = '';
         document.getElementById('emuModal').style.display = 'none';

@@ -1463,6 +1463,9 @@
         const titleEl = document.getElementById('emuTitle');
         titleEl.textContent = `${ev.data.msg}`;
         setTimeout(() => { if (activeLaunchParams) titleEl.textContent = activeLaunchParams.title; }, 2800);
+      } else if (ev.data && ev.data.type === 'PAD_PILL_UPDATE') {
+        const pill = document.getElementById('inGamePadPill');
+        if (pill) pill.textContent = ev.data.text;
       } else if (ev.data && ev.data.type === 'CLOSE_PLAYER') {
         document.getElementById('emuContainer').innerHTML = '';
         document.getElementById('emuModal').style.display = 'none';

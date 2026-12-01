@@ -196,9 +196,9 @@ export default {
         }
 
         if (!base64Data) {
-          return jsonResponse({ ok: false, error: "No cloud save found in that slot yet." }, 404);
+          return jsonResponse({ ok: true, found: false, user, game_id: gameId, slot, data_b64: null }, 200);
         }
-        return jsonResponse({ ok: true, user, game_id: gameId, slot, data_b64: base64Data });
+        return jsonResponse({ ok: true, found: true, user, game_id: gameId, slot, data_b64: base64Data });
       } catch (e) {
         return jsonResponse({ ok: false, error: String(e) }, 500);
       }
